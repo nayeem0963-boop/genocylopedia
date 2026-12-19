@@ -33,6 +33,8 @@ export interface EvidenceSource {
   citationText: string
   url?: string
   publicationYear?: number
+  reviewStatus?: 'PENDING' | 'APPROVED' | 'REJECTED'
+  submittedBy?: string
 }
 
 export interface AuditLog {
@@ -57,6 +59,7 @@ export interface MartyrRecord {
   incidentDate?: string
   incidentDescription: string
   verificationStatus: VerificationStatus
+  submittedBy?: string
   evidenceSources: EvidenceSource[]
   auditLogs: AuditLog[]
   createdAt: string
@@ -76,5 +79,6 @@ export interface UserProfile {
   displayName: string
   affiliation?: string
   isReviewer: boolean
+  role: 'member' | 'reviewer' | 'admin'
   createdAt: string
 }

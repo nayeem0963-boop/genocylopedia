@@ -5,6 +5,9 @@ import MartyrCard from '../components/MartyrCard'
 import { useArchiveRecords } from '../lib/archive'
 import type { VerificationStatus } from '../types/archive'
 import StatusBadge from '../components/StatusBadge'
+import ArchiveDisclaimer from '../components/ArchiveDisclaimer'
+import { isMockMode } from '../lib/supabase'
+import { useAuth } from '../lib/authContext'
 
 const pageSize = 6
 const statuses: VerificationStatus[] = ['VERIFIED', 'IN_REVIEW', 'PENDING', 'DISPUTED', 'REJECTED']
@@ -14,14 +17,21 @@ function EventHubPage() {
   const [keyword, setKeyword] = useState(searchParams.get('search') ?? '')
   const [district, setDistrict] = useState('')
   const [status, setStatus] = useState('')
+  const [collection, setCollection] = useState('bangladesh-1971')
+  const [year, setYear] = useState('')
   const [visibleCount, setVisibleCount] = useState(pageSize)
   const { records: allRecords, loading, error } = useArchiveRecords()
+  const { session } = useAuth()
+  const visibleStatuses = isMockMode || session ? statuses : statuses.filter((item) => item === 'VERIFIED' || item === 'IN_REVIEW')
   const districts = [...new Set(allRecords.map((record) => record.district))].sort()
+  const years = [...new Set(allRecords.flatMap((record) => record.incidentDate ? [record.incidentDate.slice(0, 4)] : []))].sort()
   const filtered = allRecords.filter((record) => {
-    const text = `${record.nameEn} ${record.nameBn} ${record.district} ${record.upazila} ${record.village ?? ''} ${record.incidentDescription}`.toLocaleLowerCase()
+    const text = `${record.nameEn} ${record.nameBn} ${record.district} ${record.upazila} ${record.village ?? ''} ${record.incidentDescription} ${record.evidenceSources.map((source) => `${source.title} ${source.sourceOrganization} ${source.citationText}`).join(' ')}`.toLocaleLowerCase()
     return (!keyword.trim() || text.includes(keyword.trim().toLocaleLowerCase()))
       && (!district || record.district === district)
       && (!status || record.verificationStatus === status)
+      && (!year || (year === 'undated' ? !record.incidentDate : record.incidentDate?.slice(0, 4) === year))
+      && (!collection || record.eventId === collection)
   })
 
   const updateKeyword = (value: string) => {
@@ -41,24 +51,27 @@ function EventHubPage() {
         </div>
         <div className="event-date-card"><span>DOCUMENTING</span><strong>1971</strong><small>Bangladesh</small></div>
       </section>
+      <ArchiveDisclaimer />
       <div className="event-stats-row">
-        {statuses.slice(0, 4).map((item) => (
+        {visibleStatuses.filter((item) => item !== 'REJECTED').map((item) => (
           <button key={item} type="button" className="event-stat" onClick={() => { setStatus(status === item ? '' : item); setVisibleCount(pageSize) }}>
             <StatusBadge status={item} /><strong>{loading ? '—' : allRecords.filter((record) => record.verificationStatus === item).length}</strong>
           </button>
         ))}
-        <div className="event-record-total"><strong>{loading ? '—' : allRecords.length}</strong><span>{loading ? 'loading' : 'public records'}</span></div>
+        <div className="event-record-total"><strong>{loading ? '—' : allRecords.length}</strong><span>{loading ? 'loading' : 'visible records'}</span></div>
       </div>
       <section className="directory-section">
         <div className="directory-heading">
-          <div><span className="eyebrow">The directory</span><h2>Individual records</h2><p>Search by name, location, or details. Placeholder identities are used in this demonstration.</p></div>
+          <div><span className="eyebrow">The directory</span><h2>Individual records</h2><p>Search by name, location, or source details. {isMockMode ? 'Placeholder identities are used in this demonstration.' : 'Records shown reflect your public or reviewer access.'}</p></div>
           <Link to="/submit" className="btn btn-primary">Submit a record <ArrowRight size={15} /></Link>
         </div>
         <div className="filter-toolbar">
           <label className="filter-search"><Search size={17} /><input value={keyword} onChange={(event) => updateKeyword(event.target.value)} placeholder="Keyword, name, or place" aria-label="Search records" /></label>
+          <label className="filter-select"><span className="sr-only">Collection</span><select value={collection} onChange={(event) => { setCollection(event.target.value); setVisibleCount(pageSize) }}><option value="">All collections</option><option value="bangladesh-1971">Bangladesh Liberation War · 1971</option></select></label>
           <label className="filter-select"><span className="sr-only">District</span><select value={district} onChange={(event) => { setDistrict(event.target.value); setVisibleCount(pageSize) }}><option value="">All districts</option>{districts.map((item) => <option value={item} key={item}>{item}</option>)}</select></label>
-          <label className="filter-select"><Filter size={15} /><select value={status} onChange={(event) => { setStatus(event.target.value); setVisibleCount(pageSize) }}><option value="">All statuses</option>{statuses.map((item) => <option key={item} value={item}>{item.replace('_', ' ')}</option>)}</select></label>
-          {(keyword || district || status) && <button className="clear-filters" type="button" onClick={() => { setKeyword(''); setDistrict(''); setStatus(''); setVisibleCount(pageSize); setSearchParams({}, { replace: true }) }}>Clear filters</button>}
+          <label className="filter-select"><span className="sr-only">Timeframe</span><select value={year} onChange={(event) => { setYear(event.target.value); setVisibleCount(pageSize) }}><option value="">All timeframes</option>{years.map((item) => <option value={item} key={item}>{item}</option>)}<option value="undated">Date not specified</option></select></label>
+          <label className="filter-select"><Filter size={15} /><span className="sr-only">Verification status</span><select value={status} onChange={(event) => { setStatus(event.target.value); setVisibleCount(pageSize) }}><option value="">All statuses</option>{visibleStatuses.map((item) => <option key={item} value={item}>{item.replace('_', ' ')}</option>)}</select></label>
+          {(keyword || district || status || year || collection !== 'bangladesh-1971') && <button className="clear-filters" type="button" onClick={() => { setKeyword(''); setDistrict(''); setStatus(''); setYear(''); setCollection(''); setVisibleCount(pageSize); setSearchParams({}, { replace: true }) }}>Clear filters</button>}
         </div>
         <div className="results-caption"><span>{filtered.length} {filtered.length === 1 ? 'record' : 'records'} found</span><span>Sorted by most recently added</span></div>
         {error && <div className="data-error" role="alert">{error}</div>}

@@ -195,6 +195,7 @@ export const mockProfiles: UserProfile[] = [
     displayName: 'Volunteer reviewer',
     affiliation: 'Illustrative profile',
     isReviewer: true,
+    role: 'reviewer',
     createdAt: '2025-01-01T00:00:00Z',
   },
 ]
