@@ -1,10 +1,11 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import type { Database } from '../types/database'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 
 export const isMockMode = !supabaseUrl || !supabaseAnonKey
 
-export const supabase: SupabaseClient | null = isMockMode
+export const supabase: SupabaseClient<Database> | null = isMockMode
   ? null
-  : createClient(supabaseUrl, supabaseAnonKey)
+  : createClient<Database>(supabaseUrl, supabaseAnonKey)
