@@ -1,6 +1,6 @@
 # Genocyclopedia
 
-An evidence-based, community-reviewed archive for documenting genocide victims. The initial collection covers the Bangladesh Liberation War of 1971. The local demo uses clearly labeled sample records and browser storage; it does not represent real people or historical casualty totals.
+An evidence-based, community-reviewed archive for documenting genocide victims. The initial collection covers the Bangladesh Liberation War of 1971. The local demo combines clearly labeled placeholder records with source-cited research drafts. Research drafts refer to real people but remain pending independent review, and any citation marked `NEEDS_URL_CHECK` requires direct URL verification. The demo does not present historical casualty totals.
 
 ## Run locally
 

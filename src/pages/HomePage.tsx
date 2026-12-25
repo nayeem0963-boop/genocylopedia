@@ -82,7 +82,7 @@ function HomePage() {
               <div className="featured-meta"><span><BookOpen size={15} /> Individual records with cited sources</span><span><ShieldCheck size={15} /> Community review in progress</span></div>
               <Link className="btn btn-primary" to="/events/bangladesh-1971">Explore Bangladesh 1971 <ArrowRight size={15} /></Link>
             </div>
-            <div className="featured-event-number"><strong>{loading ? '—' : records.length.toLocaleString()}</strong><span>{isMockMode ? 'illustrative demo' : 'public archive'}<br />records shown</span></div>
+            <div className="featured-event-number"><strong>{loading ? '—' : records.length.toLocaleString()}</strong><span>{isMockMode ? 'local demo archive' : 'public archive'}<br />records shown</span></div>
           </div>
         </div>
       </section>

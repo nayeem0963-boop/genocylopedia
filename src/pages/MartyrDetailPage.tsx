@@ -46,7 +46,7 @@ function MartyrDetailPage() {
             <p className="detail-description">{record.incidentDescription}</p>
           </section>
           <section className="detail-section">
-            <div className="detail-section-title"><span className="detail-icon"><ShieldCheck size={17} /></span><div><span className="eyebrow">Primary sources</span><h2>Evidence attached <span className="inline-count">{record.evidenceSources.length}</span></h2></div></div>
+            <div className="detail-section-title"><span className="detail-icon"><ShieldCheck size={17} /></span><div><span className="eyebrow">Evidence sources</span><h2>Evidence attached <span className="inline-count">{record.evidenceSources.length}</span></h2></div></div>
             {record.evidenceSources.length ? <div className="source-list">{record.evidenceSources.map((source) => <article className="source-item" key={source.id}><div className="source-type">{source.sourceType.replace('_', ' ')}</div><div><h3>{source.title}</h3><p>{source.sourceOrganization}{source.publicationYear ? ` · ${source.publicationYear}` : ''}</p><blockquote>{source.citationText}</blockquote>{source.url && <a className="text-link" href={source.url} target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>}</div></article>)}</div> : <div className="empty-inline">No sources have been attached yet.</div>}
           </section>
           <section className="detail-section citation-section">
@@ -60,7 +60,7 @@ function MartyrDetailPage() {
           <p className="aside-intro">Changes and review decisions are recorded so the archive can be checked and corrected.</p>
           <ol className="timeline">{[...record.auditLogs].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((item) => <li key={item.id}><span className="timeline-dot" /><time>{new Date(item.createdAt).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' })}</time><strong>{item.action}</strong><p>{item.detail}</p><small>{item.actorLabel}</small></li>)}</ol>
           <Link to="/methodology" className="text-link">How review works <span aria-hidden="true">→</span></Link>
-          <div className="illustrative-notice">Sample data · Names and sources on this page are illustrative placeholders.</div>
+          <div className="illustrative-notice">{record.id.startsWith('sample-') ? 'Sample data · Names and sources on this page are illustrative placeholders.' : 'Research draft · This record has not been independently reviewed; check source URLs and details before relying on it.'}</div>
         </aside>
       </div>
     </div>
