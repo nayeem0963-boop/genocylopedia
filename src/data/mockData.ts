@@ -4795,6 +4795,211 @@ export const mockMartyrs: MartyrRecord[] = [
     ],
     createdAt: '2026-12-25T14:05:53Z',
   },
+  {
+    id: 'record-162',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdul Baset (Bir Pratik)',
+    nameBn: 'আবদুল বাসেত (বীর প্রতীক)',
+    district: 'Brahmanbaria',
+    upazila: 'Brahmanbaria Sadar',
+    village: 'Krishnapur',
+    incidentDate: '1971-11-12',
+    incidentDescription:
+      'Freedom fighter Abdul Baset, Bir Pratik, was killed in the Krishnapur fighting on 12 November 1971, according to a historical biography and Noakhalipedia. This draft awaits independent review.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-213', 'record-162', 'আবদুল বাসেত', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Dates his death in the Krishnapur fighting to 12 November: https://bn.wikipedia.org/wiki/আবদুল_বাসেত'),
+      source('source-214', 'record-162', 'বীর প্রতীক শহীদ আবদুল বাসেত', 'Noakhalipedia', 'OTHER', 'NEEDS_URL_CHECK — Reports that he was killed at Krishnapur on 12 November: https://noakhalipedia.com/বীর-প্রতীক-শহীদ-আবদুল-বাস/'),
+    ],
+    auditLogs: [
+      audit('audit-172', 'record-162', 'Research draft prepared', 'Archive preparation', 'The available accounts agree on the date and district. Source independence and direct URL verification remain pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-163',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Mohammad Amanullah (Bir Bikram)',
+    nameBn: 'মোহাম্মদ আমানউল্লাহ (বীর বিক্রম)',
+    district: 'Dinajpur',
+    upazila: 'Khansama',
+    village: 'Khansama',
+    incidentDate: '1971-12-13',
+    incidentDescription:
+      'Freedom fighter Mohammad Amanullah, Bir Bikram, was killed in the joint-force attack on the Khansama position on 13 December 1971. This is a supported draft, but direct source verification remains pending.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-215', 'record-163', 'মোহাম্মদ আমানউল্লাহ', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Reports his death during the 13 December Khansama attack: https://bn.wikipedia.org/wiki/মোহাম্মদ_আমানউল্লাহ'),
+      source('source-216', 'record-163', 'বীর বিক্রম মো. আমান উল্লাহ', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Reports that Aman Ullah was killed in fighting at Khansama on 13 December: https://songramernotebook.com/archives/502568'),
+    ],
+    auditLogs: [
+      audit('audit-173', 'record-163', 'Research draft prepared', 'Archive preparation', 'Name spelling and source independence require review. The incident date is also reported as the death date by both available accounts.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-164',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdul Motaleb (Bir Bikram)',
+    nameBn: 'আবদুল মোতালেব (বীর বিক্রম)',
+    district: 'Dinajpur',
+    upazila: 'Fulbari',
+    village: 'Mohonpur bridge',
+    incidentDate: '1971-04-27',
+    incidentDescription:
+      'Freedom fighter Abdul Motaleb, Bir Bikram, was killed near Mohonpur bridge on 27 April 1971 after a bridge-demolition operation. The available accounts support the date and place of martyrdom.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-217', 'record-164', 'আবদুল মোতালেব (বীর বিক্রম)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places the Mohonpur bridge fighting on 27 April: https://bn.wikipedia.org/wiki/আবদুল_মোতালেব_(বীর_বিক্রম)'),
+      source('source-218', 'record-164', 'বীর বিক্রম আবদুল মােতালেব', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Reports the bridge operation and death at Mohonpur on 27 April: https://songramernotebook.com/archives/496919'),
+    ],
+    auditLogs: [
+      audit('audit-174', 'record-164', 'Research draft prepared', 'Archive preparation', 'Review Bengali spelling and location boundary. Direct URL checks are pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-165',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Kazi Murshedul Alam (Bir Pratik)',
+    nameBn: 'কাজী মুরশেদুল আলম (বীর প্রতীক)',
+    district: 'Brahmanbaria',
+    upazila: 'Kasba',
+    village: 'Chandidar',
+    incidentDate: '1971-11-22',
+    incidentDescription:
+      'Freedom fighter Kazi Murshedul Alam, Bir Pratik, led the attack on the Pakistani position at Chandidar on 22 November 1971 and was killed in the fighting, according to the available biographical accounts.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-219', 'record-165', 'বীর প্রতীক কাজী মুরশেদুল আলম', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Dates the Chandidar attack and his martyrdom to 22 November: https://songramernotebook.com/archives/497919'),
+      source('source-220', 'record-165', 'কাজী মোরশেদুল আলম', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Describes the Chandidar battle and Alam’s death: https://bn.wikipedia.org/wiki/কাজী_মোরশেদুল_আলম'),
+    ],
+    auditLogs: [
+      audit('audit-175', 'record-165', 'Research draft prepared', 'Archive preparation', 'Spelling varies between Murshedul and Morshedul. The date and location require independent review; direct URLs are unchecked.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-166',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Mohammad Sharif (Bir Pratik)',
+    nameBn: 'মোহাম্মদ শরীফ (বীর প্রতীক)',
+    district: 'Cumilla',
+    upazila: 'Cumilla Sadar',
+    village: 'Bibirbazar',
+    incidentDescription:
+      'Freedom fighter Mohammad Sharif, Bir Pratik, was killed by gunfire during fighting at Bibirbazar in late April 1971. The available biography gives no exact martyrdom date, so no incident date is assigned.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-221', 'record-166', 'মোহাম্মদ শরীফ', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Describes his death at Bibirbazar but no exact calendar date: https://bn.wikipedia.org/wiki/মোহাম্মদ_শরীফ'),
+    ],
+    auditLogs: [
+      audit('audit-176', 'record-166', 'Research draft prepared', 'Archive preparation', 'No exact date is recorded. The text places the fighting after resistance in March-April; the date remains open for human review.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-167',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Ali Ashraf (Bir Bikram)',
+    nameBn: 'আলি আশরাফ (বীর বিক্রম)',
+    district: 'Cumilla',
+    upazila: 'Cumilla Sadar',
+    village: 'Kongsatala',
+    incidentDescription:
+      'Freedom fighter Ali Ashraf, Bir Bikram, was killed during an attack on the Pakistani position at Kongsatala in late September 1971. His exact martyrdom date is not established in the available biography.',
+    verificationStatus: 'DISPUTED',
+    evidenceSources: [
+      source('source-222', 'record-167', 'আলী আশরাফ (বীর বিক্রম)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places the Kongsatala attack at the end of September but does not establish an exact death date: https://bn.wikipedia.org/wiki/আলী_আশরাফ_(বীর_বিক্রম)'),
+    ],
+    auditLogs: [
+      audit('audit-177', 'record-167', 'Research draft prepared', 'Archive preparation', 'No exact death date is established. A different Bir Uttam Ali Ashraf is documented for a separate Chattogram incident and must not be merged with this person.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-168',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdur Rab Chowdhury (Bir Bikram)',
+    nameBn: 'আবদুর রব চৌধুরী (বীর বিক্রম)',
+    district: 'Feni',
+    upazila: 'Feni Sadar',
+    village: 'Bilonia',
+    incidentDate: '1971-12-05',
+    incidentDescription:
+      'Freedom fighter Abdur Rab Chowdhury, Bir Bikram, was wounded in fighting around Bilonia and died on 5 December 1971. Available accounts describe the fighting, injury and martyrdom.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-223', 'record-168', 'আবদুর রব চৌধুরী', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Dates his death to 5 December and places the fighting in Bilonia: https://bn.wikipedia.org/wiki/আবদুর_রব_চৌধুরী'),
+      source('source-224', 'record-168', 'খেতাবপ্রাপ্ত বীর মুক্তিযোদ্ধা: শহীদ আবদুর রব চৌধুরী, বীর বিক্রম', 'The Daily Star Bangla', 'NEWS', 'NEEDS_URL_CHECK — Describes the Bilonia battle and his martyrdom: https://bangla.thedailystar.net/literature/history-tradition/history/news-417641'),
+    ],
+    auditLogs: [
+      audit('audit-178', 'record-168', 'Research draft prepared', 'Archive preparation', 'The exact Bilonia location and source independence require review. Direct URL checks are pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-169',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Mohammad Selim (Bir Pratik)',
+    nameBn: 'মোহাম্মদ সেলিম (বীর প্রতীক)',
+    district: 'Kishoreganj',
+    upazila: 'Kishoreganj Sadar',
+    village: 'Pyradaha',
+    incidentDate: '1971-11-26',
+    incidentDescription:
+      'Freedom fighter Mohammad Selim, Bir Pratik, was killed during the Parabhanga or Pyradaha fighting on 26 November 1971. The exact local spelling of the village is disputed.',
+    verificationStatus: 'DISPUTED',
+    evidenceSources: [
+      source('source-225', 'record-169', 'মোহাম্মদ সেলিম (বীর প্রতীক)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places his death during the 26 November Parabhanga-area fighting: https://bn.wikipedia.org/wiki/মোহাম্মদ_সেলিম_(বীর_প্রতীক)'),
+      source('source-226', 'record-169', 'বীর প্রতীক মো. সেলিম', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Reports the 26 November attack at Pyradaha and his death: https://songramernotebook.com/archives/502707'),
+    ],
+    auditLogs: [
+      audit('audit-179', 'record-169', 'Research draft prepared', 'Archive preparation', 'Pyradaha/Parabhanga/Pyaradaha spelling and exact place require review. The date is supported by both accounts, but direct URLs remain unchecked.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-170',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Mahfuzur Rahman Khan (Bir Pratik)',
+    nameBn: 'মাহফুজুর রহমান খান (বীর প্রতীক)',
+    district: 'Manikganj',
+    upazila: 'Harirampur',
+    village: 'Baraikhali',
+    incidentDescription:
+      'Freedom fighter Mahfuzur Rahman Khan, Bir Pratik, was killed during an attack on the Pakistani camp at Baraikhali in Harirampur in 1971. The available accounts give no exact calendar date.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-227', 'record-170', 'মাহফুজুর রহমান (বীর প্রতীক)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places the Baraikhali attack in October but gives no exact date: https://bn.wikipedia.org/wiki/মাহফুজুর_রহমান_(বীর_প্রতীক)'),
+      source('source-228', 'record-170', 'বীর প্রতীক মাহফুজুর রহমান খান', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Describes his attack on the Harirampur camp and death: https://songramernotebook.com/archives/502255'),
+      source('source-229', 'record-170', 'তোমাদের এ ঋণ শোধ হবে না', 'Prothom Alo', 'NEWS', 'NEEDS_URL_CHECK — Gives the correct fuller name and Harirampur location: https://www.prothomalo.com/old-prothomalo/তোমাদের-এ-ঋণ-শোধ-হবে-না-542'),
+    ],
+    auditLogs: [
+      audit('audit-180', 'record-170', 'Research draft prepared', 'Archive preparation', 'No exact death date is established. October is an incident-period reference, not a confirmed death date. Direct URL checks are pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-171',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Tariqullah (Bir Bikram)',
+    nameBn: 'তরিকউল্লাহ (বীর বিক্রম)',
+    district: 'Jashore',
+    upazila: 'Sharsha',
+    village: 'Kagajpukur',
+    incidentDate: '1971-11-28',
+    incidentDescription:
+      'One biographical account reports that freedom fighter Tariqullah, Bir Bikram, was killed at Kagajpukur in Sharsha on 28 or 29 November 1971. The exact date is disputed, so the record uses 28 November only as an unresolved draft date.',
+    verificationStatus: 'DISPUTED',
+    evidenceSources: [
+      source('source-230', 'record-171', 'তরিকউল্লাহ', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Gives 28 or 29 November as the Kagajpukur battle date: https://bn.wikipedia.org/wiki/তরিকউল্লাহ'),
+    ],
+    auditLogs: [
+      audit('audit-181', 'record-171', 'Research draft prepared', 'Archive preparation', 'Conflicting 28/29 November date and no independent account in this pass. The date is a disputed draft; direct URL verification is pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
 ]
 
 export const mockVotes: VerificationVote[] = []

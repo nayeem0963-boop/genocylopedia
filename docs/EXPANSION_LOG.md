@@ -325,6 +325,27 @@
 | `record-160` | Abdur Razzaq | PENDING | Reports name him among those killed in the overnight Rajapur battle; the date records the start of fighting, not a confirmed death date. |
 | `record-161` | Jahangir Hossain (Bir Pratik) | PENDING | An account describes his death in the Kumira battle; the date denotes the start of the 26–28 March fighting, not a confirmed death date. Distinct from `record-005`. |
 
+## Batch 16 — 2026-12-25
+
+- **Records added:** `record-162`–`record-171` (10 records).
+- **Coverage:** Brahmanbaria, Dinajpur, Cumilla, Feni, Kishoreganj, Manikganj, and Jashore.
+- **Cumulative records/statuses:** 171; 156 `PENDING`, 15 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** All new citations are marked `NEEDS_URL_CHECK` because direct DNS/HTTP verification remains unavailable. Search snippets are used as drafting evidence and do not establish URL or source independence.
+- **Validation:** Build, lint, whitespace and record/source/audit consistency checks passed. There is no standalone test or schema-validation script.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-162` | Abdul Baset (Bir Pratik) | PENDING | Accounts place his death at Krishnapur on 12 November 1971. |
+| `record-163` | Mohammad Amanullah (Bir Bikram) | PENDING | Accounts place his death in the 13 December Khansama attack. |
+| `record-164` | Abdul Motaleb (Bir Bikram) | PENDING | Accounts place his death near Mohonpur bridge on 27 April 1971. |
+| `record-165` | Kazi Murshedul Alam (Bir Pratik) | PENDING | Accounts describe the Chandidar attack on 22 November; spelling varies. |
+| `record-166` | Mohammad Sharif (Bir Pratik) | PENDING | Bibirbazar fighting in late March or April; no exact death date assigned. |
+| `record-167` | Ali Ashraf (Bir Bikram) | DISPUTED | A single biography gives late-September for Kongsatala and no exact date; a separate Bir Uttam Ali Ashraf account must not be merged. |
+| `record-168` | Abdur Rab Chowdhury (Bir Bikram) | PENDING | Accounts place his death in the Bilonia fighting on 5 December. |
+| `record-169` | Mohammad Selim (Bir Pratik) | DISPUTED | Accounts give 26 November but differ on Pyradaha/Parabhanga locality spelling. |
+| `record-170` | Mahfuzur Rahman Khan (Bir Pratik) | PENDING | Baraikhali attack in October 1971; exact death date omitted. |
+| `record-171` | Tariqullah (Bir Bikram) | DISPUTED | Kagajpukur date conflicts between 28 and 29 November 1971. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
@@ -348,4 +369,8 @@
 - Independently verify the 10 batch-14 identities, spellings, locations, and source independence; confirm Ruhul Amin's exact death site and that the Amarkhana date denotes the night battle.
 - Resolve the Hajiganj/Faridganj location conflict for `record-158`; confirm the exact date and administrative location for `record-159`.
 - Review all batch-15 identities, spellings, locations, and source independence, especially the night-battle and multi-day incident dates in `record-160` and `record-161`.
-- Independently review all 161 records; none is marked `VERIFIED`.
+- Review the 28/29 November conflict for `record-171` and the exact locality spelling for `record-169`.
+- Verify that `record-167` is not confused with the separate Bir Uttam Ali Ashraf incident in Chattogram.
+- Review records with incident-period-only dates: `record-166`, `record-167`, and `record-170`; do not convert period references into confirmed death dates.
+- Independently verify all batch-16 identities, Bengali spellings, locations, dates and source independence.
+- Independently review all 171 records; none is marked `VERIFIED`.
