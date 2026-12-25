@@ -1,6 +1,6 @@
 # Pilot collection report
 
-Generated 2026-12-25T17:17:26.146Z. These are record counts, not estimates of the death toll.
+Generated 2026-12-25T17:30:27.655Z. These are record counts, not estimates of the death toll.
 
 ## Totals
 
@@ -72,3 +72,5 @@ A record can have more than one category.
 - Reuse of gazette content is unconfirmed (see above). Nothing should be published until the owner has decided.
 - The 2024 gazettes need OCR.
 - Museum and Banglapedia material is all rights reserved.
+
+- **Reviewed duplicate:** the owner decided on 2026-12-25 that gazette entries 53 and 55 are one person. The preview and import plan hold 99 people; the pilot export keeps all 100 entries. No independent source confirms the match.
