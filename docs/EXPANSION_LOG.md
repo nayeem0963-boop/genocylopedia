@@ -346,6 +346,29 @@
 | `record-170` | Mahfuzur Rahman Khan (Bir Pratik) | PENDING | Baraikhali attack in October 1971; exact death date omitted. |
 | `record-171` | Tariqullah (Bir Bikram) | DISPUTED | Kagajpukur date conflicts between 28 and 29 November 1971. |
 
+## Batch 17 — 2026-12-25
+
+- **Records added:** `record-172`–`record-183` (12 records).
+- **Coverage:** Satkhira, Feni, Cumilla, Kushtia, Jamalpur, Jhalakathi, Jashore, Noakhali, Narayanganj, and Brahmanbaria.
+- **Cumulative records/statuses:** 183; 165 `PENDING`, 18 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** All new citations are marked `NEEDS_URL_CHECK` because direct DNS/HTTP verification remains unavailable. Search snippets are drafting evidence, not verified URL content or proof of source independence.
+- **Validation:** Build, lint, whitespace and record/source/audit consistency checks passed. There is no standalone test or schema-validation script.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-172` | Abdul Wahed (Bir Pratik) | PENDING | Wounded at Teligachhi on 21 June and died in India on 23 June; dates are distinguished. |
+| `record-173` | Air Ahmad (Bir Bikram) | PENDING | Reported killed in the 9 November Bilonia rail-line ambush. |
+| `record-174` | Jumma Mia (Bir Bikram) | DISPUTED | One account gives a broad April period, another gives 9 May at Bibirbazar. |
+| `record-175` | Sheikh Didar Ali (Bir Pratik) | PENDING | Accounts place his death near Durbachara on 5 September. |
+| `record-176` | Mohammad Shahjahan Ali (Bir Bikram) | PENDING | Teenage martyr near Dhanuya Kamalpur; exact death date omitted. |
+| `record-177` | Hochan Ali | PENDING | Reported killed in the overnight Rajapur battle beginning 22 November; exact death time omitted. |
+| `record-178` | Abdul Malek Patwari (Bir Pratik) | DISPUTED | A general Jashore/Sector 8 biography gives no exact date or battle location. |
+| `record-179` | Abul Kalam Azad (Noakhali Bir Bikram) | DISPUTED | Available biography gives no exact battle, date or location. |
+| `record-180` | Bajlu Mia (Bir Pratik) | PENDING | Reported killed at Kuripara on 15 December; exact martyrdom time not separately established. |
+| `record-181` | Abdul Halim (Bir Bikram) | PENDING | Night attack at Chandpur-Latumura began 22 November; exact death time omitted. |
+| `record-182` | Mohammad Zakir Hossain (Bir Pratik) | PENDING | Accounts place his death in the 26 August Salda river fighting. |
+| `record-183` | Abdul Latif (Bir Pratik) | PENDING | Mandabhag river-crossing killing in 1971; no exact death date established. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
@@ -372,5 +395,10 @@
 - Review the 28/29 November conflict for `record-171` and the exact locality spelling for `record-169`.
 - Verify that `record-167` is not confused with the separate Bir Uttam Ali Ashraf incident in Chattogram.
 - Review records with incident-period-only dates: `record-166`, `record-167`, and `record-170`; do not convert period references into confirmed death dates.
+- Verify the 21 June incident and 23 June death distinction for `record-172`; resolve the broad April/9 May conflict for `record-174`.
+- Confirm the exact village, date and source independence for `record-176`; verify the Rajapur overnight date in `record-177`.
+- Resolve the insufficient identity and location evidence for `record-178` and `record-179`; do not treat unspecified battles as verified.
+- Review `record-180`–`record-183` for exact dates, battle sites and source independence, especially the overnight and period-only records.
 - Independently verify all batch-16 identities, Bengali spellings, locations, dates and source independence.
-- Independently review all 171 records; none is marked `VERIFIED`.
+- Independently verify all batch-17 records; no record is marked `VERIFIED`.
+- Independently review all 183 records; none is marked `VERIFIED`.

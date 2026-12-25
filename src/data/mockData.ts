@@ -5000,6 +5000,250 @@ export const mockMartyrs: MartyrRecord[] = [
     ],
     createdAt: '2026-12-25T14:18:03Z',
   },
+  {
+    id: 'record-172',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdul Wahed (Bir Pratik)',
+    nameBn: 'আবদুল ওয়াহেদ (বীর প্রতীক)',
+    district: 'Satkhira',
+    upazila: 'Debhata',
+    village: 'Teligachhi',
+    incidentDate: '1971-06-23',
+    incidentDescription:
+      'Freedom fighter Abdul Wahed, Bir Pratik, was wounded in fighting at Teligachhi on 21 June 1971 and died in hospital in India on 23 June. The earlier date was the incident date; 23 June is the confirmed death date reported in the available biographies.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-231', 'record-172', 'আবদুল ওয়াহেদ (বীর প্রতীক)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Distinguishes the 21 June injury and 23 June death: https://bn.wikipedia.org/wiki/আবদুল_ওয়াহেদ_(বীর_প্রতীক)'),
+      source('source-232', 'record-172', 'বীর প্রতীক আবদুল ওয়াহিদ', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Reports injury on 21 June and death on 23 June: https://songramernotebook.com/archives/496900'),
+    ],
+    auditLogs: [
+      audit('audit-182', 'record-172', 'Research draft prepared', 'Archive preparation', 'The 21 June date is the incident date and 23 June is the reported death date. Spelling is Wahed/Wahid and direct URL verification is pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-173',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Air Ahmad (Bir Bikram)',
+    nameBn: 'এয়ার আহমদ (বীর বিক্রম)',
+    district: 'Feni',
+    upazila: 'Feni Sadar',
+    village: 'Bilonia rail line',
+    incidentDate: '1971-11-09',
+    incidentDescription:
+      'Freedom fighter Air Ahmad, Bir Bikram, was killed during an ambush near the Bilonia rail line on 9 November 1971, according to a biographical account.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-233', 'record-173', 'এয়ার আহমদ', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places his martyrdom in the Bilonia area on 9 November: https://bn.wikipedia.org/wiki/এয়ার_আহমদ'),
+      source('source-234', 'record-173', 'বীর বিক্রম এয়ার আহমদের জীবনী নিয়ে পাঠচক্রের আসর', 'Bondhu Sabha', 'OTHER', 'NEEDS_URL_CHECK — Recounts the 9 November ambush and his death: https://www.bondhushava.com/activities/u5214akvr1'),
+    ],
+    auditLogs: [
+      audit('audit-183', 'record-173', 'Research draft prepared', 'Archive preparation', 'Exact point of the rail-line ambush requires independent review; direct URLs are unchecked.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-174',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Jumma Mia (Bir Bikram)',
+    nameBn: 'জুম্মা মিয়া (বীর বিক্রম)',
+    district: 'Cumilla',
+    upazila: 'Cumilla Sadar',
+    village: 'Bibirbazar',
+    incidentDate: '1971-05-09',
+    incidentDescription:
+      'Freedom fighter and havildar Jumma Mia, Bir Bikram, was killed during fighting at Bibirbazar on 9 May 1971. This record distinguishes between the battlefield date and differing summaries that describe only the broader April battle.',
+    verificationStatus: 'DISPUTED',
+    evidenceSources: [
+      source('source-235', 'record-174', 'জুম্মা মিয়া', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places him in the Bibirbazar battle but describes the broader April period: https://bn.wikipedia.org/wiki/জুম্মা_মিয়া'),
+      source('source-236', 'record-174', 'বীর বিক্রম জুম্মা মিয়া', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Specifically reports death in the 9 May Bibirbazar fighting: https://songramernotebook.com/archives/499348'),
+    ],
+    auditLogs: [
+      audit('audit-184', 'record-174', 'Research draft prepared', 'Archive preparation', 'The date is disputed because one biography gives a broad April period while another gives 9 May. This record does not convert the broader period into certainty.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-175',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Sheikh Didar Ali (Bir Pratik)',
+    nameBn: 'শেখ দিদার আলী (বীর প্রতীক)',
+    district: 'Kushtia',
+    upazila: 'Kushtia Sadar',
+    village: 'Durbachara',
+    incidentDate: '1971-09-05',
+    incidentDescription:
+      'Freedom fighter Sheikh Didar Ali, Bir Pratik, was killed in fighting near Durbachara in Kushtia on 5 September 1971, according to historical biographies.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-237', 'record-175', 'শেখ দিদার আলী', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places his death near Durbachara on 5 September: https://bn.wikipedia.org/wiki/শেখ_দিদার_আলী'),
+      source('source-238', 'record-175', 'শেখ দিদার আলী', 'Kushtiashohor.com', 'OTHER', 'NEEDS_URL_CHECK — Recounts the Durbachara operation and death: https://kushtiatown.com/kushtia/376-didar-ali-sheikh'),
+    ],
+    auditLogs: [
+      audit('audit-185', 'record-175', 'Research draft prepared', 'Archive preparation', 'Confirm the precise village and exact sequence of the operation. Direct URL checks are pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-176',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Mohammad Shahjahan Ali (Bir Bikram)',
+    nameBn: 'মো. শাহজাহান আলী (বীর বিক্রম)',
+    district: 'Jamalpur',
+    upazila: 'Madarganj',
+    village: 'Char Bhatiyali',
+    incidentDescription:
+      'Teenage freedom fighter Mohammad Shahjahan Ali, Bir Bikram, was killed by Pakistani fire near Dhanuya Kamalpur in 1971. His exact death date is not established in the available reports.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-239', 'record-176', 'বীর বিক্রম মো. শাহজাহান আলী', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Describes his training and death in the Jamalpur area: https://songramernotebook.com/archives/502681'),
+      source('source-240', 'record-176', 'মাদারগঞ্জের সেই কিশোর মুক্তিযোদ্ধার আত্মত্যাগ আজও স্মরণীয়', 'Ittefaq', 'NEWS', 'NEEDS_URL_CHECK — Reports his age and burial at Dhanuya Kamalpur: https://www.ittefaq.com.bd/766292/মাদারগঞ্জের-সেই-কিশোর-মুক্তিযোদ্ধার-আত্মত্যাগ-আজও'),
+    ],
+    auditLogs: [
+      audit('audit-186', 'record-176', 'Research draft prepared', 'Archive preparation', 'No exact death date is reported. Record intentionally omits incidentDate; verify the event site and spelling of the village and source.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-177',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Hochan Ali',
+    nameBn: 'হোচেন আলী',
+    district: 'Jhalakathi',
+    upazila: 'Rajapur',
+    village: 'Rajapur police station',
+    incidentDate: '1971-11-22',
+    incidentDescription:
+      'Hochan Ali was reported among the two freedom fighters killed during the Rajapur police station battle beginning on the night of 22 November 1971. The date is the start of an overnight battle, not a confirmed separate death time.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-243', 'record-177', '২৩ নভেম্বর বরিশাল অঞ্চলে সর্বপ্রথম হানাদার মুক্ত হয় রাজাপুর', 'Shomoyer Alo', 'NEWS', 'NEEDS_URL_CHECK — Names Hochan Ali among the fallen in the Rajapur battle: https://www.shomoyeralo.com/news/397302'),
+      source('source-244', 'record-177', 'ঝালকাঠির রাজাপুর পাক হানাদার মুক্ত দিবস আজ', 'RisingBD', 'NEWS', 'NEEDS_URL_CHECK — Reports that two fighters were killed in the overnight battle: https://www.risingbd.com/bangladesh/news/672405'),
+    ],
+    auditLogs: [
+      audit('audit-188', 'record-177', 'Research draft prepared', 'Archive preparation', 'The account also varies the second name as Hosen/Hochan Ali. The date denotes the start of an overnight battle, not a separate confirmed death time.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-178',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdul Malek Patwari (Bir Pratik)',
+    nameBn: 'আবদুল মালেক পাটোয়ারী (বীর প্রতীক)',
+    district: 'Jashore',
+    upazila: 'Benapole area',
+    incidentDescription:
+      'Abdul Malek Patwari is described as a freedom fighter killed during the 1971 Liberation War and awarded Bir Pratik. The available biography does not establish an exact death date or battle location.',
+    verificationStatus: 'DISPUTED',
+    evidenceSources: [
+      source('source-246', 'record-178', 'আবদুল মালেক পাটোয়ারী', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Gives only a general Jashore/Sector 8 account and no exact death date: https://bn.wikipedia.org/wiki/আবদুল_মালেক_পাটোয়ারী'),
+    ],
+    auditLogs: [
+      audit('audit-190', 'record-178', 'Research draft prepared', 'Archive preparation', 'Identity and exact battle details are unresolved. No incident date is assigned; direct URL verification is pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-179',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abul Kalam Azad (Noakhali Bir Bikram)',
+    nameBn: 'আবুল কালাম আজাদ (নোয়াখালীর বীর বিক্রম)',
+    district: 'Noakhali',
+    upazila: 'Not established',
+    incidentDescription:
+      'Abul Kalam Azad, Bir Bikram, is reported to have been killed in an unspecified battle in 1971 after serving in the Pakistan army. The available biography does not establish an exact date or site.',
+    verificationStatus: 'DISPUTED',
+    evidenceSources: [
+      source('source-247', 'record-179', 'আবুল কালাম আজাদ (নোয়াখালীর বীর বিক্রম)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Says that he was killed in an unspecified battle and gives no exact date or location: https://bn.wikipedia.org/wiki/আবুল_কালাম_আজাদ_(নোয়াখালীর_বীর_বিক্রম)'),
+    ],
+    auditLogs: [
+      audit('audit-191', 'record-179', 'Research draft prepared', 'Archive preparation', 'The exact battle, date and location are not established. This record is disputed and should remain pending until independently corroborated.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-180',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Bajlu Mia (Bir Pratik)',
+    nameBn: 'বজলু মিয়া (বীর প্রতীক)',
+    district: 'Narayanganj',
+    upazila: 'Sadar',
+    village: 'Kuripara',
+    incidentDate: '1971-12-15',
+    incidentDescription:
+      'Freedom fighter Bajlu Mia, Bir Pratik, was killed during the joint-force attack at Kuripara on 15 December 1971. The fighting was documented through the next morning.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-248', 'record-180', 'বজলু মিয়া', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places his death at Kuripara on 15 December: https://bn.wikipedia.org/wiki/বজলু_মিয়া'),
+      source('source-249', 'record-180', 'বীর প্রতীক বজলু মিয়া', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Reports the 15 December Kuripara fighting: https://songramernotebook.com/archives/501035'),
+    ],
+    auditLogs: [
+      audit('audit-192', 'record-180', 'Research draft prepared', 'Archive preparation', 'The 15 December date is the battle date; exact moment of martyrdom is not separately established. Direct URL checks are pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-181',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdul Halim (Bir Bikram)',
+    nameBn: 'আবদুল হালিম (বীর বিক্রম)',
+    district: 'Brahmanbaria',
+    upazila: 'Kasba',
+    village: 'Chandpur-Latumura',
+    incidentDate: '1971-11-22',
+    incidentDescription:
+      'Freedom fighter Abdul Halim, Bir Bikram, was killed during the Chandpur-Latumura attack on the night of 22 November 1971, according to historical biographies.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-250', 'record-181', 'আবদুল হালিম (বীর বিক্রম)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places the Chandpur-Latumura attack on 22-23 November: https://bn.wikipedia.org/wiki/আবদুল_হালিম_(বীর_বিক্রম)'),
+      source('source-251', 'record-181', 'তোমাদের এ ঋণ শোধ হবে না', 'Prothom Alo', 'NEWS', 'NEEDS_URL_CHECK — Recounts Halim’s death in the night attack: https://www.prothomalo.com/old-prothomalo/তোমাদের-এ-ঋণ-শোধ-হবে-না-559'),
+    ],
+    auditLogs: [
+      audit('audit-193', 'record-181', 'Research draft prepared', 'Archive preparation', '22 November is the start of an overnight action; exact death time is not established. Direct URL checks are pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-182',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Mohammad Zakir Hossain (Bir Pratik)',
+    nameBn: 'মোহাম্মদ জাকির হোসেন (বীর প্রতীক)',
+    district: 'Brahmanbaria',
+    upazila: 'Kasba',
+    village: 'Salda river-Signalling point',
+    incidentDate: '1971-08-26',
+    incidentDescription:
+      'Freedom fighter Mohammad Zakir Hossain, Bir Pratik, was killed in the Salda river fighting on 26 August 1971, according to his biographical account.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-252', 'record-182', 'জাকির হোসেন (বীর প্রতীক)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places his death in the 26 August Salda river operation: https://bn.wikipedia.org/wiki/জাকির_হোসেন_(বীর_প্রতীক)'),
+      source('source-253', 'record-182', 'বীর প্রতীক মোহাম্মদ জাকির হোসেন', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Describes the 26 August attack and his martyrdom: https://songramernotebook.com/archives/502806'),
+    ],
+    auditLogs: [
+      audit('audit-194', 'record-182', 'Research draft prepared', 'Archive preparation', 'Independent corroboration and direct URL verification remain pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
+  {
+    id: 'record-183',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdul Latif (Bir Pratik)',
+    nameBn: 'আবদুল লতিফ (বীর প্রতীক)',
+    district: 'Brahmanbaria',
+    upazila: 'Kasba',
+    village: 'Mandabhag-Salda river area',
+    incidentDescription:
+      'Havildar Abdul Latif, Bir Pratik, was killed while crossing the river at Mandabhag in the Brahmanbaria-Kumilla border fighting in 1971. The available biography does not establish an exact martyrdom date.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-254', 'record-183', 'আবদুল লতিফ (বীর প্রতীক)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Describes his death at Mandabhag without an exact date: https://bn.wikipedia.org/wiki/আবদুল_লতিফ_(বীর_প্রতীক)'),
+      source('source-255', 'record-183', 'তিন দিক থেকে সাঁড়াশি আক্রমণ', 'Prothom Alo', 'NEWS', 'NEEDS_URL_CHECK — Recounts the Mandabhag river-crossing attack: https://www.prothomalo.com/bangladesh/rtuenrtgyg'),
+    ],
+    auditLogs: [
+      audit('audit-195', 'record-183', 'Research draft prepared', 'Archive preparation', 'No exact death date is established. The incident is not assigned as incidentDate; direct URL verification is pending.', '2026-12-25T14:18:03Z'),
+    ],
+    createdAt: '2026-12-25T14:18:03Z',
+  },
 ]
 
 export const mockVotes: VerificationVote[] = []
