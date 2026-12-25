@@ -134,10 +134,31 @@
 | `record-068` | Nizamuddin Ahmad | PENDING | Banglapedia reports abduction and killing at Rokanpurn, Dhaka, on 12 December 1971. |
 | `record-069` | Nazmul Hoque Sarkar | PENDING | Banglapedia reports he was taken from a Rajshahi hideout after 25 March; exact date and site omitted. |
 
+## Batch 7 — 2026-12-25
+
+- **Records added:** `record-070`–`record-079` (10 records).
+- **Coverage:** Sylhet, Rajshahi, Dhaka, and Narayanganj.
+- **Cumulative records/statuses:** 79; 75 `PENDING`, 4 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** All 10 new records have citations marked `NEEDS_URL_CHECK`; the six Sylhet Medical College records cite the same Banglapedia account. Cumulatively all 79 records need direct URL verification.
+- **Validation:** Build and lint passed; a record check confirmed sequential IDs, status counts, URL-check flags, and unique source/audit IDs. No standalone schema-validation script exists.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-070` | Shamsuddin Ahmed | PENDING | Banglapedia reports he was shot at Sylhet Medical College on 9 April 1971. |
+| `record-071` | Shyamal Kanti Lala | PENDING | Banglapedia names him among hospital staff shot on 9 April 1971. |
+| `record-072` | Mahmudur Rahman | PENDING | Banglapedia names nurse Mahmudur Rahman among hospital staff shot on 9 April 1971. |
+| `record-073` | Muhibur Rahman | PENDING | Banglapedia names peon Md. Muhibur Rahman among hospital staff shot on 9 April 1971. |
+| `record-074` | Mokhlesur Rahman | PENDING | Banglapedia names him among hospital staff shot on 9 April 1971. |
+| `record-075` | Korban Ali | PENDING | Banglapedia names ambulance driver Korban Ali among hospital staff shot on 9 April 1971. |
+| `record-076` | Sukharanjan Samaddar | PENDING | Banglapedia reports his abduction from his Rajshahi residence on 14 April; he was not traced afterward. |
+| `record-077` | Shahid Saber | PENDING | Banglapedia reports he died in the fire at the Daily Sangbad office on 31 March 1971. |
+| `record-078` | Ranada Prasad Saha | DISPUTED | The Daily Star gives two specific abduction sites: the Kumudini Welfare Trust head office (2017) and his Narayanganj residence (2021). |
+| `record-079` | Bhavani Prasad Saha | DISPUTED | Abducted with his father; the same two Daily Star reports disagree on the exact site. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 69 citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 79 citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
@@ -146,4 +167,5 @@
 - Resolve the conflicting date evidence for Mohammad Anwar Hossain.
 - Check the exact dates or killing sites omitted by sources for records `record-049`, `record-051`, `record-053`, `record-058`, `record-060`, `record-065`–`record-067`, and `record-069`; confirm that abduction dates are not misread as death dates.
 - Verify the exact location of the abduction of Khondakar Abul Kashem and the spelling of Rokanpurn in Nizamuddin Ahmad's account.
+- Resolve the conflicting exact abduction site for Ranada Prasad Saha and Bhavani Prasad Saha; verify Bengali name spellings for the six Sylhet Medical College victims.
 - Independently review all records; none is marked `VERIFIED`.
