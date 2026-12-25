@@ -178,10 +178,31 @@
 | `record-090` | Abdul Halim Chowdhury (Jewel) | PENDING | The Daily Star identifies him as a Crack Platoon member arrested in Dhaka on 29 August. |
 | `record-091` | Magfar Ahmed Chowdhury (Azad) | PENDING | The Daily Star identifies him as a Crack Platoon member arrested in Dhaka on 29 August. |
 
+## Batch 9 — 2026-12-25
+
+- **Records added:** `record-092`–`record-101` (10 records).
+- **Coverage:** Rangpur (Saidpur intellectuals executed at Balarkhail).
+- **Cumulative records/statuses:** 101; 94 `PENDING`, 7 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** All 10 new records cite The Daily Star and are marked `NEEDS_URL_CHECK`; Dr Yakub Ali also has a second local-source citation documenting an identity/name discrepancy. Cumulatively all 101 records need direct URL verification.
+- **Validation:** Build and lint passed; a record check confirmed sequential IDs, status counts, URL-check flags, and unique source/audit IDs. No standalone schema-validation script exists.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-092` | Dr Shamsul Haque | PENDING | The Daily Star names the physician and politician among those executed at Balarkhail on 12 April 1971. |
+| `record-093` | Tulsiram Agarwala | PENDING | The Daily Star names him among those executed at Balarkhail on 12 April 1971. |
+| `record-094` | Dr Badiuzzaman | PENDING | The Daily Star names the physician among those executed at Balarkhail on 12 April 1971. |
+| `record-095` | Dr Yakub Ali | DISPUTED | The Daily Star gives Dr Yakub Ali; a local list gives S M Yakub. Whether these are the same person is unconfirmed. |
+| `record-096` | Jamuna Prasad Kedia | PENDING | The Daily Star names the education patron and philanthropist among those executed at Balarkhail on 12 April 1971. |
+| `record-097` | Rameshwar Lal Agarwala | PENDING | The Daily Star names him among those executed at Balarkhail on 12 April 1971. |
+| `record-098` | Harihar Prasad | PENDING | The Daily Star names him among those executed at Balarkhail on 12 April 1971. |
+| `record-099` | Hariram Singhania | PENDING | The Daily Star names the businessman among those executed at Balarkhail on 12 April 1971. |
+| `record-100` | Aminul Haque | PENDING | The Daily Star names the theatre actor among those executed at Balarkhail on 12 April 1971. |
+| `record-101` | Benarasi Lala Gupta | PENDING | The Daily Star names the businessman among those executed at Balarkhail on 12 April 1971. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 91 citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 101 citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
@@ -192,4 +213,5 @@
 - Verify the exact location of the abduction of Khondakar Abul Kashem and the spelling of Rokanpurn in Nizamuddin Ahmad's account.
 - Resolve the conflicting exact abduction site for Ranada Prasad Saha and Bhavani Prasad Saha; verify Bengali name spellings for the six Sylhet Medical College victims.
 - Resolve the 25/26 March date conflict for Mohammad Abdul Muktadir and the Bodi/Badi spelling and identity question; confirm that recorded dates for abductions are not mistaken for death dates.
+- Resolve whether Dr Yakub Ali and S M Yakub are the same Balarkhail victim and confirm Bengali spellings for the newly added Saidpur names.
 - Independently review all records; none is marked `VERIFIED`.
