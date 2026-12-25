@@ -1,6 +1,7 @@
 import { ArrowLeft, CalendarDays, Clipboard, MapPin, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import PilotEntries from '../components/PilotEntries'
 import StatusBadge from '../components/StatusBadge'
 import { useArchiveRecords } from '../lib/archive'
 import { displayName, placeText } from '../lib/display'
@@ -41,17 +42,19 @@ function MartyrDetailPage() {
             <div className="detail-badges"><StatusBadge status={record.verificationStatus} /><span className="record-id">RECORD · {record.id}</span></div>
             <h1 className="page-title">{displayName(record)}</h1>
             {record.nameEn && <p className="detail-bengali" lang="bn">{record.nameBn}</p>}
-            <div className="detail-location"><MapPin size={16} /> {placeText(record.village, record.upazila, record.district)}</div>
+            <div className="detail-location"><MapPin size={16} /> {isHistoricalPreview && 'Recorded address: '}{placeText(record.village, record.upazila, record.district)}</div>
+            {isHistoricalPreview && <p>This address comes from the source. It is not the place of death.</p>}
           </div>
           <section className="detail-section">
             <div className="detail-section-title"><span className="detail-icon"><CalendarDays size={17} /></span><div><span className="eyebrow">Incident details</span><h2>What is documented</h2></div></div>
-            <div className="detail-facts"><div><span>Incident date</span><strong>{record.incidentDate ? new Date(`${record.incidentDate}T00:00:00`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' }) : 'Not specified'}</strong></div><div><span>Event</span><strong>Bangladesh Liberation War, 1971</strong></div>{record.fatherName && <div><span>Father</span><strong>{record.fatherName}</strong></div>}{record.motherName && <div><span>Mother</span><strong>{record.motherName}</strong></div>}{record.birthDate && <div><span>Birth date</span><strong>{record.birthDate}</strong></div>}{record.deathDate && <div><span>Death date</span><strong>{record.deathDate}</strong></div>}{record.categories && <div><span>Classification</span><strong>{record.categories.map((category) => categoryLabels[category]).join('; ')}</strong></div>}</div>
+            {isHistoricalPreview ? <div className="detail-facts">{([['Father', record.fatherName], ['Mother', record.motherName], ['Birth date', record.birthDate], ['Death date', record.deathDate], ['Place of death', undefined], ['Incident date', record.incidentDate], ['Circumstances', record.incidentDescription], ['Classification', record.categories?.map((category) => category === 'MARTYRED_INTELLECTUAL' ? 'Gazetted martyred intellectual' : categoryLabels[category]).join('; ')], ['Human verification', 'Not verified']] as const).map(([label, value]) => <div key={label}><span>{label}</span><strong>{value || 'Unavailable'}</strong></div>)}</div> : <div className="detail-facts"><div><span>Incident date</span><strong>{record.incidentDate ? new Date(`${record.incidentDate}T00:00:00`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' }) : 'Not specified'}</strong></div><div><span>Event</span><strong>Bangladesh Liberation War, 1971</strong></div>{record.fatherName && <div><span>Father</span><strong>{record.fatherName}</strong></div>}{record.motherName && <div><span>Mother</span><strong>{record.motherName}</strong></div>}{record.birthDate && <div><span>Birth date</span><strong>{record.birthDate}</strong></div>}{record.deathDate && <div><span>Death date</span><strong>{record.deathDate}</strong></div>}{record.categories && <div><span>Classification</span><strong>{record.categories.map((category) => categoryLabels[category]).join('; ')}</strong></div>}</div>}
             <p className="detail-description">{record.incidentDescription}</p>
           </section>
           <section className="detail-section">
             <div className="detail-section-title"><span className="detail-icon"><ShieldCheck size={17} /></span><div><span className="eyebrow">Primary sources</span><h2>Evidence attached <span className="inline-count">{record.evidenceSources.length}</span></h2></div></div>
             {record.evidenceSources.length ? <div className="source-list">{record.evidenceSources.map((source) => <article className="source-item" key={source.id}><div className="source-type">{source.sourceType.replace('_', ' ')}</div><div><h3>{source.title}</h3><p>{source.sourceOrganization}{source.publicationYear ? ` · ${source.publicationYear}` : ''}</p><blockquote>{source.citationText}</blockquote>{source.pageNumber && <p>Page {source.pageNumber}</p>}{source.gazetteReference && <p>Gazette: {source.gazetteReference}</p>}{source.accessedOn && <p>Accessed {source.accessedOn}{source.extractionMethod ? ` · extracted from ${source.extractionMethod.toUpperCase()}` : ''}</p>}{source.url && <a className="text-link" href={source.url} target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>}</div></article>)}</div> : <div className="empty-inline">No sources have been attached yet.</div>}
           </section>
+          {isHistoricalPreview && <PilotEntries identityId={record.id} />}
           <section className="detail-section citation-section">
             <div className="detail-section-title"><span className="detail-icon"><Clipboard size={17} /></span><div><span className="eyebrow">Reference this entry</span><h2>Cite this record</h2></div></div>
             <div className="citation-box"><p>{citation}</p><button className="btn btn-secondary btn-small" onClick={copyCitation}>{copied ? 'Copied' : 'Copy citation'}</button></div>
@@ -63,7 +66,7 @@ function MartyrDetailPage() {
           <p className="aside-intro">Changes and review decisions are recorded so the archive can be checked and corrected.</p>
           <ol className="timeline">{[...record.auditLogs].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((item) => <li key={item.id}><span className="timeline-dot" /><time>{new Date(item.createdAt).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' })}</time><strong>{item.action}</strong><p>{item.detail}</p><small>{item.actorLabel}</small></li>)}</ol>
           <Link to="/methodology" className="text-link">How review works <span aria-hidden="true">→</span></Link>
-          {isHistoricalPreview && <div className="illustrative-notice">Awaiting editorial review · Extracted automatically from the cited source.</div>}
+          {isHistoricalPreview && <div className="illustrative-notice">Awaiting human verification · Extracted automatically from the cited source.</div>}
           {!isHistoricalPreview && isMockMode && <div className="illustrative-notice">Sample data · Names and sources on this page are illustrative placeholders.</div>}
         </aside>
       </div>

@@ -2,6 +2,7 @@ import { ArrowUpRight, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { MartyrRecord } from '../types/archive'
 import StatusBadge from './StatusBadge'
+import { isHistoricalPreview } from '../lib/historicalPreview'
 import { displayName, placeText } from '../lib/display'
 
 function MartyrCard({ record }: { record: MartyrRecord }) {
@@ -9,7 +10,7 @@ function MartyrCard({ record }: { record: MartyrRecord }) {
     <article className="martyr-card panel">
       <div className="martyr-card-top">
         <StatusBadge status={record.verificationStatus} />
-        <span className="evidence-count">{record.evidenceSources.length} {record.evidenceSources.length === 1 ? 'source' : 'sources'}</span>
+        <span className="evidence-count">{record.evidenceSources.length} {isHistoricalPreview ? (record.evidenceSources.length === 1 ? 'source entry' : 'source entries') : record.evidenceSources.length === 1 ? 'source' : 'sources'}</span>
       </div>
       <Link to={`/records/${record.id}`} className="martyr-name">
         {displayName(record)}

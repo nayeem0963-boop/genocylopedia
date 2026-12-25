@@ -4,7 +4,7 @@ import { basename, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { createCollector, sha256 } from './collectors/fetch.ts'
 import { applyDecisions, findDuplicates, type Decision } from './deduplication/index.ts'
-import { duplicateReview, evidenceReport, pilotReport, toAppRecords, toCsv } from './exporters/index.ts'
+import { duplicateReview, evidenceReport, pilotReport, toCsv, toPilotDataset } from './exporters/index.ts'
 import { buildImportPayload, toSql } from './importers/plan.ts'
 import type { HistoricalRecord, Mapping, SourceEntry } from './lib/types.ts'
 import { mapTable } from './normalizers/map.ts'
@@ -85,6 +85,17 @@ async function load() {
   return { sources, staged, decisions: await readJson<Decision[]>(join(review, 'duplicate-decisions.json'), []) }
 }
 
+/** Title and date of each document the records came from, taken from the mappings. */
+async function documentsFor(records: HistoricalRecord[], sources: SourceEntry[]) {
+  const folder = join(data, 'sources/mappings')
+  const urls = new Set(records.flatMap((record) => record.evidence.map((item) => item.url)))
+  const mappings = await Promise.all((await readdir(folder)).filter((name) => name.endsWith('.json')).sort().map((name) => readJson<Mapping>(join(folder, name))))
+  return mappings.filter((mapping) => mapping.url && urls.has(mapping.url)).map((mapping) => {
+    const source = sources.find((item) => item.id === mapping.sourceId)!
+    return { title: mapping.documentTitle ?? source.title, date: mapping.documentDate ?? 'not recorded', publisher: source.publisher, url: mapping.url!, gazetteReference: mapping.gazetteReference ?? null }
+  })
+}
+
 async function build() {
   const limit = Number(values.limit)
   if (!Number.isInteger(limit) || limit < 1) throw new Error('--limit must be a positive whole number.')
@@ -103,7 +114,8 @@ async function build() {
   await mkdir(docs, { recursive: true })
   await writeFile(join(review, 'victims_pilot.json'), JSON.stringify(valid, null, 2))
   await writeFile(join(review, 'victims_pilot.csv'), toCsv(valid))
-  await writeFile(join(review, 'preview-records.json'), JSON.stringify(toAppRecords(merged.records, generatedAt), null, 2))
+  const dataset = toPilotDataset({ entries: valid, identities: merged.records, pairs, decisions, documents: await documentsFor(valid, sources), generatedAt })
+  await writeFile(join(review, 'pilot-dataset.json'), JSON.stringify(dataset, null, 2))
   await writeFile(join(review, 'DUPLICATE_REVIEW.md'), duplicateReview(report))
   await writeFile(join(docs, 'PILOT_COLLECTION_REPORT.md'), pilotReport(report))
   await writeFile(join(docs, 'EVIDENCE_VALIDATION_REPORT.md'), evidenceReport(report))

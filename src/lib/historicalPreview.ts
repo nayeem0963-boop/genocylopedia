@@ -1,17 +1,31 @@
-// Local-only preview of collected historical records: `npm run preview:historical`.
-// The DEV guard is replaced at build time, so production bundles contain none of this data.
+// Review modes for collected historical records.
+//   historical: real records, local dev server only (`npm run preview:historical`).
+//   synthetic:  invented records with the same shape, safe to build and host.
+// The mode checks are replaced at build time, so other bundles contain neither dataset.
 import type { MartyrRecord, VictimCategory } from '../types/archive'
+import type { PilotDataset } from '../types/pilot'
 
-export const isHistoricalPreview = import.meta.env.DEV && import.meta.env.MODE === 'historical'
+export const isRealPilot = import.meta.env.DEV && import.meta.env.MODE === 'historical'
+export const isSyntheticPilot = import.meta.env.MODE === 'synthetic'
+export const isHistoricalPreview = isRealPilot || isSyntheticPilot
+
+export async function loadPilotDataset(): Promise<PilotDataset> {
+  if (import.meta.env.MODE === 'synthetic') {
+    return (await import('../data/syntheticPilot.json')).default as unknown as PilotDataset
+  }
+  if (import.meta.env.DEV && import.meta.env.MODE === 'historical') {
+    const files = import.meta.glob<PilotDataset>('../../data/historical/review/pilot-dataset.json', { import: 'default' })
+    const load = Object.values(files)[0]
+    if (load) return load()
+  }
+  throw new Error('No pilot dataset is available. Run "npm run historical -- build".')
+}
 
 export async function loadPreviewRecords(): Promise<MartyrRecord[]> {
-  if (import.meta.env.DEV && import.meta.env.MODE === 'historical') {
-    const files = import.meta.glob<MartyrRecord[]>('../../data/historical/review/preview-records.json', { import: 'default' })
-    const load = Object.values(files)[0]
-    return load ? load() : []
-  }
-  return []
+  return (await loadPilotDataset()).records
 }
+
+export const PILOT_NOTICE = 'Historical pilot dataset — awaiting human verification and publication approval. Record counts do not represent historical casualty totals.'
 
 export const categoryLabels: Record<VictimCategory, string> = {
   CIVILIAN_GENOCIDE_VICTIM: 'Civilian genocide victim',

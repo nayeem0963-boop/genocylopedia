@@ -64,6 +64,9 @@ export interface Mapping {
   /** Why the source supports those categories. Required when categories are given. */
   categoryBasis?: string
   gazetteReference?: string
+  /** Title and date of the document itself, shown to reviewers. */
+  documentTitle?: string
+  documentDate?: string
 }
 
 export interface Evidence {

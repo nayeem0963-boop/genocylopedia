@@ -1,0 +1,15 @@
+# Deploy previews and branch deploys show invented records only. Production builds are unchanged.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[context.deploy-preview]
+  command = "npm run build:synthetic"
+
+[context.branch-deploy]
+  command = "npm run build:synthetic"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

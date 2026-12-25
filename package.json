@@ -9,6 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "preview:historical": "vite --mode historical",
+    "preview:synthetic": "vite --mode synthetic",
+    "build:synthetic": "tsc -b && vite build --mode synthetic",
+    "historical:synthetic": "node --experimental-strip-types scripts/historical-data/synthetic.ts",
     "historical": "node --experimental-strip-types scripts/historical-data/cli.ts",
     "test": "node --experimental-strip-types --test \"tests/**/*.test.ts\"",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json"

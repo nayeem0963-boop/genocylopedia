@@ -439,3 +439,17 @@ button { cursor: pointer; }
   .success-panel { margin: 35px auto; padding: 25px 17px; }
   .success-actions { align-items: stretch; flex-direction: column; }
 }
+
+/* Historical pilot review */
+.pilot-section { margin: 28px 0; line-height: 1.7; }
+.pilot-counts { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0; }
+.pilot-counts div { flex: 1 1 190px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.pilot-counts dt { color: var(--muted); font-size: .82rem; }
+.pilot-counts dd { margin: 6px 0 0; font-size: 1.8rem; }
+.pilot-table-wrap { overflow-x: auto; }
+.pilot-table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: .9rem; }
+.pilot-table th, .pilot-table td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre-line; }
+.pilot-table code { overflow-wrap: anywhere; }
+.pilot-section h2 { margin: 0 0 8px; }
+.detail-section h3 { margin: 18px 0 8px; }
+.pilot-section h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; }

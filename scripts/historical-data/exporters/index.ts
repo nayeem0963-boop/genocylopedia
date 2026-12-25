@@ -1,3 +1,5 @@
+import type { PilotDataset } from '../../../src/types/pilot.ts'
+import type { Decision } from '../deduplication/index.ts'
 import type { MartyrRecord } from '../../../src/types/archive.ts'
 import type { DuplicatePair } from '../deduplication/index.ts'
 import { probableUniqueCount } from '../deduplication/index.ts'
@@ -70,6 +72,62 @@ export function toAppRecords(records: HistoricalRecord[], generatedAt: string): 
     }
   })
 }
+
+const ENCODED = ' (as encoded in the file)'
+const entryNumber = (locator: string) => Number(locator.match(/(\d+)\D*$/)?.[1])
+
+/** What the review interface shows: every source row, plus the identities they add up to. */
+export function toPilotDataset(input: {
+  entries: HistoricalRecord[]
+  identities: HistoricalRecord[]
+  pairs: DuplicatePair[]
+  decisions: Decision[]
+  documents: PilotDataset['documents']
+  generatedAt: string
+  synthetic?: boolean
+}): PilotDataset {
+  const { entries, identities, pairs, decisions, documents, generatedAt, synthetic = false } = input
+  const records = toAppRecords(identities, generatedAt)
+  // Evidence locators say which source rows each identity was built from.
+  const owner = new Map(identities.flatMap((identity, index) => identity.evidence.map((item) => [`${item.documentSha256} ${item.locator}`, records[index].id] as const)))
+  const numberOf = new Map(entries.map((entry) => [entry.sourceRecordId, entryNumber(entry.evidence[0].locator)]))
+  return {
+    synthetic,
+    generatedAt,
+    documents,
+    records,
+    entries: entries.map((entry) => ({
+      entryNumber: numberOf.get(entry.sourceRecordId)!,
+      identityId: owner.get(`${entry.evidence[0].documentSha256} ${entry.evidence[0].locator}`)!,
+      page: entry.evidence[0].page,
+      nameBn: entry.nameBn,
+      fatherName: entry.fatherName,
+      motherName: entry.motherName,
+      village: entry.village,
+      upazila: entry.upazila,
+      district: entry.district,
+      cells: Object.entries(entry.original)
+        .filter(([heading]) => !heading.endsWith(ENCODED))
+        .map(([heading, text]) => ({ heading, text, encoded: entry.original[heading + ENCODED] })),
+      humanChecked: entry.review.extractionChecked,
+    })),
+    duplicates: pairs.map((pair) => {
+      const made = decisions.find(({ a, b }) => (a === pair.a && b === pair.b) || (a === pair.b && b === pair.a))
+      const numbers = [numberOf.get(pair.a)!, numberOf.get(pair.b)!].sort((a, b) => a - b) as [number, number]
+      return { entries: numbers, reasons: pair.reasons, decision: made?.decision ?? 'undecided', note: made?.note ?? '' }
+    }),
+    limitations: LIMITATIONS,
+  }
+}
+
+const LIMITATIONS = [
+  'Text was converted automatically from a legacy Bengali font and no person has checked it against the source.',
+  'The profession column was not compared with the page images.',
+  'The source gives no English names, birth or death dates, circumstances or place of death.',
+  'Village, upazila and district are the recorded address, sometimes a birthplace. They are not where the person was killed.',
+  'Source spellings are kept, including apparent misprints.',
+  'Permission to republish gazette content is unconfirmed.',
+]
 
 export function citation(item: HistoricalRecord['evidence'][number]): string {
   return [item.publisher, item.title, item.gazetteReference, item.page && `page ${item.page}`, item.locator, `accessed ${item.accessedOn}`]
