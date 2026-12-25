@@ -262,10 +262,31 @@
 | `record-130` | Bimal Kumar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
 | `record-131` | Murulidhar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
 
+## Batch 13 — 2026-12-25
+
+- **Records added:** `record-132`–`record-141` (10 records).
+- **Coverage:** Chattogram; Jessore; and Golahat, Saidpur.
+- **Cumulative records/statuses:** 141; 132 `PENDING`, 9 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** The first three records cite Banglapedia, with a second secondary citation for Major AKM Asadul Haq. Seven additional Golahat names come from the same local memorial account cited in the previous batches and await independent corroboration. All new citations are marked `NEEDS_URL_CHECK`; cumulatively all 141 records need direct URL verification.
+- **Validation:** `npm run build`, `npm run lint`, `git diff --check`, and record/source/audit consistency checks passed. IDs are sequential and unique; status counts match the cumulative totals. No separate schema-validation script exists.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-132` | Major AKM Asadul Haq | PENDING | Banglapedia reports detention at the Chittagong CMH and execution on 17 April 1971. |
+| `record-133` | Mashiur Rahman | PENDING | Banglapedia reports his arrest on 25 March and killing at Jessore Cantonment on 25 April 1971. |
+| `record-134` | Sheikh Abdus Salam | PENDING | Banglapedia reports his early-May arrest and killing at Jessore Cantonment on 13 May 1971. |
+| `record-135` | Nita Kumari | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-136` | Pushpa Devi | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-137` | Mangalilal Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-138` | Lalitkumar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-139` | Ranjit Kumar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-140` | Manik Kumar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-141` | Tilok Kumar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 131 citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 141 citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
@@ -280,4 +301,5 @@
 - Resolve whether the railway employee listed as Ayez Uddin is the same person as Ayez Ali, corroborate Phulchand Kedia's name independently, and confirm the reported killing-date chronology for the Azharul Haque/Hamayun Kabir records.
 - Resolve the conflicting fate/date/location claim for Abul Fazal Ziaur Rahman; corroborate the five individually named Golahat victims and verify their Bengali spellings.
 - Corroborate the additional ten Golahat names independently; the source provides little or no identifying detail for some entries, and verify all Bengali spellings.
-- Independently review all 131 records; none is marked `VERIFIED`.
+- Corroborate the additional seven Golahat names from batch 13 independently and verify their Bengali spellings.
+- Independently review all 141 records; none is marked `VERIFIED`.
