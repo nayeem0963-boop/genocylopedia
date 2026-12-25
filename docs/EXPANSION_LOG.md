@@ -220,6 +220,27 @@
 | `record-110` | Phulchand Kedia | PENDING | Named in a local memorial list of those killed at Balarkhail on 12 April; independent corroboration is pending. |
 | `record-111` | Ayez Uddin (also reported as Ayez Ali) | DISPUTED | A local list says Ayez Uddin; The Daily Star says Ayez Ali. Whether these are the same railway employee is unresolved. |
 
+## Batch 11 — 2026-12-25
+
+- **Records added:** `record-112`–`record-121` (10 records).
+- **Coverage:** Dhaka; Rajshahi; Natore; Moulvibazar; and Golahat, Saidpur.
+- **Cumulative records/statuses:** 121; 112 `PENDING`, 9 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** The five biographical records cite Banglapedia; five named Golahat victims cite a local memorial account and await independent corroboration. All new citations are marked `NEEDS_URL_CHECK`; cumulatively all 121 records need direct URL verification.
+- **Validation:** `npm run build`, `npm run lint`, `git diff --check`, and record/source/audit consistency checks passed. IDs are sequential and unique; status counts match the cumulative totals. No separate schema-validation script exists.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-112` | Atiqur Rahman | PENDING | Banglapedia reports his abduction from Gopibagh on 26 September 1971 and that he could not be traced; date records abduction, not confirmed death. |
+| `record-113` | ABM Nurul Alam | PENDING | Banglapedia reports he was shot at the Zoha Hall army camp in Rajshahi on 20 November 1971. |
+| `record-114` | Abul Fazal Ziaur Rahman | DISPUTED | Banglapedia says abducted on 14 April and untraced; Wikipedia lists 23 May death at Dhaka Cantonment, but its narrative says he was never seen again. |
+| `record-115` | M Anwarul Azim | PENDING | Banglapedia reports execution at Gopal Sagar in the North Bengal Sugar Mill residential area after the 5 May 1971 arrest. |
+| `record-116` | Rakhal Chandra Das | PENDING | Banglapedia reports his abduction from Mirzapur Ispahani Tea Garden Hospital on 12 May; he was not traced. |
+| `record-117` | Poonamchand Kedia | PENDING | Named in a local Golahat memorial account; spelling and identity await independent corroboration. |
+| `record-118` | Pradeep Kumar Agarwala | PENDING | Named in a local Golahat memorial account; spelling and identity await independent corroboration. |
+| `record-119` | Rajesh Kumar Agarwala | PENDING | Named in a local Golahat memorial account; spelling and identity await independent corroboration. |
+| `record-120` | Suresh Kedia | PENDING | Named in a local Golahat memorial account; spelling and identity await independent corroboration. |
+| `record-121` | Mita Kedia | PENDING | Named in a local Golahat memorial account; spelling and identity await independent corroboration. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
@@ -236,4 +257,5 @@
 - Resolve the 25/26 March date conflict for Mohammad Abdul Muktadir and the Bodi/Badi spelling and identity question; confirm that recorded dates for abductions are not mistaken for death dates.
 - Resolve whether Dr Yakub Ali and S M Yakub are the same Balarkhail victim and confirm Bengali spellings for the newly added Saidpur names.
 - Resolve whether the railway employee listed as Ayez Uddin is the same person as Ayez Ali, corroborate Phulchand Kedia's name independently, and confirm the reported killing-date chronology for the Azharul Haque/Hamayun Kabir records.
-- Independently review all records; none is marked `VERIFIED`.
+- Resolve the conflicting fate/date/location claim for Abul Fazal Ziaur Rahman; corroborate the five individually named Golahat victims and verify their Bengali spellings.
+- Independently review all 121 records; none is marked `VERIFIED`.
