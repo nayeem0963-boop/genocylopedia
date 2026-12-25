@@ -304,10 +304,31 @@
 | `record-150` | Habibur Rahman (Bir Pratik) | PENDING | A historical account reports his death at Sherpur, Daulatpur, on 26 November; distinct from professor `record-082`. |
 | `record-151` | Sirajul Haque (Bir Pratik) | PENDING | Two accounts report his death at Nakshi border outpost on 4 August. |
 
+## Batch 15 — 2026-12-25
+
+- **Records added:** `record-152`–`record-161` (10 records).
+- **Coverage:** Pirojpur, Magura, Habiganj, Brahmanbaria, Chandpur, Chattogram, and Jhalakathi; each record concerns a distinct incident.
+- **Cumulative records/statuses:** 161; 149 `PENDING`, 12 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** Each record cites accounts returned by live search. Direct DNS/HTTP checks remain unavailable; all new citations are marked `NEEDS_URL_CHECK`. Accounts may share sources and do not necessarily provide independent corroboration.
+- **Validation:** Build, lint, whitespace and record/source/audit consistency checks passed. There is no standalone test or schema-validation script.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-152` | Hirendra Mahajan | PENDING | Prothom Alo reports his killing at the Baleshwar landing on 6 May. |
+| `record-153` | Moktadirul Islam | PENDING | Prothom Alo reports his killing at Kawkhali landing on 22 May; check the spelling. |
+| `record-154` | Abir Hossain | PENDING | Reports describe his death in the 16 October Joyrampur battle. |
+| `record-155` | Zahurul Alam Mukul | PENDING | Reports describe his death in the separate 8 October Binodpur battle. |
+| `record-156` | Ramiz Uddin | PENDING | A memorial account reports death in fighting in the Balumara area on 16 May. |
+| `record-157` | Abdus Salam (Bir Bikram) | PENDING | Accounts report his death near the Salda river on 5 August; distinct from `record-134`. |
+| `record-158` | Abul Hossain (Bir Pratik) | DISPUTED | Wikipedia places Hasnabad in Hajiganj; সংগ্রামের নোটবুক places the battle in Faridganj. Verify the precise site and administrative boundary. |
+| `record-159` | Mohammad Hossain (Bir Pratik) | PENDING | A university history club reports his death in the Karnaphuli river; exact date and upazila are unestablished. |
+| `record-160` | Abdur Razzaq | PENDING | Reports name him among those killed in the overnight Rajapur battle; the date records the start of fighting, not a confirmed death date. |
+| `record-161` | Jahangir Hossain (Bir Pratik) | PENDING | An account describes his death in the Kumira battle; the date denotes the start of the 26–28 March fighting, not a confirmed death date. Distinct from `record-005`. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 151 records' citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 161 records' citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
@@ -325,4 +346,6 @@
 - Corroborate the additional seven Golahat names from batch 13 independently and verify their Bengali spellings.
 - Resolve the identity and Hakimpur/Haripur and Sector 8/Sector 7 discrepancies for `record-148`; resolve whether the differing Sachna accounts in `record-149` describe the same Sirajul Islam and where he died.
 - Independently verify the 10 batch-14 identities, spellings, locations, and source independence; confirm Ruhul Amin's exact death site and that the Amarkhana date denotes the night battle.
-- Independently review all 151 records; none is marked `VERIFIED`.
+- Resolve the Hajiganj/Faridganj location conflict for `record-158`; confirm the exact date and administrative location for `record-159`.
+- Review all batch-15 identities, spellings, locations, and source independence, especially the night-battle and multi-day incident dates in `record-160` and `record-161`.
+- Independently review all 161 records; none is marked `VERIFIED`.

@@ -4587,6 +4587,214 @@ export const mockMartyrs: MartyrRecord[] = [
     ],
     createdAt: '2026-12-25T13:19:25Z',
   },
+  {
+    id: 'record-152',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Hirendra Mahajan',
+    nameBn: 'হীরেন্দ্র মহাজন',
+    district: 'Pirojpur',
+    upazila: 'Pirojpur Sadar',
+    village: 'Baleshwar river landing',
+    incidentDate: '1971-05-06',
+    incidentDescription:
+      'Anti-corruption department officer Hirendra Mahajan was shot at the Baleshwar river landing in Pirojpur on 6 May 1971, according to Prothom Alo. The draft awaits independent review.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-194', 'record-152', 'মুক্তিযুদ্ধে ঝালকাঠি ও পিরোজপুরে নিরীহ মানুষকে হত্যা করে পাকিস্তানের সেনারা', 'Prothom Alo', 'NEWS', 'NEEDS_URL_CHECK — Reports the shooting at the Baleshwar landing on 6 May: https://www.prothomalo.com/bangladesh/মুক্তিযুদ্ধে-ঝালকাঠি-ও-পিরোজপুরে-নিরীহ-মানুষকে'),
+      source('source-195', 'record-152', 'বালেশ্বর নদীর ঘাট বধ্যভূমি', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Recounts his killing and quotes a second account giving 6 May: https://songramernotebook.com/archives/371586'),
+    ],
+    auditLogs: [
+      audit('audit-162', 'record-152', 'Research draft prepared', 'Archive preparation', 'Direct citation checks, spelling and source independence require review.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-153',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Moktadirul Islam',
+    nameBn: 'মোক্তাদিরুল ইসলাম',
+    district: 'Pirojpur',
+    upazila: 'Kawkhali',
+    village: 'Kawkhali launch landing',
+    incidentDate: '1971-05-22',
+    incidentDescription:
+      'Pirojpur College student Moktadirul Islam was killed at Kawkhali launch landing on 22 May 1971, according to Prothom Alo. The draft awaits independent review.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-196', 'record-153', 'মুক্তিযুদ্ধে ঝালকাঠি ও পিরোজপুরে নিরীহ মানুষকে হত্যা করে পাকিস্তানের সেনারা', 'Prothom Alo', 'NEWS', 'NEEDS_URL_CHECK — Names the student and dates his killing at Kawkhali landing: https://www.prothomalo.com/bangladesh/মুক্তিযুদ্ধে-ঝালকাঠি-ও-পিরোজপুরে-নিরীহ-মানুষকে'),
+      source('source-212', 'record-153', 'পাতা | কাউখালী উপজেলা', 'Kawkhali Upazila', 'GOVERNMENT', 'NEEDS_URL_CHECK — Lists মোক্তাদিরুল ইসলাম among the local martyrs; verify the identity match: https://kawkhali.pirojpur.gov.bd/pages/static-pages/697887e735ce18e1c0664107'),
+    ],
+    auditLogs: [
+      audit('audit-163', 'record-153', 'Research draft prepared', 'Archive preparation', 'Review the spelling against additional records; direct URL verification and independent corroboration are pending.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-154',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abir Hossain',
+    nameBn: 'আবীর হোসেন',
+    district: 'Magura',
+    upazila: 'Mohammadpur',
+    village: 'Joyrampur',
+    incidentDate: '1971-10-16',
+    incidentDescription:
+      'Freedom fighter Abir Hossain was killed in the fighting at Joyrampur on 16 October 1971, according to reports drawing on local accounts. This draft awaits independent review.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-197', 'record-154', 'শহীদ দুই কিশোরের বীরত্বগাথা', 'Prothom Alo', 'NEWS', 'NEEDS_URL_CHECK — Reports Abir Hossain’s death at Joyrampur on 16 October: https://www.prothomalo.com/bangladesh/district/n8fxrl5y34'),
+      source('source-198', 'record-154', 'শহিদ আবীর হোসেনের আত্মত্যাগের স্মরণ দিন আজ', 'Jaijaidin', 'NEWS', 'NEEDS_URL_CHECK — Describes his death in the Joyrampur battle: https://www.jaijaidin.news/news/361512'),
+    ],
+    auditLogs: [
+      audit('audit-164', 'record-154', 'Research draft prepared', 'Archive preparation', 'Check source independence, name spelling and direct URLs.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-155',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Zahurul Alam Mukul',
+    nameBn: 'জহুরুল আলম মুকুল',
+    district: 'Magura',
+    upazila: 'Mohammadpur',
+    village: 'Binodpur',
+    incidentDate: '1971-10-08',
+    incidentDescription:
+      'Freedom fighter Zahurul Alam Mukul was killed during the Binodpur battle on 8 October 1971, according to reports based on local and fellow-fighter accounts. This draft awaits independent review.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-199', 'record-155', 'শহীদ দুই কিশোরের বীরত্বগাথা', 'Prothom Alo', 'NEWS', 'NEEDS_URL_CHECK — Names Mukul and dates the Binodpur battle: https://www.prothomalo.com/bangladesh/district/n8fxrl5y34'),
+      source('source-200', 'record-155', 'জ্বর ছিল তাই মায়ের অনুমতি নিয়ে সন্মুখযুদ্ধে গিয়েছিলেন মুকুল', 'Channel i Online', 'NEWS', 'NEEDS_URL_CHECK — Describes the Binodpur fighting and Mukul’s death: https://www.channelionline.com/শহীদ-মুকুল-রক্তে-লেখা-একট/'),
+    ],
+    auditLogs: [
+      audit('audit-165', 'record-155', 'Research draft prepared', 'Archive preparation', 'The Binodpur and Joyrampur battles are separate incidents; source independence and direct URLs require review.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-156',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Ramiz Uddin',
+    nameBn: 'রমিজ উদ্দীন',
+    district: 'Habiganj',
+    upazila: 'Chunarughat',
+    village: 'Balumara',
+    incidentDate: '1971-05-16',
+    incidentDescription:
+      'Freedom fighter Ramiz Uddin, Bir Bikram, was killed in fighting in the Balumara area on 16 May 1971, according to a memorial biography. This draft awaits independent review.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-201', 'record-156', 'Details', 'Shaheed Bir Bikram Ramiz Uddin Cantonment College Alumni Association', 'OTHER', 'NEEDS_URL_CHECK — Its memorial account dates the Balumara fighting to 16 May: https://srccaa.net/history_details/30'),
+      source('source-202', 'record-156', 'রমিজ উদ্দীন', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Describes the Balumara area and fighting: https://bn.wikipedia.org/wiki/রমিজ_উদ্দীন'),
+    ],
+    auditLogs: [
+      audit('audit-166', 'record-156', 'Research draft prepared', 'Archive preparation', 'Verify the exact site, account independence and direct URLs.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-157',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdus Salam (Bir Bikram)',
+    nameBn: 'আবদুস সালাম (বীর বিক্রম)',
+    district: 'Brahmanbaria',
+    upazila: 'Kasba',
+    village: 'Salda river area',
+    incidentDate: '1971-08-05',
+    incidentDescription:
+      'Freedom fighter Abdus Salam, Bir Bikram, was killed in fighting in the Salda river area on 5 August 1971, according to historical accounts. This draft awaits independent review.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-203', 'record-157', 'নায়েক সুবেদার ও শহীদ মুক্তিযোদ্ধা বীর বিক্রম আব্দুস সালাম', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Describes fighting on 5 August in the Salda river area: https://songramernotebook.com/archives/497148'),
+      source('source-204', 'record-157', 'আবদুস সালাম (বীর বিক্রম)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Gives the date and Salda river area: https://bn.wikipedia.org/wiki/আবদুস_সালাম_(বীর_বিক্রম)'),
+    ],
+    auditLogs: [
+      audit('audit-167', 'record-157', 'Research draft prepared', 'Archive preparation', 'Distinct from Sheikh Abdus Salam in record-134; confirm source independence and exact site. Direct URLs are unchecked.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-158',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abul Hossain (Bir Pratik)',
+    nameBn: 'আবুল হোসেন (বীর প্রতীক)',
+    district: 'Chandpur',
+    upazila: 'Hajiganj / Faridganj (disputed)',
+    village: 'Hasnabad',
+    incidentDate: '1971-08-28',
+    incidentDescription:
+      'Freedom fighter Abul Hossain, Bir Pratik, was killed during fighting at Hasnabad on 28 August 1971. The cited accounts disagree on whether the site is in Hajiganj or Faridganj; the administrative location requires review.',
+    verificationStatus: 'DISPUTED',
+    evidenceSources: [
+      source('source-205', 'record-158', 'আবুল হোসেন (বীর প্রতীক)', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Places Hasnabad in Hajiganj and dates the fighting to 28 August: https://bn.wikipedia.org/wiki/আবুল_হোসেন_(বীর_প্রতীক)'),
+      source('source-206', 'record-158', '1971.08.28 | হাসনাবাদ বাজার যুদ্ধ (ফরিদগঞ্জ, চাঁদপুর)', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Places the Hasnabad battle in Faridganj and identifies Abul Hossain: https://songramernotebook.com/archives/504440'),
+    ],
+    auditLogs: [
+      audit('audit-168', 'record-158', 'Research draft prepared', 'Archive preparation', 'The Wikipedia account names Hajiganj; সংগ্রামের নোটবুক names Faridganj. Verify the precise site and present-day administrative boundary; direct URLs and source independence are unchecked.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-159',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Mohammad Hossain (Bir Pratik)',
+    nameBn: 'মোহাম্মদ হোসেন (বীর প্রতীক)',
+    district: 'Chattogram',
+    upazila: 'Not established',
+    village: 'Karnaphuli river',
+    incidentDescription:
+      'Naval commando Mohammad Hossain, Bir Pratik, died in the Karnaphuli river during the Liberation War, according to Chittagong University’s History Club. The exact date and administrative location are not established in the available account. This draft awaits review.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-207', 'record-159', 'শহীদ মোহাম্মদ হোসেন বীর প্রতীক', 'History Club Chittagong University', 'OTHER', 'NEEDS_URL_CHECK — The account places his death in the Karnaphuli river during the war: https://bdhistoryclub.org/portfolio/শহীদ-মোহাম্মদ-হোসেন-বীর-প/'),
+    ],
+    auditLogs: [
+      audit('audit-169', 'record-159', 'Research draft prepared', 'Archive preparation', 'Exact date and upazila are not established; direct URL and independent corroboration require review.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-160',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Abdur Razzaq',
+    nameBn: 'আব্দুর রাজ্জাক',
+    district: 'Jhalakathi',
+    upazila: 'Rajapur',
+    village: 'Rajapur police station',
+    incidentDate: '1971-11-22',
+    incidentDescription:
+      'Freedom fighter Abdur Razzaq was killed in the Rajapur police station battle, which began on the night of 22 November 1971 and continued into the following morning, according to news reports. The date records the start of the battle, not a separately established time of death.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-208', 'record-160', '২৩ নভেম্বর বরিশাল অঞ্চলে সর্বপ্রথম হানাদার মুক্ত হয় রাজাপুর', 'Shomoyer Alo', 'NEWS', 'NEEDS_URL_CHECK — Names Razzaq among the dead and describes the overnight battle: https://www.shomoyeralo.com/news/397302'),
+      source('source-209', 'record-160', '৫৫ বছরেও সংরক্ষিত হয়নি রাজাপুরের বধ্যভূমি', 'The Daily Campus', 'NEWS', 'NEEDS_URL_CHECK — Reports Razzaq’s death in the Rajapur battle: https://thedailycampus.com/cities-villages/283479'),
+    ],
+    auditLogs: [
+      audit('audit-170', 'record-160', 'Research draft prepared', 'Archive preparation', 'The recorded date is the start of an overnight battle. Check identity, spelling, source independence and URLs.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
+  {
+    id: 'record-161',
+    eventId: BANGLADESH_EVENT_ID,
+    nameEn: 'Jahangir Hossain (Bir Pratik)',
+    nameBn: 'জাহাঙ্গীর হোসেন (বীর প্রতীক)',
+    district: 'Chattogram',
+    upazila: 'Sitakunda',
+    village: 'Kumira',
+    incidentDate: '1971-03-26',
+    incidentDescription:
+      'Freedom fighter Jahangir Hossain, Bir Pratik, died in the early resistance fighting at Kumira, according to a historical account. The date records the beginning of fighting described as lasting 26–28 March 1971, not a confirmed date of death.',
+    verificationStatus: 'PENDING',
+    evidenceSources: [
+      source('source-210', 'record-161', 'বীর প্রতীক জাহাঙ্গীর হোসেন', 'সংগ্রামের নোটবুক', 'OTHER', 'NEEDS_URL_CHECK — Describes his sacrifice at Kumira during the early resistance: https://songramernotebook.com/archives/499309'),
+      source('source-211', 'record-161', 'জাহাঙ্গীর হোসেন', 'Wikipedia', 'OTHER', 'NEEDS_URL_CHECK — Describes the Kumira fighting as taking place from 26 to 28 March: https://bn.wikipedia.org/wiki/জাহাঙ্গীর_হোসেন'),
+    ],
+    auditLogs: [
+      audit('audit-171', 'record-161', 'Research draft prepared', 'Archive preparation', 'Distinct from Captain Mahiuddin Jahangir in record-005. Exact death date, source independence and direct URLs require review.', '2026-12-25T14:05:53Z'),
+    ],
+    createdAt: '2026-12-25T14:05:53Z',
+  },
 ]
 
 export const mockVotes: VerificationVote[] = []
