@@ -199,10 +199,31 @@
 | `record-100` | Aminul Haque | PENDING | The Daily Star names the theatre actor among those executed at Balarkhail on 12 April 1971. |
 | `record-101` | Benarasi Lala Gupta | PENDING | The Daily Star names the businessman among those executed at Balarkhail on 12 April 1971. |
 
+## Batch 10 — 2026-12-25
+
+- **Records added:** `record-102`–`record-111` (10 records).
+- **Coverage:** Thatta, Pakistan; Dhaka; Chattogram; and Rangpur.
+- **Cumulative records/statuses:** 111; 103 `PENDING`, 8 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** All 10 new records have citations marked `NEEDS_URL_CHECK`; Phulchand Kedia's record awaits independent corroboration, and Ayez Uddin/Ayez Ali is flagged as a possible identity conflict. Cumulatively all 111 records need direct URL verification.
+- **Validation:** Build and lint passed; a record check confirmed sequential IDs, status counts, URL-check flags, and unique source/audit IDs. No standalone schema-validation script exists.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-102` | Matiur Rahman | PENDING | Banglapedia reports his death in the 20 August 1971 training-aircraft crash near Thatta, Pakistan, while attempting to join the Liberation War. |
+| `record-103` | Syed Nazmul Haque | PENDING | Banglapedia reports his abduction from Purana Paltan on 10 December; his body was not recovered. |
+| `record-104` | Sirajuddin Hossain | PENDING | Banglapedia reports his arrest from Chamelibagh on 10 December and subsequent killing; no separate death date is stated. |
+| `record-105` | Azharul Haque | PENDING | Banglapedia reports his body was found on 16 November near Notre Dame College; The Daily Star reports the killing on 15 November. |
+| `record-106` | ABM Hamayun Kabir | PENDING | Banglapedia and The Daily Star report his killing with Dr Azharul Haque; body found on 16 November. |
+| `record-107` | Mohammad Sadat Ali | PENDING | Banglapedia reports his arrest from his university residence on 26 April; he was not traced afterward. |
+| `record-108` | Muhammad Shafi | PENDING | Banglapedia reports detention on 7 April, brief release, renewed detention, and a reported killing; his body was not found. |
+| `record-109` | Khondakar Ehsanul Haque | PENDING | Banglapedia reports his detention with Muhammad Shafi and that he was reported killed; his body was not found. |
+| `record-110` | Phulchand Kedia | PENDING | Named in a local memorial list of those killed at Balarkhail on 12 April; independent corroboration is pending. |
+| `record-111` | Ayez Uddin (also reported as Ayez Ali) | DISPUTED | A local list says Ayez Uddin; The Daily Star says Ayez Ali. Whether these are the same railway employee is unresolved. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 101 citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 111 citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
@@ -214,4 +235,5 @@
 - Resolve the conflicting exact abduction site for Ranada Prasad Saha and Bhavani Prasad Saha; verify Bengali name spellings for the six Sylhet Medical College victims.
 - Resolve the 25/26 March date conflict for Mohammad Abdul Muktadir and the Bodi/Badi spelling and identity question; confirm that recorded dates for abductions are not mistaken for death dates.
 - Resolve whether Dr Yakub Ali and S M Yakub are the same Balarkhail victim and confirm Bengali spellings for the newly added Saidpur names.
+- Resolve whether the railway employee listed as Ayez Uddin is the same person as Ayez Ali, corroborate Phulchand Kedia's name independently, and confirm the reported killing-date chronology for the Azharul Haque/Hamayun Kabir records.
 - Independently review all records; none is marked `VERIFIED`.
