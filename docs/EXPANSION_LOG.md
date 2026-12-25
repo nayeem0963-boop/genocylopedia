@@ -96,31 +96,54 @@
 - **Records added:** `record-048`–`record-059` (12 records).
 - **Cumulative records/statuses:** 59; 57 `PENDING`, 2 `DISPUTED`, 0 `VERIFIED`.
 - **Sources:** All 12 new records have citations marked `NEEDS_URL_CHECK`; cumulatively all 59 records need direct URL verification.
-- **Validation:** Pending for this batch.
+- **Validation:** Build and lint passed; no test or standalone schema-validation script exists.
 
 | ID | Subject | Status | Research / review note |
 | --- | --- | --- | --- |
-| `record-048` | Mofazzal Haider Chaudhuri | PENDING | Research draft; source URL requires direct verification. |
-| `record-049` | Anwar Pasha | PENDING | Research draft; source URL requires direct verification. |
-| `record-050` | Munier Chowdhury | PENDING | Research draft; source URL requires direct verification. |
-| `record-051` | Shahidullah Kaiser | PENDING | Research draft; source URL requires direct verification. |
-| `record-052` | Meherun Nesa | PENDING | Research draft; source URL requires direct verification. |
-| `record-053` | Kosiruddin Talukder | PENDING | Research draft; source URL requires direct verification. |
-| `record-054` | Nirmala Nandi | PENDING | Research draft; source URL requires direct verification. |
-| `record-055` | Anita | PENDING | Research draft; only the single name reported by the source is used; no surname inferred. |
-| `record-056` | Jyotirmoy Guhathakurta | PENDING | Research draft; source URL requires direct verification. |
-| `record-057` | Govinda Chandra Dev | PENDING | Research draft; source URL requires direct verification. |
-| `record-058` | ANM Muniruzzaman | PENDING | Research draft; source URL requires direct verification. |
-| `record-059` | Santosh Chandra Bhattacharyya | PENDING | Research draft; source URL requires direct verification. |
+| `record-048` | Mofazzal Haider Chaudhuri | PENDING | Banglapedia and Prothom Alo support abduction and killing on 14 December; the report places the abduction at a family home in Shantibagh. |
+| `record-049` | Anwar Pasha | PENDING | Banglapedia reports abduction from his university flat and killing at Mirpur shortly before 16 December; exact date omitted. |
+| `record-050` | Munier Chowdhury | PENDING | Banglapedia describes abduction and killing shortly before the end of the war; BSS includes him among the intellectual martyrs commemorated on 14 December. |
+| `record-051` | Shahidullah Kaiser | PENDING | Banglapedia reports he was taken on the night of 14 December and never returned; no separate death date or body recovery is stated. |
+| `record-052` | Meherun Nesa | PENDING | Banglapedia reports she was killed at her Mirpur residence on 27 March 1971. |
+| `record-053` | Kosiruddin Talukder | PENDING | Banglapedia dates his abduction to 29 May and reports his body was found later near Majhira; exact death date and upazila omitted. |
+| `record-054` | Nirmala Nandi | PENDING | The Daily Star names her among those killed at Morar Bhita on 15 May 1971. |
+| `record-055` | Anita | PENDING | The Daily Star names seven-year-old Anita among those killed at Morar Bhita; source gives no surname, which was not inferred. |
+| `record-056` | Jyotirmoy Guhathakurta | PENDING | Banglapedia reports he was shot on 25 March and died at Dhaka Medical College Hospital on 30 March. |
+| `record-057` | Govinda Chandra Dev | PENDING | Banglapedia reports he was killed on 26 March and buried in the Jagannath Hall mass grave. |
+| `record-058` | ANM Muniruzzaman | PENDING | Banglapedia reports the 25 March attack on his residence and the deaths of family members; exact residence address omitted. |
+| `record-059` | Santosh Chandra Bhattacharyya | PENDING | Banglapedia reports his killing on 14 December; exact site omitted. |
+
+## Batch 6 — 2026-12-25
+
+- **Records added:** `record-060`–`record-069` (10 records).
+- **Coverage:** Rajshahi, Sylhet, Kurigram, Dhaka, Pabna, and Bagerhat.
+- **Cumulative records/statuses:** 69; 67 `PENDING`, 2 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** All 10 new records have Banglapedia citations marked `NEEDS_URL_CHECK`; Ashfakus Samad also has a Daily Star citation. Cumulatively all 69 records need direct URL verification.
+- **Validation:** Build and lint passed; a record check confirmed sequential IDs, status counts, and a `NEEDS_URL_CHECK` citation on every record. No standalone schema-validation script exists.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-060` | Mamun Mahmud | PENDING | Banglapedia reports his removal to the Rajshahi cantonment on 26 March and a radio report of the DIG's killing on 13 April; exact death date is not established. |
+| `record-061` | Khwaja Nizamuddin Bhuyan | PENDING | Banglapedia reports his death in battle near Atgram Road market, Kanaighat, on 4 September 1971. |
+| `record-062` | Abu Mayeen Ashfakus Samad | PENDING | Banglapedia and The Daily Star support his death at Raiganj Bridge in Nageshwari on 20 November 1971. |
+| `record-063` | Selina Parvin | PENDING | Banglapedia reports abduction from Siddheswari on 13 December and killing at Rayer Bazar; the record date is the abduction date. |
+| `record-064` | Anudvaipayan Bhattacharya | PENDING | Banglapedia reports he was shot dead at Jagannath Hall on the night of 25 March 1971. |
+| `record-065` | ANM Gholam Mostafa | PENDING | Banglapedia reports abduction from Gopibagh on 11 December; he was never traced and was reported killed, with no confirmed death date. |
+| `record-066` | Khondakar Abul Kashem | PENDING | Banglapedia reports abduction near Chhondaha Bridge on 9 September and no later trace; exact bridge location needs review. |
+| `record-067` | Mohammad Moazzem Hossain | PENDING | Banglapedia reports he was shot by Razakars on 28 October while returning from Badokhali camp; exact killing site omitted. |
+| `record-068` | Nizamuddin Ahmad | PENDING | Banglapedia reports abduction and killing at Rokanpurn, Dhaka, on 12 December 1971. |
+| `record-069` | Nazmul Hoque Sarkar | PENDING | Banglapedia reports he was taken from a Rajshahi hideout after 25 March; exact date and site omitted. |
 
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 59 citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 69 citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
 - Confirm the names, identities, and Bengali spellings of the Chowdhurybari victims, including Kakoli's single-name identity.
 - Check the Jekrul/Zikrul spelling variant, Saroz Kumar Nath Adhikari's death date versus documented abduction date, and Mirzapur Union victim spellings and village assignments.
 - Resolve the conflicting date evidence for Mohammad Anwar Hossain.
+- Check the exact dates or killing sites omitted by sources for records `record-049`, `record-051`, `record-053`, `record-058`, `record-060`, `record-065`–`record-067`, and `record-069`; confirm that abduction dates are not misread as death dates.
+- Verify the exact location of the abduction of Khondakar Abul Kashem and the spelling of Rokanpurn in Nizamuddin Ahmad's account.
 - Independently review all records; none is marked `VERIFIED`.
