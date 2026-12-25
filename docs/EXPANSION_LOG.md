@@ -42,6 +42,31 @@
 - **Cumulative source URL status:** all 34 records need direct URL verification; every evidence citation is marked `NEEDS_URL_CHECK`.
 - **Validation status:** build and lint passed. TypeScript build validates record types; the repository has no test or standalone schema-validation script.
 
+## Batch 4 — 2026-12-25
+
+- **Records added:** `record-035`–`record-047` (13 records).
+- **Coverage:** Rangpur, Narsingdi, Jashore, and Bogura.
+- **Cumulative records:** 47 (`record-001`–`record-047`).
+- **Cumulative record statuses:** 45 `PENDING`; 2 `DISPUTED`; 0 `VERIFIED`.
+- **Cumulative source URL status:** all 47 records need direct URL verification; every evidence citation is marked `NEEDS_URL_CHECK`.
+- **Validation status:** build and lint passed. TypeScript build validates record types; the repository has no test or standalone schema-validation script.
+
+| ID | Subject | Record status | Source status / note |
+| --- | --- | --- | --- |
+| `record-035` | Jekrul Haque | Pending | Banglapedia reports he was executed near Rangpur Cantonment on 12 April 1971; URL needs direct check. |
+| `record-036` | Saroz Kumar Nath Adhikari | Pending | Banglapedia reports arrest on 28 August and later killing near Panchdona; the date records arrest, not a confirmed death date. URL needs direct check. |
+| `record-037` | Abul Kashem Miah | Pending | BSS reports abduction and killing at Airkhamar school, Borobari, on 9 November 1971; URL needs direct check. |
+| `record-038` | Moktar Elahi | Pending | BSS reports he was martyred at the same Airkhamar site on 9 November 1971; URL needs direct check. |
+| `record-039` | Mohammad Anwar Hossain | Disputed | One page gives 29 March 1971; Banglapedia describes the encounter after a 30 March disarm order but gives no date. Date withheld pending review; URLs need direct check. |
+| `record-040` | Azhar Ali Fakir | Pending | Mirzapur Union’s official page lists him among the 24 victims killed on 26 April 1971; URL needs direct check. |
+| `record-041` | Osman Gani Fakir | Pending | Mirzapur Union’s official page lists him among the 24 victims killed on 26 April 1971; URL needs direct check. |
+| `record-042` | Azizur Rahman Fakir | Pending | Mirzapur Union’s official page lists him among the 24 victims killed on 26 April 1971; URL needs direct check. |
+| `record-043` | Ekramul Haque Fakir | Pending | Mirzapur Union’s official page lists him among the 24 victims killed on 26 April 1971; URL needs direct check. |
+| `record-044` | Sujir Uddin Fakir | Pending | Mirzapur Union’s official page lists him among the 24 victims killed on 26 April 1971; URL needs direct check. |
+| `record-045` | Sekendar Ali | Pending | Mirzapur Union’s official page lists him among the 24 victims killed on 26 April 1971; URL needs direct check. |
+| `record-046` | Bulu Majan Mia | Pending | Mirzapur Union’s official page lists him among the 24 victims killed on 26 April 1971; URL needs direct check. |
+| `record-047` | Jopi Pramanik | Pending | Mirzapur Union’s official page lists him among the 24 victims killed on 26 April 1971; URL needs direct check. |
+
 | ID | Subject | Record status | Source status / note |
 | --- | --- | --- | --- |
 | `record-023` | Mohammad Fazle Rabbee | Pending | Banglapedia reports abduction from Siddheswari on 15 December and body recovery on 18 December; URL needs direct check. |
@@ -75,9 +100,11 @@
 ### Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 22 cited source records marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 47 cited source records marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm the city-level location labels and Bengali name spellings for records where sources do not provide a formal upazila or a Bengali spelling. In particular, verify the Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and the exact death site for Lutfunnahar Helen.
 - Confirm the names, identities, and Bengali spellings of the Chowdhurybari victims, including the single-name identity of Kakoli.
-- Complete independent community review for all 34 records; none is marked verified.
+- Check the Jekrul/Zikrul spelling variant, Saroz Kumar Nath Adhikari's death date versus the documented abduction date, and the Mirzapur Union victim spellings and village assignments.
+- Resolve the conflicting date evidence for Mohammad Anwar Hossain.
+- Complete independent community review for all 47 records; none is marked verified.
