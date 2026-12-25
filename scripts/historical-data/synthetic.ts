@@ -1,8 +1,8 @@
-// Invents 100 entries shaped like the real pilot (one repeated person at 53 and 55) for hosted
-// UI review. Nothing here comes from a source document. Output: src/data/syntheticPilot.json
+// Invents entries shaped like the real registry (100 gazette-like rows with one repeated person at
+// 53 and 55, plus three second-dataset records) for hosted UI review. Nothing here comes from a source document. Output: src/data/syntheticPilot.json
 import { writeFile } from 'node:fs/promises'
-import { applyDecisions, findDuplicates, type Decision } from './deduplication/index.ts'
-import { toPilotDataset } from './exporters/index.ts'
+import type { MartyrRecord } from '../../src/types/archive.ts'
+import { buildRegistry, toDataset, type RegistryDecision } from './registry/index.ts'
 import type { HistoricalRecord } from './lib/types.ts'
 
 const GENERATED_AT = '2026-01-01T00:00:00.000Z'
@@ -34,14 +34,30 @@ function entry(number: number): HistoricalRecord {
   }
 }
 
+/** A record in the app's shape, standing in for the second dataset. */
+function draft(number: number, person: number): MartyrRecord {
+  const id = `record-${number}`
+  return {
+    id, eventId: 'bangladesh-1971', nameEn: `Synthetic Person ${number}`, nameBn: `কৃত্রিম ব্যক্তি ${digits(person)}`,
+    district: 'Synthetic District', upazila: '', incidentDescription: 'Invented summary for interface review.',
+    verificationStatus: number === 3 ? 'DISPUTED' : 'PENDING',
+    evidenceSources: [{ id: `${id}-s`, martyrId: id, title: 'Synthetic citation', sourceOrganization: 'Invented for interface review', sourceType: 'OTHER', citationText: 'Synthetic citation. No real source.' }],
+    auditLogs: [], createdAt: GENERATED_AT,
+  }
+}
+
 export function syntheticDataset() {
-  const entries = Array.from({ length: 100 }, (_, index) => entry(index + 1))
-  const decisions: Decision[] = [{ a: 'SYNTHETIC:entry-55', b: 'SYNTHETIC:entry-53', decision: 'same', note: 'Invented example of a provisional decision.' }]
-  const pairs = findDuplicates(entries)
-  return toPilotDataset({
-    entries, identities: applyDecisions(entries, pairs, decisions).records, pairs, decisions, generatedAt: GENERATED_AT, synthetic: true,
-    documents: [{ title: 'Synthetic source document', date: '2026-01-01', publisher: 'Invented for interface review', url: null, gazetteReference: null }],
-  })
+  const gazette = Array.from({ length: 100 }, (_, index) => entry(index + 1))
+  const app = [draft(1, 2), draft(2, 9), draft(3, 101)]
+  const example = { confidence: 'medium' as const, evidence: 'Invented example.', reasoning: 'Invented example of a reviewed decision.' }
+  const decisions: RegistryDecision[] = [
+    { a: 'gazette:55', b: 'gazette:53', class: 'owner_provisional', ...example },
+    { a: 'gazette:2', b: 'app:record-1', class: 'confirmed', ...example },
+    { a: 'gazette:9', b: 'app:record-2', class: 'probable', ...example },
+  ]
+  return toDataset(buildRegistry({ gazette, app, decisions, generatedAt: GENERATED_AT }),
+    [{ title: 'Synthetic source document', date: '2026-01-01', publisher: 'Invented for interface review', url: null, gazetteReference: null }],
+    GENERATED_AT, true)
 }
 
 if (import.meta.filename === process.argv[1]) {

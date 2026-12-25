@@ -6,7 +6,7 @@ import { useArchiveRecords } from '../lib/archive'
 import type { VerificationStatus } from '../types/archive'
 import StatusBadge from '../components/StatusBadge'
 import { categoryLabels, isHistoricalPreview } from '../lib/historicalPreview'
-import { searchKey } from '../lib/search'
+import { matchesName } from '../lib/search'
 
 const pageSize = 6
 const statuses: VerificationStatus[] = ['VERIFIED', 'IN_REVIEW', 'PENDING', 'DISPUTED', 'REJECTED']
@@ -25,7 +25,7 @@ function EventHubPage() {
   const upazilas = [...new Set(allRecords.filter((record) => !district || record.district === district).map((record) => record.upazila).filter(Boolean))].sort()
   const filtered = allRecords.filter((record) => {
     const text = `${record.nameEn} ${record.nameBn} ${record.district} ${record.upazila} ${record.village ?? ''} ${record.incidentDescription}`.toLocaleLowerCase()
-    return (!keyword.trim() || (isHistoricalPreview ? searchKey(text).includes(searchKey(keyword)) : text.includes(keyword.trim().toLocaleLowerCase())))
+    return (!keyword.trim() || (isHistoricalPreview ? matchesName(keyword, [text, record.nameBn, ...record.altNames ?? []]) : text.includes(keyword.trim().toLocaleLowerCase())))
       && (!upazila || record.upazila === upazila)
       && (!district || record.district === district)
       && (!status || record.verificationStatus === status)

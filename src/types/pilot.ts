@@ -1,9 +1,14 @@
-import type { MartyrRecord } from './archive.ts'
+import type { MartyrRecord, VictimCategory } from './archive.ts'
 
-/** One row of the source document, kept as extracted even when two rows are judged to be one person. */
+/** One source entry, kept as extracted even when two entries are judged to be one person. */
 export interface PilotEntry {
-  entryNumber: number
-  /** Id of the provisional identity this row belongs to. */
+  /** Stable reference such as "gazette:15" or "app:record-064". */
+  key: string
+  label: string
+  dataset: 'gazette' | 'app'
+  /** Serial number in the gazette; null for other datasets. */
+  entryNumber: number | null
+  /** Id of the provisional identity this entry belongs to. */
   identityId: string
   page: string | null
   nameBn: string | null
@@ -24,6 +29,50 @@ export interface PilotDataset {
   entries: PilotEntry[]
   /** Provisional identities, in the app's own record shape. */
   records: MartyrRecord[]
-  duplicates: { entries: [number, number]; reasons: string[]; decision: 'same' | 'distinct' | 'undecided'; note: string }[]
+  /** Every pair of entries that was compared because the names resemble each other. */
+  candidates: RegistryCandidate[]
+  counts: RegistryCounts
   limitations: string[]
+}
+
+export interface RegistryCandidate {
+  a: string
+  b: string
+  signal: string
+  class: 'confirmed' | 'owner_provisional' | 'probable' | 'possible' | 'distinct' | 'insufficient'
+  confidence: 'high' | 'medium' | 'low'
+  evidence: string
+  reasoning: string
+}
+
+export interface RegistryCounts {
+  sourceEntries: number
+  identities: number
+  confirmedDuplicateEntries: number
+  ownerProvisionalMerges: number
+  probableCandidates: number
+  unresolvedCandidates: number
+  distinctPairs: number
+  humanVerified: number
+  awaitingVerification: number
+}
+
+/** One individual in the master registry. */
+export interface RegistryIdentity {
+  id: string
+  nameBn: string
+  searchNameBn: string
+  nameEn: string | null
+  alternativeSpellings: string[]
+  fatherName: string | null
+  motherName: string | null
+  address: { village: string | null; upazila: string | null; district: string | null } | null
+  reportedPlaces: string[]
+  categories: VictimCategory[]
+  sourceKeys: string[]
+  verificationStatus: 'PENDING' | 'DISPUTED'
+  humanVerified: false
+  duplicateHistory: { a: string; b: string; class: string; confidence: string; evidence: string; reasoning: string }[]
+  openCandidates: { with: string; class: string }[]
+  conflicts: string[]
 }

@@ -6,6 +6,8 @@ Runs on your computer, outside the browser app. Needs Node 22.13 or later. Proce
 npm run historical -- check-registry
 npm run historical -- extract data/historical/sources/mappings/<name>.json
 npm run historical -- build --limit 100
+npm run historical -- import-records <copy of mockData.ts>
+npm run historical -- registry --limit 100
 npm run preview:historical
 ```
 
@@ -34,6 +36,10 @@ Ruled tables with wrapped cells use `pdfRowStartColumn` (the serial-number colum
 
 - `extraction-checks.json`: list of source record IDs a person has compared with the document.
 - `duplicate-decisions.json`: `[{"a": "<id>", "b": "<id>", "decision": "same" | "distinct", "note": "why"}]`. A "same" decision keeps the fields of `a` and adds `b`'s citation with its own source text, so put the fuller entry first. Unresolved exact and probable pairs are left out of the preview's merge and of imports.
+
+## Master registry
+
+`registry` combines the gazette entries with named records from the app's data file into one list of individuals. `data/historical/review/registry-decisions.json` holds the reviewed pair decisions: `[{"a": "gazette:15", "b": "app:record-001", "class": "confirmed | owner_provisional | probable | possible | distinct | insufficient", "confidence": "high | medium | low", "evidence": "…", "reasoning": "…"}]`. Only `confirmed` and `owner_provisional` merge; `a` keeps its fields. Pairs with similar names and no decision are listed as unresolved. See `APPLICATION_INTEGRATION_REPORT.md`.
 
 ## Limits
 

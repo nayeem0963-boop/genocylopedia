@@ -200,3 +200,11 @@ Used for the figures and descriptions marked as reported:
 - <https://dailyinqilab.com/editorial/news/971863>
 - <https://www.dhakatribune.com/bangladesh/nation/398372/>
 - <https://bdnews24.com/bangladesh/survey-reveals-new-information-about-1971-genocide-by-pakistan-in-bangladesh>
+
+## Second dataset in the master registry: draft records in pull request 2
+
+- **What it is:** 183 named records in `src/data/mockData.ts` on `feat/autonomous-records-expansion`, beside 6 demo samples that are left out.
+- **Who wrote it:** an earlier AI session, from web search results. Its own log marks every citation `NEEDS_URL_CHECK`.
+- **Citations:** 244, mostly Banglapedia, Wikipedia, সংগ্রামের নোটবুক, The Daily Star and Prothom Alo. On 2026-12-25 the 64 distinct Banglapedia links answered with a page. No page content was compared, and no other publisher's links were opened.
+- **Reuse:** not established. Several publishers reserve all rights.
+- **Treatment:** provisional and unverified. Summaries are shown as unverified text.

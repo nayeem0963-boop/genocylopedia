@@ -60,6 +60,9 @@ export interface MartyrRecord {
   eventId: string
   nameEn: string
   nameBn: string
+  /** Other documented spellings, and whether district and village are a home address. */
+  altNames?: string[]
+  placeKind?: 'address' | 'reported'
   fatherName?: string
   motherName?: string
   district: string

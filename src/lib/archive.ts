@@ -141,7 +141,7 @@ export function useArchiveRecords() {
       .catch((cause: unknown) => {
         console.error('Unable to load archive records.', cause)
         if (active) setError(isHistoricalPreview
-          ? 'The local preview file could not be loaded. Run "npm run historical -- build" again.'
+          ? 'The local preview file could not be loaded. Run "npm run historical -- registry" again.'
           : 'The archive could not be loaded from Supabase. Check the project connection and read policies.')
       })
       .finally(() => {
