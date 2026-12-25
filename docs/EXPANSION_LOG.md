@@ -283,10 +283,31 @@
 | `record-140` | Manik Kumar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
 | `record-141` | Tilok Kumar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
 
+## Batch 14 — 2026-12-25
+
+- **Records added:** `record-142`–`record-151` (10 records).
+- **Coverage:** Noakhali, Habiganj, Panchagarh, Brahmanbaria, Sylhet, Lakshmipur, Rajshahi, Sunamganj, Kushtia, and Sherpur; each record concerns a distinct incident.
+- **Cumulative records/statuses:** 151; 140 `PENDING`, 11 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** Each record cites one or more accounts returned by live search. All new citations remain `NEEDS_URL_CHECK` because direct DNS/HTTP checks failed; cumulatively all 151 records have citations requiring direct verification. Multiple accounts may share an underlying source and do not by themselves establish independence.
+- **Validation:** Build, lint, whitespace and record/source/audit consistency checks passed. There is no standalone test or schema-validation script.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-142` | Ali Hossain | PENDING | Named in accounts of the 15 June Shreepur–Sonapur massacre in Noakhali. |
+| `record-143` | Jagatjyoti Das | PENDING | Prothom Alo and a historical account report his death at Badalpur on 16 November. |
+| `record-144` | Nurul Haque | PENDING | Named as killed in the 22 November night attack at Amarkhana; date denotes the start of the battle. |
+| `record-145` | Mohammad Ashraf Ali Khan | PENDING | Prothom Alo reports his death at Azampur near Akhaura on 3 December. |
+| `record-146` | Captain Mahbubur Rahman | PENDING | Bangla Tribune reports a fellow fighter's account of his death at Kanaighat in the 21 November battle. |
+| `record-147` | Ruhul Amin (Bir Bikram) | PENDING | The cited accounts report the 27 November death and late-November operation at Ramganj; precise death site requires corroboration. Distinct from naval Bir Sreshtho `record-006`. |
+| `record-148` | Abul Kasem (Bir Bikram) | DISPUTED | One account reports Hakimpur and Sector 8; a similarly named biography describes Haripur and Sector 7. Identity match and exact location are unresolved. |
+| `record-149` | Sirajul Islam (Bir Bikram) | DISPUTED | Kishorgonj.com and The Daily Star report death in the Sachna battle; Noakhalipedia reports death en route to India and describes different units. Whether the accounts refer to the same person is unresolved. |
+| `record-150` | Habibur Rahman (Bir Pratik) | PENDING | A historical account reports his death at Sherpur, Daulatpur, on 26 November; distinct from professor `record-082`. |
+| `record-151` | Sirajul Haque (Bir Pratik) | PENDING | Two accounts report his death at Nakshi border outpost on 4 August. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 141 citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 151 records' citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
@@ -302,4 +323,6 @@
 - Resolve the conflicting fate/date/location claim for Abul Fazal Ziaur Rahman; corroborate the five individually named Golahat victims and verify their Bengali spellings.
 - Corroborate the additional ten Golahat names independently; the source provides little or no identifying detail for some entries, and verify all Bengali spellings.
 - Corroborate the additional seven Golahat names from batch 13 independently and verify their Bengali spellings.
-- Independently review all 141 records; none is marked `VERIFIED`.
+- Resolve the identity and Hakimpur/Haripur and Sector 8/Sector 7 discrepancies for `record-148`; resolve whether the differing Sachna accounts in `record-149` describe the same Sirajul Islam and where he died.
+- Independently verify the 10 batch-14 identities, spellings, locations, and source independence; confirm Ruhul Amin's exact death site and that the Amarkhana date denotes the night battle.
+- Independently review all 151 records; none is marked `VERIFIED`.
