@@ -155,10 +155,33 @@
 | `record-078` | Ranada Prasad Saha | DISPUTED | The Daily Star gives two specific abduction sites: the Kumudini Welfare Trust head office (2017) and his Narayanganj residence (2021). |
 | `record-079` | Bhavani Prasad Saha | DISPUTED | Abducted with his father; the same two Daily Star reports disagree on the exact site. |
 
+## Batch 8 — 2026-12-25
+
+- **Records added:** `record-080`–`record-091` (12 records).
+- **Coverage:** Cumilla, Rajshahi, Dhaka, Pabna, and Chattogram.
+- **Cumulative records/statuses:** 91; 85 `PENDING`, 6 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** All 12 new records have citations marked `NEEDS_URL_CHECK`; cumulatively all 91 records need direct URL verification.
+- **Validation:** Build and lint passed; a record check confirmed sequential IDs, status counts, URL-check flags, and unique source/audit IDs. No standalone schema-validation script exists.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-080` | Dhirendranath Datta | PENDING | Banglapedia reports his arrest with his son on 29 March and their killing at Mainamati Cantonment; date is the arrest date. |
+| `record-081` | Dilipkumar Datta | PENDING | Banglapedia names him among those arrested with Dhirendranath Datta and killed at Mainamati Cantonment. |
+| `record-082` | Muhammad Habibar Rahman | PENDING | Banglapedia reports arrest on 15 April and confinement at Rajshahi University; he was not traced afterward. |
+| `record-083` | Mohammad Abdul Muktadir | DISPUTED | Banglapedia gives the night of 25 March; another biography narrates the shooting at sunrise on 26 March. Date omitted pending review. |
+| `record-084` | Altaf Mahmud | PENDING | Banglapedia reports arrest on 30 August and later killing; no separate death date or exact site is stated. |
+| `record-085` | Muhammad Aminuddin | PENDING | Banglapedia reports arrest on 26 March and shooting death on 29 March 1971. |
+| `record-086` | Ataur Rahman Khan Khadim | PENDING | Banglapedia reports his killing at the Shahidullah Hall teachers' quarters on the night of 25 March. |
+| `record-087` | Mujibur Rahman Chowdhury | PENDING | The Daily Star and family account place his death during the Chattogram Cantonment attack; neither establishes an exact calendar date. |
+| `record-088` | Shafi Imam Rumi | PENDING | The Daily Star reports his arrest on 29 August and that he never returned; date is the arrest date. |
+| `record-089` | Bodi | DISPUTED | Daily Star reports use Bodi, Bodiul Alam (Bodi), and Badi; the exact identity and spelling require review. |
+| `record-090` | Abdul Halim Chowdhury (Jewel) | PENDING | The Daily Star identifies him as a Crack Platoon member arrested in Dhaka on 29 August. |
+| `record-091` | Magfar Ahmed Chowdhury (Azad) | PENDING | The Daily Star identifies him as a Crack Platoon member arrested in Dhaka on 29 August. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 79 citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 91 citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
@@ -168,4 +191,5 @@
 - Check the exact dates or killing sites omitted by sources for records `record-049`, `record-051`, `record-053`, `record-058`, `record-060`, `record-065`–`record-067`, and `record-069`; confirm that abduction dates are not misread as death dates.
 - Verify the exact location of the abduction of Khondakar Abul Kashem and the spelling of Rokanpurn in Nizamuddin Ahmad's account.
 - Resolve the conflicting exact abduction site for Ranada Prasad Saha and Bhavani Prasad Saha; verify Bengali name spellings for the six Sylhet Medical College victims.
+- Resolve the 25/26 March date conflict for Mohammad Abdul Muktadir and the Bodi/Badi spelling and identity question; confirm that recorded dates for abductions are not mistaken for death dates.
 - Independently review all records; none is marked `VERIFIED`.
