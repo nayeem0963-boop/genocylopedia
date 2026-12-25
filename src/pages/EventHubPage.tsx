@@ -1,12 +1,13 @@
 import { ArrowLeft, ArrowRight, Filter, Search } from 'lucide-react'
-import { useState } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import MartyrCard from '../components/MartyrCard'
 import { useArchiveRecords } from '../lib/archive'
-import type { VerificationStatus } from '../types/archive'
+import { recordCategories } from '../lib/categories'
+import type { RecordCategory, VerificationStatus } from '../types/archive'
 import StatusBadge from '../components/StatusBadge'
 
-const pageSize = 6
+const pageSize = 24
 const statuses: VerificationStatus[] = ['VERIFIED', 'IN_REVIEW', 'PENDING', 'DISPUTED', 'REJECTED']
 
 function EventHubPage() {
@@ -14,19 +15,23 @@ function EventHubPage() {
   const [keyword, setKeyword] = useState(searchParams.get('search') ?? '')
   const [district, setDistrict] = useState('')
   const [status, setStatus] = useState('')
-  const [visibleCount, setVisibleCount] = useState(pageSize)
+  const [category, setCategory] = useState<RecordCategory | ''>('')
+  const [page, setPage] = useState(0)
+  const deferredKeyword = useDeferredValue(keyword.trim().toLocaleLowerCase())
   const { records: allRecords, loading, error } = useArchiveRecords()
-  const districts = [...new Set(allRecords.map((record) => record.district))].sort()
-  const filtered = allRecords.filter((record) => {
+  const districts = useMemo(() => [...new Set(allRecords.map((record) => record.district))].sort(), [allRecords])
+  const filtered = useMemo(() => allRecords.filter((record) => {
     const text = `${record.nameEn} ${record.nameBn} ${record.district} ${record.upazila} ${record.village ?? ''} ${record.incidentDescription}`.toLocaleLowerCase()
-    return (!keyword.trim() || text.includes(keyword.trim().toLocaleLowerCase()))
+    return (!deferredKeyword || text.includes(deferredKeyword))
       && (!district || record.district === district)
       && (!status || record.verificationStatus === status)
-  })
+      && (!category || record.category === category)
+  }), [allRecords, deferredKeyword, district, status, category])
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
 
   const updateKeyword = (value: string) => {
     setKeyword(value)
-    setVisibleCount(pageSize)
+    setPage(0)
     setSearchParams(value ? { search: value } : {}, { replace: true })
   }
 
@@ -43,7 +48,7 @@ function EventHubPage() {
       </section>
       <div className="event-stats-row">
         {statuses.slice(0, 4).map((item) => (
-          <button key={item} type="button" className="event-stat" onClick={() => { setStatus(status === item ? '' : item); setVisibleCount(pageSize) }}>
+          <button key={item} type="button" className="event-stat" onClick={() => { setStatus(status === item ? '' : item); setPage(0) }}>
             <StatusBadge status={item} /><strong>{loading ? '—' : allRecords.filter((record) => record.verificationStatus === item).length}</strong>
           </button>
         ))}
@@ -56,15 +61,15 @@ function EventHubPage() {
         </div>
         <div className="filter-toolbar">
           <label className="filter-search"><Search size={17} /><input value={keyword} onChange={(event) => updateKeyword(event.target.value)} placeholder="Keyword, name, or place" aria-label="Search records" /></label>
-          <label className="filter-select"><span className="sr-only">District</span><select value={district} onChange={(event) => { setDistrict(event.target.value); setVisibleCount(pageSize) }}><option value="">All districts</option>{districts.map((item) => <option value={item} key={item}>{item}</option>)}</select></label>
-          <label className="filter-select"><Filter size={15} /><select value={status} onChange={(event) => { setStatus(event.target.value); setVisibleCount(pageSize) }}><option value="">All statuses</option>{statuses.map((item) => <option key={item} value={item}>{item.replace('_', ' ')}</option>)}</select></label>
-          {(keyword || district || status) && <button className="clear-filters" type="button" onClick={() => { setKeyword(''); setDistrict(''); setStatus(''); setVisibleCount(pageSize); setSearchParams({}, { replace: true }) }}>Clear filters</button>}
+          <label className="filter-select"><span className="sr-only">District</span><select value={district} onChange={(event) => { setDistrict(event.target.value); setPage(0) }}><option value="">All districts</option>{districts.map((item) => <option value={item} key={item}>{item}</option>)}</select></label>
+          <label className="filter-select"><Filter size={15} /><select value={status} onChange={(event) => { setStatus(event.target.value); setPage(0) }}><option value="">All statuses</option>{statuses.map((item) => <option key={item} value={item}>{item.replace('_', ' ')}</option>)}</select></label>
+          <label className="filter-select"><span className="sr-only">Record category / শ্রেণি</span><select value={category} onChange={(event) => { setCategory(recordCategories.find((item) => item.value === event.target.value)?.value ?? ''); setPage(0) }}><option value="">All categories / সব শ্রেণি</option>{recordCategories.map((item) => <option key={item.value} value={item.value}>{item.en} / {item.bn}</option>)}</select></label>
+          {(keyword || district || status || category) && <button className="clear-filters" type="button" onClick={() => { setKeyword(''); setDistrict(''); setStatus(''); setCategory(''); setPage(0); setSearchParams({}, { replace: true }) }}>Clear filters</button>}
         </div>
         <div className="results-caption"><span>{filtered.length} {filtered.length === 1 ? 'record' : 'records'} found</span><span>Sorted by most recently added</span></div>
         {error && <div className="data-error" role="alert">{error}</div>}
-        {loading ? <div className="empty-state">Loading archive records…</div> : filtered.length ? <div className="record-grid directory-grid">{filtered.slice(0, visibleCount).map((record) => <MartyrCard key={record.id} record={record} />)}</div> : <div className="empty-state"><Search size={22} /><p>{error ? 'Records are unavailable until the archive connection is restored.' : 'No records match these filters. Try another name, place, or status.'}</p></div>}
-        {filtered.length > visibleCount && <div className="pagination-row"><span>Showing {visibleCount} of {filtered.length}</span><button className="btn btn-secondary" onClick={() => setVisibleCount((count) => count + pageSize)}>Load more records <ArrowRight size={14} /></button></div>}
-        <div className="directory-pagination"><button type="button" disabled><ArrowLeft size={14} /> Previous</button><span>Page 1 of {Math.max(1, Math.ceil(filtered.length / pageSize))}</span><button type="button" disabled={filtered.length <= visibleCount} onClick={() => setVisibleCount((count) => count + pageSize)}>Next <ArrowRight size={14} /></button></div>
+        {loading ? <div className="empty-state">Loading archive records…</div> : filtered.length ? <div className="record-grid directory-grid">{filtered.slice(page * pageSize, (page + 1) * pageSize).map((record) => <MartyrCard key={record.id} record={record} />)}</div> : <div className="empty-state"><Search size={22} /><p>{error ? 'Records are unavailable until the archive connection is restored.' : 'No records match these filters. Try another name, place, or status.'}</p></div>}
+        <div className="directory-pagination"><button type="button" disabled={page === 0} onClick={() => setPage((current) => current - 1)}><ArrowLeft size={14} /> Previous</button><span>Page {page + 1} of {pageCount} · {filtered.length} records</span><button type="button" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => current + 1)}>Next <ArrowRight size={14} /></button></div>
       </section>
     </div>
   )

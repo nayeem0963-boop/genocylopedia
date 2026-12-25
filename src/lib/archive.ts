@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BANGLADESH_EVENT_ID, mockMartyrs } from '../data/mockData'
 import { isMockMode, supabase } from './supabase'
-import type { AuditLog, EvidenceSource, MartyrRecord, VerificationStatus } from '../types/archive'
+import type { AuditLog, EvidenceSource, MartyrRecord, RecordAffiliation, RecordCategory, VerificationStatus } from '../types/archive'
 
 const STORAGE_KEY = 'genocyclopedia.mock.records'
 
@@ -31,6 +31,9 @@ type MartyrRow = {
   location_village: string | null
   incident_date: string | null
   incident_description: string
+  category?: RecordCategory | null
+  affiliation?: RecordAffiliation | null
+  gazette_ref?: MartyrRecord['gazetteRef'] | null
   verification_status: string
   created_at: string
   evidence_sources?: EvidenceRow[]
@@ -84,6 +87,9 @@ async function fetchSupabaseRecords(): Promise<MartyrRecord[]> {
       village: row.location_village ?? undefined,
       incidentDate: row.incident_date ?? undefined,
       incidentDescription: row.incident_description,
+      category: row.category ?? undefined,
+      affiliation: row.affiliation ?? undefined,
+      gazetteRef: row.gazette_ref ?? undefined,
       verificationStatus: row.verification_status as VerificationStatus,
       evidenceSources: (row.evidence_sources ?? []).map((source) => ({
         id: source.id,

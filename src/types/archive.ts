@@ -13,6 +13,27 @@ export type EvidenceType =
   | 'BOOK'
   | 'OTHER'
 
+export type RecordCategory =
+  | 'shaheed_muktijoddha'
+  | 'shaheed_buddhijibi'
+  | 'civilian_genocide_victim'
+
+export type RecordAffiliation =
+  | 'civilian'
+  | 'armed_forces'
+  | 'epr_bgb'
+  | 'police'
+  | 'ansar'
+  | 'intellectual'
+
+export interface GazetteReference {
+  memoNumber?: string
+  publicationDate?: string
+  volume?: string
+  sourceAgency?: string
+  url?: string
+}
+
 export interface Event {
   id: string
   slug: string
@@ -56,6 +77,9 @@ export interface MartyrRecord {
   village?: string
   incidentDate?: string
   incidentDescription: string
+  category?: RecordCategory
+  affiliation?: RecordAffiliation
+  gazetteRef?: GazetteReference
   verificationStatus: VerificationStatus
   evidenceSources: EvidenceSource[]
   auditLogs: AuditLog[]

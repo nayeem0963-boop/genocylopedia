@@ -2,6 +2,7 @@ import { ArrowLeft, CalendarDays, Clipboard, MapPin, ShieldCheck } from 'lucide-
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge'
+import CategoryBadge from '../components/CategoryBadge'
 import { useArchiveRecords } from '../lib/archive'
 
 function MartyrDetailPage() {
@@ -35,10 +36,11 @@ function MartyrDetailPage() {
       <div className="detail-layout">
         <div className="detail-main">
           <div className="detail-record-head">
-            <div className="detail-badges"><StatusBadge status={record.verificationStatus} /><span className="record-id">RECORD · {record.id}</span></div>
+            <div className="detail-badges"><StatusBadge status={record.verificationStatus} />{record.category && <CategoryBadge category={record.category} />}<span className="record-id">RECORD · {record.id}</span></div>
             <h1 className="page-title">{record.nameEn}</h1>
             <p className="detail-bengali" lang="bn">{record.nameBn}</p>
             <div className="detail-location"><MapPin size={16} /> {record.village ? `${record.village}, ` : ''}{record.upazila}, {record.district}, Bangladesh</div>
+            {record.gazetteRef && <div className="gazette-reference"><strong>Official gazette reference</strong>{record.gazetteRef.memoNumber && <span>Memo: {record.gazetteRef.memoNumber}</span>}{record.gazetteRef.publicationDate && <span>Published: {record.gazetteRef.publicationDate}</span>}{record.gazetteRef.volume && <span>Volume: {record.gazetteRef.volume}</span>}{record.gazetteRef.sourceAgency && <span>{record.gazetteRef.sourceAgency}</span>}{record.gazetteRef.url && <a href={record.gazetteRef.url} target="_blank" rel="noreferrer">View gazette source ↗</a>}</div>}
           </div>
           <section className="detail-section">
             <div className="detail-section-title"><span className="detail-icon"><CalendarDays size={17} /></span><div><span className="eyebrow">Incident details</span><h2>What is documented</h2></div></div>

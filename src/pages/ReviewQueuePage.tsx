@@ -1,10 +1,12 @@
 import { AlertCircle, ArrowRight, CheckCircle2, MessageSquareText, ShieldCheck } from 'lucide-react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge'
+import CategoryBadge from '../components/CategoryBadge'
 import { useArchiveRecords } from '../lib/archive'
 import type { VerificationVote } from '../types/archive'
 
+const pageSize = 10
 const decisions: { value: VerificationVote['decision']; label: string }[] = [
   { value: 'CORROBORATE', label: 'Corroborate' },
   { value: 'NEEDS_INFO', label: 'Needs more info' },
@@ -13,10 +15,16 @@ const decisions: { value: VerificationVote['decision']; label: string }[] = [
 
 function ReviewQueuePage() {
   const { records: allRecords, loading, error } = useArchiveRecords()
-  const records = allRecords.filter((record) => ['PENDING', 'IN_REVIEW'].includes(record.verificationStatus))
+  const records = useMemo(
+    () => allRecords.filter((record) => ['PENDING', 'IN_REVIEW'].includes(record.verificationStatus)),
+    [allRecords],
+  )
   const [comments, setComments] = useState<Record<string, string>>({})
   const [submitted, setSubmitted] = useState<Record<string, string>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [page, setPage] = useState(0)
+  const pageCount = Math.max(1, Math.ceil(records.length / pageSize))
+  const visibleRecords = records.slice(page * pageSize, (page + 1) * pageSize)
 
   const castVote = (recordId: string, decision: VerificationVote['decision']) => {
     const comment = comments[recordId]?.trim() ?? ''
@@ -35,10 +43,10 @@ function ReviewQueuePage() {
       <div className="review-guidance"><ShieldCheck size={18} /><p><strong>Review with care.</strong> Check the citation, identity details, and possible duplicate records. Choose “Needs more info” when evidence is insufficient; do not infer missing facts.</p><Link to="/methodology">Review standards <ArrowRight size={14} /></Link></div>
       {error && <div className="data-error" role="alert">{error}</div>}
       <div className="queue-list">
-        {records.map((record) => (
+        {visibleRecords.map((record) => (
           <article className="queue-card panel" key={record.id}>
             <div className="queue-card-main">
-              <div className="queue-record-heading"><StatusBadge status={record.verificationStatus} /><span className="record-id">SUBMITTED {new Date(record.createdAt).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' })}</span></div>
+              <div className="queue-record-heading"><StatusBadge status={record.verificationStatus} />{record.category && <CategoryBadge category={record.category} />}<span className="record-id">SUBMITTED {new Date(record.createdAt).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' })}</span></div>
               <h2><Link to={`/records/${record.id}`}>{record.nameEn}</Link></h2><p className="queue-bengali" lang="bn">{record.nameBn}</p>
               <p className="queue-location">{record.upazila}, {record.district}{record.incidentDate ? ` · ${new Date(`${record.incidentDate}T00:00:00`).getFullYear()}` : ''}</p>
               <p className="queue-description">{record.incidentDescription}</p>
@@ -52,6 +60,7 @@ function ReviewQueuePage() {
         ))}
         {!records.length && <div className="empty-state">{loading ? 'Loading review queue…' : error ? 'The review queue is unavailable until the archive connection is restored.' : 'The review queue is clear. Thank you to everyone who contributes their time.'}</div>}
       </div>
+      {records.length > 0 && <div className="directory-pagination"><button type="button" disabled={page === 0} onClick={() => setPage((current) => current - 1)}>Previous</button><span>Page {page + 1} of {pageCount} · {records.length} records</span><button type="button" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => current + 1)}>Next</button></div>}
       <p className="demo-review-note"><AlertCircle size={14} /> Reviewer controls are a local demonstration. Real votes require authenticated reviewer accounts.</p>
     </div>
   )

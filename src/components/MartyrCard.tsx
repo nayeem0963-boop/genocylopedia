@@ -2,6 +2,7 @@ import { ArrowUpRight, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { MartyrRecord } from '../types/archive'
 import StatusBadge from './StatusBadge'
+import CategoryBadge from './CategoryBadge'
 
 function MartyrCard({ record }: { record: MartyrRecord }) {
   return (
@@ -10,6 +11,7 @@ function MartyrCard({ record }: { record: MartyrRecord }) {
         <StatusBadge status={record.verificationStatus} />
         <span className="evidence-count">{record.evidenceSources.length} {record.evidenceSources.length === 1 ? 'source' : 'sources'}</span>
       </div>
+      {record.category && <CategoryBadge category={record.category} />}
       <Link to={`/records/${record.id}`} className="martyr-name">
         {record.nameEn}
         <span lang="bn" className="martyr-name-bn">{record.nameBn}</span>

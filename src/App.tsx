@@ -1,12 +1,14 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
-import EventHubPage from './pages/EventHubPage'
-import HomePage from './pages/HomePage'
-import MartyrDetailPage from './pages/MartyrDetailPage'
-import MethodologyPage from './pages/MethodologyPage'
-import ReviewQueuePage from './pages/ReviewQueuePage'
-import SubmitRecordPage from './pages/SubmitRecordPage'
+
+const EventHubPage = lazy(() => import('./pages/EventHubPage'))
+const HomePage = lazy(() => import('./pages/HomePage'))
+const MartyrDetailPage = lazy(() => import('./pages/MartyrDetailPage'))
+const MethodologyPage = lazy(() => import('./pages/MethodologyPage'))
+const ReviewQueuePage = lazy(() => import('./pages/ReviewQueuePage'))
+const SubmitRecordPage = lazy(() => import('./pages/SubmitRecordPage'))
 
 function App() {
   return (
@@ -14,6 +16,7 @@ function App() {
       <div className="app-shell">
         <Navbar />
         <main className="page-main">
+          <Suspense fallback={<div className="container empty-state page-loading">Loading page…</div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/events" element={<EventHubPage />} />
@@ -24,6 +27,7 @@ function App() {
             <Route path="/methodology" element={<MethodologyPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
         </main>
         <Footer />
       </div>
