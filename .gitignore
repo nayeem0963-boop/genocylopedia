@@ -11,7 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+__pycache__/
+*.py[cod]
 data/imports/generated-records.json
+data/imports/official-export.csv
+data/imports/quarantine.csv
+data/imports/review-batch.json
+data/imports/state/
+data/imports/sources/
 .env
 .env.*
 !.env.example

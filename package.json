@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test:import-gazette": "node --test scripts/import-gazette.test.mjs",
+    "test:extract-gazettes": "python3 -m unittest scripts.test_extract_gazettes",
     "preview": "vite preview"
   },
   "dependencies": {

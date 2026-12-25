@@ -5,8 +5,9 @@
 - **Records imported:** 0. No official Gazette export was present in the repository; the requested list totals and individual entries have not been independently verified here.
 - **Schema:** Added optional category, affiliation, and gazette-reference metadata; legacy records remain valid.
 - **Importer:** `scripts/import-gazette.mjs` accepts documented CSV/JSON rows, skips unambiguous duplicate identities, assigns sequential record IDs, validates metadata, and flags incomplete entries `PENDING` / `NEEDS_URL_CHECK`. Generated JSON is a review artifact and is not automatically added to the live archive.
+- **Extraction pipeline:** `scripts/extract-gazettes.py` accepts CSV/TSV, JSON, HTML tables, and PDFs; maintains hash-based resumable state; and writes structured or quarantined rows. Optional downloads require explicit filtered HTTPS PDF manifests. No source files were present in `data/imports/sources/`; extractor processed 0 sources, extracted 0 rows, quarantined 0, and found 0 duplicate candidates. Existing importer wrote 0 records to the review batch. PDF/OCR dependencies are not installed in this environment.
 - **UI/performance:** Added bilingual category badges and filters, paged Event Hub and verification queue results, deferred keyword filtering, and lazy-loaded route pages.
-- **Verification:** Importer unit tests, production build/type-check, lint, and whitespace checks passed. No Gazette names or sample people were added.
+- **Verification:** Importer and extractor unit tests, production build/type-check, lint, and whitespace checks passed. No Gazette names or sample people were added.
 
 ## Batch 1 — 2026-12-25
 
