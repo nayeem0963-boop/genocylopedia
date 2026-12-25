@@ -26,6 +26,8 @@
 - Rollback refuses reviewed records, and removes only the batch's rows.
 - The down migration restores the old columns and keeps existing records.
 
+The 100-record pilot payload was also run through the import function on the same local database: the dry run kept nothing, and the real run stored 100 `PENDING` records with 100 evidence rows.
+
 ## Applying it (owner approval required; try a staging project first)
 
 1. Back up the database.

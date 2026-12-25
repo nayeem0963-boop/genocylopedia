@@ -96,7 +96,8 @@ async function build() {
   const pairs = findDuplicates(valid)
   const merged = applyDecisions(valid, pairs, decisions)
   const generatedAt = new Date().toISOString()
-  const report = { records: valid, pairs, issues, sources, target: limit, generatedAt }
+  const notes = await readFile(join(docs, 'PILOT_NOTES.md'), 'utf8').catch(() => undefined)
+  const report = { records: valid, pairs, issues, sources, target: limit, generatedAt, notes }
 
   await mkdir(review, { recursive: true })
   await mkdir(docs, { recursive: true })

@@ -46,6 +46,8 @@ Audit date: 2026-12-25. Baseline commit: `cece6dd`.
 7. **The repository is public.** Anything committed is published. Raw documents and collected records are therefore excluded by `.gitignore`.
 8. **`.env.example` contains a real Supabase project URL and publishable key.** A publishable key is designed to be public and RLS limits it, but anyone copying the example connects to that project. Consider replacing both with placeholders (not changed here: it was added deliberately in `cece6dd`).
 
+9. **`npm audit` reports advisories in `react-router` / `react-router-dom` 6**, an existing app dependency (one high, one moderate). The offered fix is a major upgrade; not changed here.
+
 ## Architecture decision
 
 No parallel database or replacement model. The pipeline is a set of Node/TypeScript scripts under `scripts/historical-data/` that import the app's own types and produce (a) files for review and (b) input for one SQL function that writes into the existing tables. It never connects to Supabase.

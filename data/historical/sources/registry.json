@@ -3,26 +3,27 @@
     "id": "SRC-001",
     "publisher": "Ministry of Liberation War Affairs",
     "title": "Martyred intellectuals gazette notifications (four phases, 2021–2024)",
-    "url": "https://molwa.gov.bd/",
+    "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
     "publicationDate": "2021-04-07",
-    "accessDate": null,
-    "accessStatus": "blocked_by_network",
+    "accessDate": "2026-12-25",
+    "accessStatus": "accessed",
     "geographicCoverage": "National",
     "victimCategories": [
       "MARTYRED_INTELLECTUAL"
     ],
-    "format": "Gazette PDFs (text layer or scan not yet checked)",
+    "format": "Four gazette PDFs on dpp.gov.bd: https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf (27 May 2021, legacy SutonnyMJ text; extracted), https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/45042_23056.pdf (20 June 2022, SutonnyMJ; not extracted), https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/52404_19073.pdf (15 February 2024, broken text layer; needs OCR), https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/53062_98955.pdf (1 April 2024, needs OCR). The ministry page also links copies on an Oracle Cloud host that is not allowed here.",
     "reportedRecordCount": 560,
     "reportedCountBasis": "Press reports of four phases; one later statement gives 561. Not counted from the gazettes.",
-    "actualRecordCount": null,
-    "reliability": "Expected high: official. Publicly disputed: lawyers have asked for re-verification.",
+    "actualRecordCount": 191,
+    "reliability": "High as a record of official recognition: the gazette itself. It records the state's recognition and the home address given, not the place or manner of death. The lists have been publicly disputed.",
     "reuse": {
       "status": "unverified",
-      "conditions": "Official publication. Gazette reuse terms under the Copyright Act not confirmed."
+      "conditions": "Official gazette. The publisher's website terms permit printing its material without change; no permission for republication or a database was found, and a Copyright Act exception for gazettes is not confirmed. Kept local until the owner decides."
     },
-    "extractionFeasibility": "Unknown until a file is opened. Bengali PDFs may need OCR.",
+    "extractionFeasibility": "Demonstrated for the 2021 gazette: all 191 serial numbers parsed. 2022 should work with a new mapping; 2024 gazettes need OCR.",
     "evidenceType": "GOVERNMENT",
     "allowedHosts": [
+      "www.dpp.gov.bd",
       "molwa.gov.bd"
     ]
   },
@@ -30,10 +31,10 @@
     "id": "SRC-002",
     "publisher": "Department of Printing and Publications (BG Press)",
     "title": "Extraordinary gazette archive",
-    "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/document/extraordinary_gazettes_monthly/2021-04-01",
+    "url": "https://www.dpp.gov.bd/index.php/page/view/295",
     "publicationDate": null,
-    "accessDate": null,
-    "accessStatus": "blocked_by_network",
+    "accessDate": "2026-12-25",
+    "accessStatus": "accessed",
     "geographicCoverage": "National",
     "victimCategories": [
       "MARTYRED_INTELLECTUAL",
@@ -46,7 +47,7 @@
     "reliability": "Expected high: the publisher of record for gazettes.",
     "reuse": {
       "status": "unverified",
-      "conditions": "Same question as SRC-001."
+      "conditions": "Terms of Use read: material may be printed without deletion, addition or modification; third-party copyright excluded."
     },
     "extractionFeasibility": "Index is HTML; the notices are PDFs.",
     "evidenceType": "GOVERNMENT",
@@ -85,8 +86,8 @@
     "title": "Killing-ground and mass-grave research",
     "url": "https://genocidemuseumbd.org/",
     "publicationDate": null,
-    "accessDate": null,
-    "accessStatus": "blocked_by_network",
+    "accessDate": "2026-12-25",
+    "accessStatus": "accessed",
     "geographicCoverage": "District surveys",
     "victimCategories": [
       "CIVILIAN_GENOCIDE_VICTIM",
@@ -96,10 +97,10 @@
     "reportedRecordCount": null,
     "reportedCountBasis": null,
     "actualRecordCount": null,
-    "reliability": "Specialist institution. Website address not yet confirmed as the museum's own.",
+    "reliability": "Specialist institution. No victim list located: only the home page was opened.",
     "reuse": {
-      "status": "unverified",
-      "conditions": "Terms not seen. Its books are likely in copyright."
+      "status": "permission_required",
+      "conditions": "Home page states \"All Rights Reserved\"."
     },
     "extractionFeasibility": "Unknown.",
     "evidenceType": "ARCHIVE",
@@ -113,8 +114,8 @@
     "title": "Archive and documentation collections",
     "url": "https://www.liberationwarmuseumbd.org/",
     "publicationDate": null,
-    "accessDate": null,
-    "accessStatus": "blocked_by_network",
+    "accessDate": "2026-12-25",
+    "accessStatus": "accessed",
     "geographicCoverage": "National",
     "victimCategories": [
       "UNCERTAIN"
@@ -123,10 +124,10 @@
     "reportedRecordCount": null,
     "reportedCountBasis": null,
     "actualRecordCount": null,
-    "reliability": "Established specialist museum.",
+    "reliability": "Established specialist museum. No victim list located: only the home page was opened.",
     "reuse": {
-      "status": "unverified",
-      "conditions": "Terms not seen; assume permission is needed for bulk reuse."
+      "status": "permission_required",
+      "conditions": "Home page states \"All rights reserved\"."
     },
     "extractionFeasibility": "Unknown.",
     "evidenceType": "ARCHIVE",
@@ -138,10 +139,10 @@
     "id": "SRC-006",
     "publisher": "Asiatic Society of Bangladesh",
     "title": "Banglapedia: entries on the 1971 killing of intellectuals and biographies",
-    "url": "https://en.banglapedia.org/",
+    "url": "https://en.banglapedia.org/index.php/Banglapedia:Copyrights",
     "publicationDate": null,
-    "accessDate": null,
-    "accessStatus": "blocked_by_network",
+    "accessDate": "2026-12-25",
+    "accessStatus": "accessed",
     "geographicCoverage": "National",
     "victimCategories": [
       "MARTYRED_INTELLECTUAL"
@@ -152,8 +153,8 @@
     "actualRecordCount": null,
     "reliability": "Edited scholarly encyclopedia; secondary source.",
     "reuse": {
-      "status": "unverified",
-      "conditions": "Terms not seen. Assume in copyright: cite facts, do not copy text."
+      "status": "permission_required",
+      "conditions": "Asiatic Society of Bangladesh, all rights reserved; no reproduction without permission."
     },
     "extractionFeasibility": "Prose articles; per-person extraction, small volume.",
     "evidenceType": "BOOK",

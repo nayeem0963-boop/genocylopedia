@@ -32,7 +32,7 @@ export interface SourceEntry {
 
 export type MappedField =
   | 'nameBn' | 'nameEn' | 'fatherName' | 'motherName' | 'district' | 'upazila' | 'village'
-  | 'birthDate' | 'deathDate' | 'incidentDate' | 'circumstances' | 'sourceEntryNumber'
+  | 'parents' | 'birthDate' | 'deathDate' | 'incidentDate' | 'circumstances' | 'sourceEntryNumber'
 
 export interface Mapping {
   sourceId: string
@@ -48,6 +48,16 @@ export interface Mapping {
   sheet?: number | string
   /** x positions (PDF units) that separate PDF table columns. */
   pdfColumnBoundaries?: number[]
+  /** Text outside this horizontal range (margins, running heads) is ignored. */
+  pdfXRange?: [number, number]
+  /** Column holding the serial number. Other lines continue the row above. */
+  pdfRowStartColumn?: number
+  /** Continuation lines further apart than this end the row (signature blocks). */
+  pdfMaxLineGap?: number
+  /** Ignore everything before the first "(1) (2) …" heading row. */
+  pdfTableAfterNumbering?: boolean
+  /** Column headings, when the document's own heading row is not extracted. */
+  headings?: string[]
   /** Required before numeric dates such as 14/12/1971 are interpreted. */
   dateOrder?: 'DMY'
   categories?: VictimCategory[]
@@ -88,6 +98,8 @@ export interface HistoricalRecord {
   /** Source cells exactly as extracted, keyed by column heading. */
   original: Record<string, string>
   evidence: Evidence[]
+  /** Characters the converter could not map. A record with any is not importable. */
+  extractionProblems?: string[]
   /** Three separate questions; automation only ever answers the first. */
   review: {
     extractionChecked: boolean
@@ -98,6 +110,6 @@ export interface HistoricalRecord {
 
 export interface Table {
   header: string[]
-  rows: { cells: string[]; page: string | null; locator: string }[]
+  rows: { cells: string[]; raw?: string[]; problems?: string[]; page: string | null; locator: string }[]
   warnings: string[]
 }

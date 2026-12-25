@@ -83,6 +83,8 @@ export interface ReportInput {
   sources: SourceEntry[]
   target: number
   generatedAt: string
+  /** Hand-written findings appended to the pilot report. */
+  notes?: string
 }
 
 const table = (head: string[], rows: (string | number)[][]) =>
@@ -91,7 +93,7 @@ const table = (head: string[], rows: (string | number)[][]) =>
 const MISSABLE = ['nameBn', 'nameEn', 'fatherName', 'motherName', 'district', 'upazila', 'village', 'birthDate', 'deathDate', 'circumstances'] as const
 
 /** Aggregate figures only, so these two reports are safe to commit. */
-export function pilotReport({ records, pairs, sources, target, generatedAt }: ReportInput): string {
+export function pilotReport({ records, pairs, sources, target, generatedAt, notes }: ReportInput): string {
   const used = sources.filter((source) => records.some((record) => record.evidence.some((item) => item.sourceId === source.id)))
   const count = (level: string) => pairs.filter((pair) => pair.level === level).length
   return `# Pilot collection report
@@ -127,7 +129,7 @@ ${table(['Category', 'Records'], VICTIM_CATEGORIES.map((category) => [category, 
 ## Copyright and reuse
 
 ${used.length ? used.map((source) => `- **${source.id}** (${source.reuse.status}): ${source.reuse.conditions}`).join('\n') : 'No material has been copied. See SOURCE_REGISTRY.md.'}
-`
+${notes ? `\n${notes.trim()}\n` : ''}`
 }
 
 export function evidenceReport({ records, issues, generatedAt }: ReportInput): string {

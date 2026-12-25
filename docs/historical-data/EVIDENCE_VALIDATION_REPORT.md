@@ -1,18 +1,21 @@
 # Evidence validation report
 
-Generated 2026-12-25T17:08:35.057Z. Checks traceability, not historical truth.
+Generated 2026-12-25T17:16:45.977Z. Checks traceability, not historical truth.
 
 | Measure | Count |
 | --- | --- |
-| Records | 0 |
-| Records with at least one traceable source | 0 |
-| Evidence items | 0 |
-| With page number | 0 |
-| With gazette reference | 0 |
-| With public URL | 0 |
+| Records | 100 |
+| Records with at least one traceable source | 100 |
+| Evidence items | 100 |
+| With page number | 100 |
+| With gazette reference | 100 |
+| With public URL | 100 |
 | Independently verified records | 0 |
 | Community-approved records | 0 |
 
 ## Issues
 
-Nothing to validate.
+| Issue | Count |
+| --- | --- |
+| warning: Reuse terms of SRC-001 are unverified. | 100 |
+| warning: District not given by the source. | 8 |

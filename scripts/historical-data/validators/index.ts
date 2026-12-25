@@ -31,6 +31,7 @@ export function validateRecords(records: HistoricalRecord[], sources: SourceEntr
     seen.add(record.sourceRecordId)
     if (!record.nameBn && !record.nameEn) add('error', 'No name in either script.')
     if (/\[(sample|নমুনা)/i.test(`${record.nameEn ?? ''}${record.nameBn ?? ''}`)) add('error', 'Demo placeholder in historical data.')
+    if (record.extractionProblems?.length) add('error', 'Text could not be fully converted from its source encoding.')
     if (!record.evidence.length) add('error', 'No historical source.')
     for (const evidence of record.evidence) {
       const source = registry.get(evidence.sourceId)

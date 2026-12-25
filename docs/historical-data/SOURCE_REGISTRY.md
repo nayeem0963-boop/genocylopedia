@@ -2,50 +2,50 @@
 
 Machine-readable copy: [`data/historical/sources/registry.json`](../../data/historical/sources/registry.json). Compiled 2026-12-25.
 
-**No source document has been opened yet.** Everything below comes from web-search results about each source, not from the source itself. Publishers, URLs, formats and counts must be confirmed on first access. No "actual" record count exists for any source.
+"Reported" counts come from press or search results. "Actual" counts are rows parsed from a document that was opened. Sources not marked accessed are described from search results only.
 
-| ID | Institution | Reported records | Access | Reuse |
-| --- | --- | --- | --- | --- |
-| SRC-001 | Ministry of Liberation War Affairs | 560 | blocked by network | unverified |
-| SRC-002 | Department of Printing and Publications (BG Press) | — | blocked by network | unverified |
-| SRC-003 | Government of Bangladesh | 1222 | not online | permission required |
-| SRC-004 | 1971: Genocide-Torture Archive and Museum, Khulna | — | blocked by network | unverified |
-| SRC-005 | Liberation War Museum, Dhaka | — | blocked by network | unverified |
-| SRC-006 | Asiatic Society of Bangladesh | — | blocked by network | unverified |
-| SRC-007 | Jagannath University Journal of Arts | — | not attempted | unverified |
-| SRC-008 | International Crimes Tribunal, Bangladesh | — | not attempted | unverified |
-| SRC-009 | Newspapers and oral-history projects | — | not attempted | permission required |
-| SRC-010 | Editors Tareque Fazal and Habibullah (as reported) | 30755 | not online | permission required |
-| SRC-011 | Wikipedia contributors | — | not attempted | permitted |
+| ID | Institution | Reported | Actual | Access | Reuse |
+| --- | --- | --- | --- | --- | --- |
+| SRC-001 | Ministry of Liberation War Affairs | 560 | 191 | accessed | unverified |
+| SRC-002 | Department of Printing and Publications (BG Press) | — | — | accessed | unverified |
+| SRC-003 | Government of Bangladesh | 1222 | — | not online | permission required |
+| SRC-004 | 1971: Genocide-Torture Archive and Museum, Khulna | — | — | accessed | permission required |
+| SRC-005 | Liberation War Museum, Dhaka | — | — | accessed | permission required |
+| SRC-006 | Asiatic Society of Bangladesh | — | — | accessed | permission required |
+| SRC-007 | Jagannath University Journal of Arts | — | — | not attempted | unverified |
+| SRC-008 | International Crimes Tribunal, Bangladesh | — | — | not attempted | unverified |
+| SRC-009 | Newspapers and oral-history projects | — | — | not attempted | permission required |
+| SRC-010 | Editors Tareque Fazal and Habibullah (as reported) | 30755 | — | not online | permission required |
+| SRC-011 | Wikipedia contributors | — | — | not attempted | permitted |
 
 ## SRC-001: Martyred intellectuals gazette notifications (four phases, 2021–2024)
 
 - **Publisher:** Ministry of Liberation War Affairs
-- **URL:** https://molwa.gov.bd/
+- **URL:** https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf
 - **Publication date:** 2021-04-07
-- **Access date:** —
+- **Access date:** 2026-12-25
 - **Coverage:** National
 - **Victim categories:** MARTYRED_INTELLECTUAL
-- **Format:** Gazette PDFs (text layer or scan not yet checked)
+- **Format:** Four gazette PDFs on dpp.gov.bd: https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf (27 May 2021, legacy SutonnyMJ text; extracted), https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/45042_23056.pdf (20 June 2022, SutonnyMJ; not extracted), https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/52404_19073.pdf (15 February 2024, broken text layer; needs OCR), https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/53062_98955.pdf (1 April 2024, needs OCR). The ministry page also links copies on an Oracle Cloud host that is not allowed here.
 - **Reported records:** 560 — Press reports of four phases; one later statement gives 561. Not counted from the gazettes.
-- **Actual records:** Not counted
-- **Reliability:** Expected high: official. Publicly disputed: lawyers have asked for re-verification.
-- **Reuse:** unverified: Official publication. Gazette reuse terms under the Copyright Act not confirmed.
-- **Extraction:** Unknown until a file is opened. Bengali PDFs may need OCR.
+- **Actual records:** 191 (2021 gazette only)
+- **Reliability:** High as a record of official recognition: the gazette itself. It records the state's recognition and the home address given, not the place or manner of death. The lists have been publicly disputed.
+- **Reuse:** unverified: Official gazette. The publisher's website terms permit printing its material without change; no permission for republication or a database was found, and a Copyright Act exception for gazettes is not confirmed. Kept local until the owner decides.
+- **Extraction:** Demonstrated for the 2021 gazette: all 191 serial numbers parsed. 2022 should work with a new mapping; 2024 gazettes need OCR.
 
 ## SRC-002: Extraordinary gazette archive
 
 - **Publisher:** Department of Printing and Publications (BG Press)
-- **URL:** https://www.dpp.gov.bd/bgpress/bangla/index.php/document/extraordinary_gazettes_monthly/2021-04-01
+- **URL:** https://www.dpp.gov.bd/index.php/page/view/295
 - **Publication date:** —
-- **Access date:** —
+- **Access date:** 2026-12-25
 - **Coverage:** National
 - **Victim categories:** MARTYRED_INTELLECTUAL, FREEDOM_FIGHTER
 - **Format:** Monthly HTML index linking PDFs
 - **Reported records:** —
 - **Actual records:** Not counted
 - **Reliability:** Expected high: the publisher of record for gazettes.
-- **Reuse:** unverified: Same question as SRC-001.
+- **Reuse:** unverified: Terms of Use read: material may be printed without deletion, addition or modification; third-party copyright excluded.
 - **Extraction:** Index is HTML; the notices are PDFs.
 
 ## SRC-003: Preliminary list of 1,222 martyred intellectuals (approved December 2020)
@@ -68,14 +68,14 @@ Machine-readable copy: [`data/historical/sources/registry.json`](../../data/hist
 - **Publisher:** 1971: Genocide-Torture Archive and Museum, Khulna
 - **URL:** https://genocidemuseumbd.org/
 - **Publication date:** —
-- **Access date:** —
+- **Access date:** 2026-12-25
 - **Coverage:** District surveys
 - **Victim categories:** CIVILIAN_GENOCIDE_VICTIM, UNCERTAIN
 - **Format:** Unknown; books and a database are reported
 - **Reported records:** —
 - **Actual records:** Not counted
-- **Reliability:** Specialist institution. Website address not yet confirmed as the museum's own.
-- **Reuse:** unverified: Terms not seen. Its books are likely in copyright.
+- **Reliability:** Specialist institution. No victim list located: only the home page was opened.
+- **Reuse:** permission_required: Home page states "All Rights Reserved".
 - **Extraction:** Unknown.
 
 ## SRC-005: Archive and documentation collections
@@ -83,29 +83,29 @@ Machine-readable copy: [`data/historical/sources/registry.json`](../../data/hist
 - **Publisher:** Liberation War Museum, Dhaka
 - **URL:** https://www.liberationwarmuseumbd.org/
 - **Publication date:** —
-- **Access date:** —
+- **Access date:** 2026-12-25
 - **Coverage:** National
 - **Victim categories:** UNCERTAIN
 - **Format:** Unknown
 - **Reported records:** —
 - **Actual records:** Not counted
-- **Reliability:** Established specialist museum.
-- **Reuse:** unverified: Terms not seen; assume permission is needed for bulk reuse.
+- **Reliability:** Established specialist museum. No victim list located: only the home page was opened.
+- **Reuse:** permission_required: Home page states "All rights reserved".
 - **Extraction:** Unknown.
 
 ## SRC-006: Banglapedia: entries on the 1971 killing of intellectuals and biographies
 
 - **Publisher:** Asiatic Society of Bangladesh
-- **URL:** https://en.banglapedia.org/
+- **URL:** https://en.banglapedia.org/index.php/Banglapedia:Copyrights
 - **Publication date:** —
-- **Access date:** —
+- **Access date:** 2026-12-25
 - **Coverage:** National
 - **Victim categories:** MARTYRED_INTELLECTUAL
 - **Format:** HTML articles
 - **Reported records:** —
 - **Actual records:** Not counted
 - **Reliability:** Edited scholarly encyclopedia; secondary source.
-- **Reuse:** unverified: Terms not seen. Assume in copyright: cite facts, do not copy text.
+- **Reuse:** permission_required: Asiatic Society of Bangladesh, all rights reserved; no reproduction without permission.
 - **Extraction:** Prose articles; per-person extraction, small volume.
 
 ## SRC-007: Study of 100 genocidal events in 91 upazilas (vol. 11, no. 1)
@@ -189,6 +189,8 @@ Machine-readable copy: [`data/historical/sources/registry.json`](../../data/hist
 - **30,755:** reported for SRC-010, a printed book. It is not an online dataset.
 
 ## Where the search results came from
+
+Used for the figures and descriptions marked as reported:
 
 - <https://www.dhakapost.com/national/260500>
 - <https://bangla.bdnews24.com/bangladesh/4h2df4zvnc>

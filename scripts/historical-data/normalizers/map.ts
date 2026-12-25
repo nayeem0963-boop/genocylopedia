@@ -1,6 +1,20 @@
 import type { HistoricalRecord, MappedField, Mapping, SourceEntry, Table } from '../lib/types.ts'
 import { cleanText, parseDate, toAsciiDigits, valueOrNull } from './bengali.ts'
 
+/** Splits "পিতা- X  মাতা- Y". Unlabelled text in a father's-name column is the father. */
+export function splitParents(text: string | null): { father: string | null; mother: string | null } {
+  if (!text) return { father: null, mother: null }
+  const value = cleanText(text)
+  const labels = [...value.matchAll(/(পিতা|পিত|মাতা|স্বামী)\s*[-:ঃ–—]\s*/gu)]
+  if (!labels.length) return { father: valueOrNull(value), mother: null }
+  const part = (names: string[]) => {
+    const at = labels.findIndex((label) => names.includes(label[1]))
+    if (at < 0) return null
+    return valueOrNull(value.slice(labels[at].index + labels[at][0].length, labels[at + 1]?.index).replace(/[,;]\s*$/, ''))
+  }
+  return { father: part(['পিতা', 'পিত']), mother: part(['মাতা']) }
+}
+
 const headingKey = (text: string) => cleanText(text).toLowerCase().replace(/\s/g, '')
 
 export interface DocumentMeta { sha256: string; accessedOn: string; url: string | null }
@@ -29,14 +43,19 @@ export function mapTable(table: Table, mapping: Mapping, source: SourceEntry, me
     const entryNumber = cell('sourceEntryNumber')
     const locator = entryNumber ? `entry ${toAsciiDigits(entryNumber)}` : row.locator
     const original: Record<string, string> = {}
-    row.cells.forEach((value, index) => { original[table.header[index] || `column ${index + 1}`] = value })
+    row.cells.forEach((value, index) => {
+      const heading = table.header[index] || mapping.headings?.[index] || `column ${index + 1}`
+      original[heading] = value
+      if (row.raw?.[index]) original[`${heading} (as encoded in the file)`] = row.raw[index]
+    })
+    const parents = splitParents(cell('parents'))
 
     return [{
       sourceRecordId: `${source.id}:${meta.sha256.slice(0, 12)}:${locator.replace(/\s+/g, '-')}`,
       nameBn,
       nameEn,
-      fatherName: cell('fatherName'),
-      motherName: cell('motherName'),
+      fatherName: cell('fatherName') ?? parents.father,
+      motherName: cell('motherName') ?? parents.mother,
       district: cell('district'),
       upazila: cell('upazila'),
       village: cell('village'),
@@ -46,6 +65,7 @@ export function mapTable(table: Table, mapping: Mapping, source: SourceEntry, me
       circumstances: cell('circumstances'),
       categories: mapping.categories?.length ? [...mapping.categories] : ['UNCERTAIN' as const],
       categoryBasis: mapping.categoryBasis?.trim() || null,
+      ...(row.problems?.length ? { extractionProblems: row.problems } : {}),
       original,
       evidence: [{
         sourceId: source.id,

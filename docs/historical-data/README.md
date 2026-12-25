@@ -26,6 +26,8 @@ One per document. It says where the document is and which column holds what. Hea
 }
 ```
 
+Ruled tables with wrapped cells use `pdfRowStartColumn` (the serial-number column), `pdfXRange`, `pdfTableAfterNumbering` and `pdfMaxLineGap`; see `data/historical/sources/mappings/`. A `parents` column is split on পিতা / মাতা.
+
 `format` is `csv`, `xlsx`, `html`, `pdf` or `ocr`. For a dataset you were given, use `"file"` instead of `"url"`; its registry entry must say reuse is `permitted`.
 
 ## Review files (in `data/historical/review/`, not committed)
@@ -35,7 +37,8 @@ One per document. It says where the document is and which column holds what. Hea
 
 ## Limits
 
-- PDFs with legacy (Bijoy) fonts or visual-order Bengali are rejected, not guessed. Use OCR on page images (needs Tesseract with `ben`), then check by hand.
+- Text in the legacy SutonnyMJ (Bijoy) font is converted to Unicode; unmapped characters make a record unimportable. Check converted values against the page.
+- PDFs with other legacy fonts or visual-order Bengali are rejected, not guessed. Use OCR on page images (needs Tesseract with `ben`), then check by hand.
 - OCR takes one page image per mapping.
 - Names are matched within one script only: a Bengali-only and an English-only entry for one person are not detected.
 - The collector follows `robots.txt`, waits 3 seconds between requests to a host, and caches downloads so a re-run resumes. Errors are logged to `data/historical/staging/errors.log`.
