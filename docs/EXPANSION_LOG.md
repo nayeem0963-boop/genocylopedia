@@ -33,6 +33,30 @@
 - **Cumulative source URL status:** all 22 records need direct URL verification; each evidence citation is marked `NEEDS_URL_CHECK`.
 - **Validation status:** build and lint passed. TypeScript build validates record types; the repository has no test or standalone schema-validation script.
 
+## Batch 3 — 2026-12-25
+
+- **Records added:** `record-023`–`record-034` (12 records).
+- **Coverage:** Dhaka, Magura, Kurigram, and Bogura.
+- **Cumulative records:** 34 (`record-001`–`record-034`).
+- **Cumulative record statuses:** 33 `PENDING`; 1 `DISPUTED`; 0 `VERIFIED`.
+- **Cumulative source URL status:** all 34 records need direct URL verification; every evidence citation is marked `NEEDS_URL_CHECK`.
+- **Validation status:** build and lint passed. TypeScript build validates record types; the repository has no test or standalone schema-validation script.
+
+| ID | Subject | Record status | Source status / note |
+| --- | --- | --- | --- |
+| `record-023` | Mohammad Fazle Rabbee | Pending | Banglapedia reports abduction from Siddheswari on 15 December and body recovery on 18 December; URL needs direct check. |
+| `record-024` | Khondakar Abu Taleb | Pending | Banglapedia reports arrest in Mirpur on 29 March 1971 and later recovery of his body there; death date is not stated. URL needs direct check. |
+| `record-025` | Abdul Wahab Talukdar | Pending | The Daily Star reports his killing near Singjhar on 7 August 1971; exact upazila is not specified. URL needs direct check. |
+| `record-026` | Lutfunnahar Helen | Pending | The Daily Star and Prothom Alo results support her killing on 5 October 1971; exact site is unspecified and her body was not recovered. URLs need direct check. |
+| `record-027` | Jogendranath Chowdhury (Khitish Chowdhury) | Pending | The Daily Star names him among those killed at Chowdhurybari on 23 April 1971; URL needs direct check. |
+| `record-028` | Manmath Kundu | Pending | The Daily Star names him among those killed at Chowdhurybari on 23 April 1971; URL needs direct check. |
+| `record-029` | Kalachand Kundu | Pending | The Daily Star names him among those killed at Chowdhurybari on 23 April 1971; URL needs direct check. |
+| `record-030` | Santosh Kundu | Pending | The Daily Star names him among those killed at Chowdhurybari on 23 April 1971; URL needs direct check. |
+| `record-031` | Durga Kundu | Pending | The Daily Star names her among those killed at Chowdhurybari on 23 April 1971; URL needs direct check. |
+| `record-032` | Kanailal Poddar | Pending | The Daily Star names him among those killed at Chowdhurybari on 23 April 1971; URL needs direct check. |
+| `record-033` | Brajomahan Saha | Pending | The Daily Star names him among those killed at Chowdhurybari on 23 April 1971; URL needs direct check. |
+| `record-034` | Kakoli | Pending | The Daily Star reports that five-year-old Kakoli was killed at Chowdhurybari on 23 April 1971; only the single name is reported. URL needs direct check. |
+
 | ID | Subject | Record status | Source status / note |
 | --- | --- | --- | --- |
 | `record-011` | ANM Faizul Mohee | Pending | Banglapedia reports 14 December abduction and later body recovery at Rayer Bazar; URL needs direct check. |
@@ -54,4 +78,6 @@
 - Confirm direct accessibility and contents of all 22 cited source records marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm the city-level location labels and Bengali name spellings for records where sources do not provide a formal upazila or a Bengali spelling. In particular, verify the Bengali spellings for the five Kamanna victims against the memorial plaque.
-- Complete independent community review for all 22 records; none is marked verified.
+- Verify Abdul Wahab Talukdar's upazila and the exact death site for Lutfunnahar Helen.
+- Confirm the names, identities, and Bengali spellings of the Chowdhurybari victims, including the single-name identity of Kakoli.
+- Complete independent community review for all 34 records; none is marked verified.
