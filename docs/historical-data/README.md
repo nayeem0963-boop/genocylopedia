@@ -33,7 +33,7 @@ Ruled tables with wrapped cells use `pdfRowStartColumn` (the serial-number colum
 ## Review files (in `data/historical/review/`, not committed)
 
 - `extraction-checks.json`: list of source record IDs a person has compared with the document.
-- `duplicate-decisions.json`: `[{"a": "<id>", "b": "<id>", "decision": "same" | "distinct", "note": "why"}]`. Unresolved exact and probable pairs are left out of the preview's merge and of imports.
+- `duplicate-decisions.json`: `[{"a": "<id>", "b": "<id>", "decision": "same" | "distinct", "note": "why"}]`. A "same" decision keeps the fields of `a` and adds `b`'s citation with its own source text, so put the fuller entry first. Unresolved exact and probable pairs are left out of the preview's merge and of imports.
 
 ## Limits
 

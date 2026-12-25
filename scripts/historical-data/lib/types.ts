@@ -78,6 +78,8 @@ export interface Evidence {
   locator: string
   extractionMethod: string
   documentSha256: string
+  /** Set when records are merged: the source cells this citation was extracted from. */
+  original?: Record<string, string>
 }
 
 export interface HistoricalRecord {

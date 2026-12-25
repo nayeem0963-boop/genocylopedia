@@ -92,7 +92,9 @@ export function applyDecisions(records: HistoricalRecord[], pairs: DuplicatePair
     const target = byId.get(resolve(a))
     const extra = byId.get(resolve(b))
     if (!target || !extra || target === extra) continue
-    byId.set(target.sourceRecordId, { ...target, evidence: [...target.evidence, ...extra.evidence] })
+    // Each citation keeps its own source cells, so conflicting values survive the merge.
+    const evidence = [target, extra].flatMap((record) => record.evidence.map((item) => ({ ...item, original: item.original ?? record.original })))
+    byId.set(target.sourceRecordId, { ...target, evidence })
     byId.delete(extra.sourceRecordId)
     mergedInto.set(extra.sourceRecordId, target.sourceRecordId)
   }

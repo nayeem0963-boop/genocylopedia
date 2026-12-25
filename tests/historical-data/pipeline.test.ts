@@ -99,6 +99,9 @@ test('duplicates are graded, never merged without a decision', async () => {
   const decided = applyDecisions(records, pairs, [{ a: records[0].sourceRecordId, b: records[1].sourceRecordId, decision: 'same', note: 'test' }])
   assert.equal(decided.records.length, 3)
   assert.equal(decided.records[0].evidence.length, 2)
+  assert.deepEqual(decided.records[0].evidence.map((item) => item.original), [records[0].original, records[1].original])
+  const [merged] = buildImportPayload(decided.records, [], decided.held, 'id', 'test').payload.records
+  assert.deepEqual(merged.evidence.map((item) => item.original_fields), [records[0].original, records[1].original])
   assert.equal(decided.held.size, 0)
 })
 
