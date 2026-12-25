@@ -5,7 +5,7 @@ import { cleanText, parseDate, toAsciiDigits, valueOrNull } from './bengali.ts'
 export function splitParents(text: string | null): { father: string | null; mother: string | null } {
   if (!text) return { father: null, mother: null }
   const value = cleanText(text)
-  const labels = [...value.matchAll(/(পিতা|পিত|মাতা|স্বামী)\s*[-:ঃ–—]\s*/gu)]
+  const labels = [...value.matchAll(/(পিতা|পিত|মাতা|স্বামী)\s*(?:ঃ|[-:–—])\s*/gu)]
   if (!labels.length) return { father: valueOrNull(value), mother: null }
   const part = (names: string[]) => {
     const at = labels.findIndex((label) => names.includes(label[1]))

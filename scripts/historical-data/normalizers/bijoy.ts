@@ -35,8 +35,8 @@ export function bijoyToUnicode(input: string): { text: string; unknown: string[]
   const source = input.replace(/Av/g, '\u0003')
   for (const char of source) {
     if (char === '\u0003') out += 'আ'
-    else if (char in PRE_BASE) out += `\u0001${PRE_BASE[char]}`
-    else if (char === REPH) out += '\u0002'
+    else if (char in PRE_BASE) out += `\uE001${PRE_BASE[char]}`
+    else if (char === REPH) out += '\uE002'
     else if (char in MAP) out += MAP[char]
     else {
       if (!KEEP.has(char)) unknown.push(char)
@@ -44,14 +44,14 @@ export function bijoyToUnicode(input: string): { text: string; unknown: string[]
     }
   }
   out = out
-    .replace(new RegExp(`\u0001([িেৈ])(${CLUSTER})`, 'gu'), '$2$1')
-    .replace(new RegExp(`(${CLUSTER})([া-ৌৗ]*)\u0002`, 'gu'), 'র্$1$2')
+    .replace(new RegExp(`\uE001([িেৈ])(${CLUSTER})`, 'gu'), '$2$1')
+    .replace(new RegExp(`(${CLUSTER})([া-ৌৗ]*)\uE002`, 'gu'), 'র্$1$2')
     .replace(/্্/g, '্')
     // Typing order differs from Unicode order for ya-phala and chandrabindu.
     .replace(/([ু-ৄ])(্য)/g, '$2$1')
     .replace(/ঁ([া-ৌৗ]+)/g, '$1ঁ')
     .replace(/\u09c7\u09be/g, '\u09cb')
     .replace(/\u09c7\u09d7/g, '\u09cc')
-  if (/[\u0001\u0002]/.test(out)) unknown.push('misplaced vowel sign or reph')
-  return { text: out.replace(/[\u0001\u0002]/g, '').normalize('NFC'), unknown }
+  if (/[\uE001\uE002]/.test(out)) unknown.push('misplaced vowel sign or reph')
+  return { text: out.replace(/[\uE001\uE002]/g, '').normalize('NFC'), unknown }
 }
