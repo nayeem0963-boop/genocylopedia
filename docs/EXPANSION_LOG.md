@@ -372,7 +372,7 @@
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 161 records' citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 183 records' citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
