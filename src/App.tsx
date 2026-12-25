@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import { isHistoricalPreview } from './lib/historicalPreview'
 import EventHubPage from './pages/EventHubPage'
 import HomePage from './pages/HomePage'
 import MartyrDetailPage from './pages/MartyrDetailPage'
@@ -14,6 +15,7 @@ function App() {
       <div className="app-shell">
         <Navbar />
         <main className="page-main">
+          {isHistoricalPreview && <div className="container data-error" role="status">Local historical preview. These records were extracted automatically and are awaiting editorial review. They are not verified and not published.</div>}
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/events" element={<EventHubPage />} />

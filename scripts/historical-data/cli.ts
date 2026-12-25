@@ -1,0 +1,153 @@
+import { randomUUID } from 'node:crypto'
+import { appendFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { basename, join, resolve } from 'node:path'
+import { parseArgs } from 'node:util'
+import { createCollector, sha256 } from './collectors/fetch.ts'
+import { applyDecisions, findDuplicates, type Decision } from './deduplication/index.ts'
+import { duplicateReview, evidenceReport, pilotReport, toAppRecords, toCsv } from './exporters/index.ts'
+import { buildImportPayload, toSql } from './importers/plan.ts'
+import type { HistoricalRecord, Mapping, SourceEntry } from './lib/types.ts'
+import { mapTable } from './normalizers/map.ts'
+import { parseDocument } from './parsers/index.ts'
+import { validateRecords, validateRegistry } from './validators/index.ts'
+
+const USAGE = `Usage: npm run historical -- <command>
+  check-registry                     validate the source registry
+  extract <mapping.json>             collect (or read) one document into staging
+  build [--limit 100]                validate, de-duplicate, export and report
+  import-plan --importer <uuid>      write import SQL (dry run); add --write for a real import`
+
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    root: { type: 'string', default: '.' },
+    limit: { type: 'string', default: '100' },
+    importer: { type: 'string' },
+    write: { type: 'boolean', default: false },
+  },
+})
+
+const root = resolve(values.root)
+const data = join(root, 'data/historical')
+const staging = join(data, 'staging')
+const review = join(data, 'review')
+const docs = join(root, 'docs/historical-data')
+
+async function readJson<T>(path: string, fallback?: T): Promise<T> {
+  try {
+    return JSON.parse(await readFile(path, 'utf8')) as T
+  } catch (error) {
+    if (fallback !== undefined && (error as NodeJS.ErrnoException).code === 'ENOENT') return fallback
+    throw error
+  }
+}
+
+async function registry(): Promise<SourceEntry[]> {
+  const sources = await readJson<SourceEntry[]>(join(data, 'sources/registry.json'))
+  const problems = validateRegistry(sources)
+  if (problems.length) throw new Error(`Source registry is invalid:\n${problems.join('\n')}`)
+  return sources
+}
+
+async function extract(mappingPath: string) {
+  const mapping = await readJson<Mapping>(mappingPath)
+  const source = (await registry()).find((item) => item.id === mapping.sourceId)
+  if (!source) throw new Error(`Unknown source "${mapping.sourceId}".`)
+  if (Boolean(mapping.url) === Boolean(mapping.file)) throw new Error('Give exactly one of "url" or "file" in the mapping.')
+
+  let path: string
+  let accessedOn: string
+  if (mapping.url) {
+    const document = await createCollector({ cacheDir: join(data, 'raw') })(mapping.url, source)
+    path = document.path
+    accessedOn = document.fetchedAt.slice(0, 10)
+  } else {
+    if (source.reuse.status !== 'permitted') throw new Error(`${source.id}: a local dataset needs reuse status "permitted" in the registry.`)
+    path = resolve(root, mapping.file!)
+    accessedOn = new Date().toISOString().slice(0, 10)
+  }
+  const bytes = await readFile(path)
+  const table = await parseDocument(bytes, mapping, path)
+  const records = mapTable(table, mapping, source, { sha256: sha256(bytes), accessedOn, url: mapping.url ?? source.url })
+  await mkdir(staging, { recursive: true })
+  await writeFile(join(staging, basename(mappingPath)), JSON.stringify(records, null, 2))
+  for (const warning of table.warnings) console.warn(`Warning: ${warning}`)
+  console.log(`${records.length} records from ${table.rows.length} rows -> data/historical/staging/${basename(mappingPath)}`)
+}
+
+async function load() {
+  const sources = await registry()
+  const files = (await readdir(staging)).filter((name) => name.endsWith('.json')).sort()
+  const staged: HistoricalRecord[] = []
+  for (const file of files) staged.push(...await readJson<HistoricalRecord[]>(join(staging, file)))
+  const checked = new Set(await readJson<string[]>(join(review, 'extraction-checks.json'), []))
+  for (const record of staged) record.review.extractionChecked = checked.has(record.sourceRecordId)
+  return { sources, staged, decisions: await readJson<Decision[]>(join(review, 'duplicate-decisions.json'), []) }
+}
+
+async function build() {
+  const limit = Number(values.limit)
+  if (!Number.isInteger(limit) || limit < 1) throw new Error('--limit must be a positive whole number.')
+  const { sources, staged, decisions } = await load()
+  const records = staged.slice(0, limit)
+  const issues = validateRecords(records, sources)
+  const invalid = new Set(issues.filter((issue) => issue.level === 'error').map((issue) => issue.sourceRecordId))
+  const valid = records.filter((record) => !invalid.has(record.sourceRecordId))
+  const pairs = findDuplicates(valid)
+  const merged = applyDecisions(valid, pairs, decisions)
+  const generatedAt = new Date().toISOString()
+  const report = { records: valid, pairs, issues, sources, target: limit, generatedAt }
+
+  await mkdir(review, { recursive: true })
+  await mkdir(docs, { recursive: true })
+  await writeFile(join(review, 'victims_pilot.json'), JSON.stringify(valid, null, 2))
+  await writeFile(join(review, 'victims_pilot.csv'), toCsv(valid))
+  await writeFile(join(review, 'preview-records.json'), JSON.stringify(toAppRecords(merged.records, generatedAt), null, 2))
+  await writeFile(join(review, 'DUPLICATE_REVIEW.md'), duplicateReview(report))
+  await writeFile(join(docs, 'PILOT_COLLECTION_REPORT.md'), pilotReport(report))
+  await writeFile(join(docs, 'EVIDENCE_VALIDATION_REPORT.md'), evidenceReport(report))
+  console.log(`${staged.length} staged, ${records.length} in pilot, ${valid.length} valid, ${pairs.length} candidate duplicate pairs.`)
+}
+
+async function importPlan() {
+  if (!values.importer) throw new Error('--importer <profile uuid> is required.')
+  const { sources, decisions } = await load()
+  const records = await readJson<HistoricalRecord[]>(join(review, 'victims_pilot.json'))
+  const issues = validateRecords(records, sources)
+  const { records: merged, held } = applyDecisions(records, findDuplicates(records), decisions)
+  const batchId = randomUUID()
+  const plan = buildImportPayload(merged, issues, held, batchId, 'pilot')
+  const dryRun = !values.write
+  const file = join(review, `import-${dryRun ? 'dry-run' : 'WRITE'}.sql`)
+  const planned = plan.payload.records.length
+  if (planned) await writeFile(file, toSql(plan.payload, values.importer, dryRun))
+  await mkdir(docs, { recursive: true })
+  await writeFile(join(docs, 'IMPORT_DRY_RUN_REPORT.md'), `# Import dry-run report
+
+Generated ${new Date().toISOString()}. Offline validation only: no database was contacted.
+
+| Measure | Count |
+| --- | --- |
+| Pilot records | ${records.length} |
+| Would be imported as PENDING | ${planned} |
+| Rejected by validation | ${plan.rejected} |
+| Held for duplicate review | ${plan.held} |
+
+Batch ID: \`${batchId}\`. ${planned ? 'Run the generated SQL in a staging project first.' : 'No SQL was generated because there is nothing to import.'}
+`)
+  console.log(`${planned} to import, ${plan.rejected} rejected, ${plan.held} held.`)
+}
+
+try {
+  const [command, argument] = positionals
+  if (command === 'check-registry') console.log(`${(await registry()).length} sources: registry is valid.`)
+  else if (command === 'extract' && argument) await extract(argument)
+  else if (command === 'build') await build()
+  else if (command === 'import-plan') await importPlan()
+  else { console.error(USAGE); process.exitCode = 1 }
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error)
+  await mkdir(staging, { recursive: true })
+  await appendFile(join(staging, 'errors.log'), `${new Date().toISOString()} ${positionals.join(' ')}: ${error instanceof Error ? error.message : String(error)}\n`)
+  process.exitCode = 1
+}

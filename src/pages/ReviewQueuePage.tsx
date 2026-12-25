@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge'
 import { useArchiveRecords } from '../lib/archive'
 import type { VerificationVote } from '../types/archive'
+import { displayName, placeText } from '../lib/display'
+import { isHistoricalPreview } from '../lib/historicalPreview'
 
 const decisions: { value: VerificationVote['decision']; label: string }[] = [
   { value: 'CORROBORATE', label: 'Corroborate' },
@@ -39,14 +41,14 @@ function ReviewQueuePage() {
           <article className="queue-card panel" key={record.id}>
             <div className="queue-card-main">
               <div className="queue-record-heading"><StatusBadge status={record.verificationStatus} /><span className="record-id">SUBMITTED {new Date(record.createdAt).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' })}</span></div>
-              <h2><Link to={`/records/${record.id}`}>{record.nameEn}</Link></h2><p className="queue-bengali" lang="bn">{record.nameBn}</p>
-              <p className="queue-location">{record.upazila}, {record.district}{record.incidentDate ? ` · ${new Date(`${record.incidentDate}T00:00:00`).getFullYear()}` : ''}</p>
+              <h2><Link to={`/records/${record.id}`}>{displayName(record)}</Link></h2>{record.nameEn && <p className="queue-bengali" lang="bn">{record.nameBn}</p>}
+              <p className="queue-location">{placeText(record.upazila, record.district)}{record.incidentDate ? ` · ${new Date(`${record.incidentDate}T00:00:00`).getFullYear()}` : ''}</p>
               <p className="queue-description">{record.incidentDescription}</p>
               <div className="queue-source-line"><span>{record.evidenceSources.length} {record.evidenceSources.length === 1 ? 'source' : 'sources'} attached</span><Link to={`/records/${record.id}`}>Inspect record and sources <ArrowRight size={13} /></Link></div>
               {record.evidenceSources.slice(0, 1).map((source) => <div className="queue-source-preview" key={source.id}><span>{source.sourceType.replace('_', ' ')}</span><strong>{source.title}</strong><p>{source.citationText}</p></div>)}
             </div>
             <div className="review-controls">
-              {submitted[record.id] ? <div className="vote-success"><CheckCircle2 size={20} /><strong>Review recorded</strong><span>{decisions.find((item) => item.value === submitted[record.id])?.label}</span><p>{comments[record.id]}</p></div> : <><label className="field"><span className="review-comment-label"><MessageSquareText size={15} /> Reviewer comment <span className="required">*</span></span><textarea value={comments[record.id] ?? ''} onChange={(event) => { setComments((current) => ({ ...current, [record.id]: event.target.value })); setErrors((current) => ({ ...current, [record.id]: '' })) }} placeholder="Explain what supports or limits this record..." required /></label>{errors[record.id] && <p className="inline-error" role="alert"><AlertCircle size={14} /> {errors[record.id]}</p>}<div className="vote-actions">{decisions.map((decision) => <button key={decision.value} className={`vote-button vote-${decision.value.toLowerCase()}`} type="button" onClick={() => castVote(record.id, decision.value)}>{decision.label}</button>)}</div></>}
+              {isHistoricalPreview ? <p>Voting is off in the local preview. No review has been recorded for this record.</p> : submitted[record.id] ? <div className="vote-success"><CheckCircle2 size={20} /><strong>Review recorded</strong><span>{decisions.find((item) => item.value === submitted[record.id])?.label}</span><p>{comments[record.id]}</p></div> : <><label className="field"><span className="review-comment-label"><MessageSquareText size={15} /> Reviewer comment <span className="required">*</span></span><textarea value={comments[record.id] ?? ''} onChange={(event) => { setComments((current) => ({ ...current, [record.id]: event.target.value })); setErrors((current) => ({ ...current, [record.id]: '' })) }} placeholder="Explain what supports or limits this record..." required /></label>{errors[record.id] && <p className="inline-error" role="alert"><AlertCircle size={14} /> {errors[record.id]}</p>}<div className="vote-actions">{decisions.map((decision) => <button key={decision.value} className={`vote-button vote-${decision.value.toLowerCase()}`} type="button" onClick={() => castVote(record.id, decision.value)}>{decision.label}</button>)}</div></>}
             </div>
           </article>
         ))}

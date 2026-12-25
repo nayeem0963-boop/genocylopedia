@@ -2,6 +2,7 @@ import { AlertTriangle, ArrowLeft, ArrowRight, Check, FilePlus2, MapPin, UserRou
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { createRecordId, saveMockRecord, useArchiveRecords } from '../lib/archive'
+import { isHistoricalPreview } from '../lib/historicalPreview'
 import { isMockMode } from '../lib/supabase'
 import type { EvidenceSource, MartyrRecord } from '../types/archive'
 
@@ -65,6 +66,10 @@ function SubmitRecordPage() {
     const missing = (['sourceTitle', 'sourceOrganization', 'citationText'] as const).find((field) => !form[field].trim())
     if (missing) {
       setError('A source title, organization, and full citation are required.')
+      return
+    }
+    if (isHistoricalPreview) {
+      setError('Submissions are off in the historical preview, so that demo entries are never mixed with historical records.')
       return
     }
     if (!isMockMode) {

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { BANGLADESH_EVENT_ID, mockMartyrs } from '../data/mockData'
+import { isHistoricalPreview, loadPreviewRecords } from './historicalPreview'
 import { isMockMode, supabase } from './supabase'
-import type { AuditLog, EvidenceSource, MartyrRecord, VerificationStatus } from '../types/archive'
+import type { AuditLog, EvidenceSource, MartyrRecord, VerificationStatus, VictimCategory } from '../types/archive'
 
 const STORAGE_KEY = 'genocyclopedia.mock.records'
 
@@ -22,15 +23,18 @@ export function getMartyrRecords(): MartyrRecord[] {
 type MartyrRow = {
   id: string
   event_id: string
-  name_en: string
+  name_en: string | null
   name_bn: string | null
   father_name: string | null
   mother_name: string | null
-  location_district: string
-  location_upazila: string
+  location_district: string | null
+  location_upazila: string | null
   location_village: string | null
   incident_date: string | null
-  incident_description: string
+  incident_description: string | null
+  birth_date?: string | null
+  death_date?: string | null
+  victim_categories?: VictimCategory[] | null
   verification_status: string
   created_at: string
   evidence_sources?: EvidenceRow[]
@@ -46,6 +50,10 @@ type EvidenceRow = {
   citation_text: string
   url: string | null
   publication_year: number | null
+  page_number?: string | null
+  gazette_reference?: string | null
+  extraction_method?: string | null
+  accessed_on?: string | null
 }
 
 type AuditRow = {
@@ -75,15 +83,18 @@ async function fetchSupabaseRecords(): Promise<MartyrRecord[]> {
     return {
       id: row.id,
       eventId: row.event_id,
-      nameEn: row.name_en,
+      nameEn: row.name_en ?? '',
       nameBn: row.name_bn ?? '',
       fatherName: row.father_name ?? undefined,
       motherName: row.mother_name ?? undefined,
-      district: row.location_district,
-      upazila: row.location_upazila,
+      district: row.location_district ?? '',
+      upazila: row.location_upazila ?? '',
       village: row.location_village ?? undefined,
       incidentDate: row.incident_date ?? undefined,
-      incidentDescription: row.incident_description,
+      incidentDescription: row.incident_description ?? '',
+      birthDate: row.birth_date ?? undefined,
+      deathDate: row.death_date ?? undefined,
+      categories: row.victim_categories ?? undefined,
       verificationStatus: row.verification_status as VerificationStatus,
       evidenceSources: (row.evidence_sources ?? []).map((source) => ({
         id: source.id,
@@ -94,6 +105,10 @@ async function fetchSupabaseRecords(): Promise<MartyrRecord[]> {
         citationText: source.citation_text,
         url: source.url ?? undefined,
         publicationYear: source.publication_year ?? undefined,
+        pageNumber: source.page_number ?? undefined,
+        gazetteReference: source.gazette_reference ?? undefined,
+        extractionMethod: source.extraction_method ?? undefined,
+        accessedOn: source.accessed_on ?? undefined,
       })),
       auditLogs: (row.audit_logs ?? []).map((log): AuditLog => ({
         id: log.id,
@@ -109,26 +124,31 @@ async function fetchSupabaseRecords(): Promise<MartyrRecord[]> {
 }
 
 export function useArchiveRecords() {
-  const [records, setRecords] = useState<MartyrRecord[]>(() => isMockMode ? getMartyrRecords() : [])
-  const [loading, setLoading] = useState(!isMockMode)
+  // The historical preview shows only collected records: no demo, browser or Supabase data.
+  const useLocalDemo = isMockMode && !isHistoricalPreview
+  const [records, setRecords] = useState<MartyrRecord[]>(() => useLocalDemo ? getMartyrRecords() : [])
+  const [loading, setLoading] = useState(!useLocalDemo)
   const [error, setError] = useState('')
 
   useEffect(() => {
-    if (isMockMode) return
+    if (useLocalDemo) return
     let active = true
-    fetchSupabaseRecords()
+    const request = isHistoricalPreview ? loadPreviewRecords() : fetchSupabaseRecords()
+    request
       .then((items) => {
         if (active) setRecords(items)
       })
       .catch((cause: unknown) => {
-        console.error('Unable to load records from Supabase.', cause)
-        if (active) setError('The archive could not be loaded from Supabase. Check the project connection and read policies.')
+        console.error('Unable to load archive records.', cause)
+        if (active) setError(isHistoricalPreview
+          ? 'The local preview file could not be loaded. Run "npm run historical -- build" again.'
+          : 'The archive could not be loaded from Supabase. Check the project connection and read policies.')
       })
       .finally(() => {
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [])
+  }, [useLocalDemo])
 
   return { records, loading, error }
 }

@@ -13,6 +13,13 @@ export type EvidenceType =
   | 'BOOK'
   | 'OTHER'
 
+export type VictimCategory =
+  | 'CIVILIAN_GENOCIDE_VICTIM'
+  | 'FREEDOM_FIGHTER'
+  | 'MARTYRED_INTELLECTUAL'
+  | 'OTHER_WARTIME'
+  | 'UNCERTAIN'
+
 export interface Event {
   id: string
   slug: string
@@ -33,6 +40,10 @@ export interface EvidenceSource {
   citationText: string
   url?: string
   publicationYear?: number
+  pageNumber?: string
+  gazetteReference?: string
+  extractionMethod?: string
+  accessedOn?: string
 }
 
 export interface AuditLog {
@@ -55,6 +66,9 @@ export interface MartyrRecord {
   upazila: string
   village?: string
   incidentDate?: string
+  birthDate?: string
+  deathDate?: string
+  categories?: VictimCategory[]
   incidentDescription: string
   verificationStatus: VerificationStatus
   evidenceSources: EvidenceSource[]

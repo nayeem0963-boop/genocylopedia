@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import MartyrCard from '../components/MartyrCard'
 import { useArchiveRecords } from '../lib/archive'
 import { mockEvents } from '../data/mockData'
+import { isHistoricalPreview } from '../lib/historicalPreview'
 import { isMockMode } from '../lib/supabase'
 
 function HomePage() {
@@ -82,14 +83,14 @@ function HomePage() {
               <div className="featured-meta"><span><BookOpen size={15} /> Individual records with cited sources</span><span><ShieldCheck size={15} /> Community review in progress</span></div>
               <Link className="btn btn-primary" to="/events/bangladesh-1971">Explore Bangladesh 1971 <ArrowRight size={15} /></Link>
             </div>
-            <div className="featured-event-number"><strong>{loading ? '—' : records.length.toLocaleString()}</strong><span>{isMockMode ? 'illustrative demo' : 'public archive'}<br />records shown</span></div>
+            <div className="featured-event-number"><strong>{loading ? '—' : records.length.toLocaleString()}</strong><span>{isHistoricalPreview ? 'unreviewed preview' : isMockMode ? 'illustrative demo' : 'public archive'}<br />records shown</span></div>
           </div>
         </div>
       </section>
 
       <section className="container sample-record-section">
         <div className="section-heading">
-          <div><span className="eyebrow">From the archive</span><h2>Records in different stages</h2><p>{isMockMode ? 'All names below are placeholders used to demonstrate the archive.' : 'Recent public records with cited source details.'}</p></div>
+          <div><span className="eyebrow">From the archive</span><h2>Records in different stages</h2><p>{isHistoricalPreview ? 'Extracted from cited sources and awaiting editorial review.' : isMockMode ? 'All names below are placeholders used to demonstrate the archive.' : 'Recent public records with cited source details.'}</p></div>
           <Link to="/events/bangladesh-1971" className="text-link">Browse all records <ArrowRight size={14} /></Link>
         </div>
         <div className="record-grid">

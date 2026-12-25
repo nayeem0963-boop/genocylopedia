@@ -5,6 +5,7 @@ import MartyrCard from '../components/MartyrCard'
 import { useArchiveRecords } from '../lib/archive'
 import type { VerificationStatus } from '../types/archive'
 import StatusBadge from '../components/StatusBadge'
+import { categoryLabels, isHistoricalPreview } from '../lib/historicalPreview'
 
 const pageSize = 6
 const statuses: VerificationStatus[] = ['VERIFIED', 'IN_REVIEW', 'PENDING', 'DISPUTED', 'REJECTED']
@@ -14,14 +15,17 @@ function EventHubPage() {
   const [keyword, setKeyword] = useState(searchParams.get('search') ?? '')
   const [district, setDistrict] = useState('')
   const [status, setStatus] = useState('')
+  const [category, setCategory] = useState('')
   const [visibleCount, setVisibleCount] = useState(pageSize)
   const { records: allRecords, loading, error } = useArchiveRecords()
-  const districts = [...new Set(allRecords.map((record) => record.district))].sort()
+  const districts = [...new Set(allRecords.map((record) => record.district).filter(Boolean))].sort()
+  const categories = [...new Set(allRecords.flatMap((record) => record.categories ?? []))].sort()
   const filtered = allRecords.filter((record) => {
     const text = `${record.nameEn} ${record.nameBn} ${record.district} ${record.upazila} ${record.village ?? ''} ${record.incidentDescription}`.toLocaleLowerCase()
     return (!keyword.trim() || text.includes(keyword.trim().toLocaleLowerCase()))
       && (!district || record.district === district)
       && (!status || record.verificationStatus === status)
+      && (!category || record.categories?.some((item) => item === category))
   })
 
   const updateKeyword = (value: string) => {
@@ -51,14 +55,15 @@ function EventHubPage() {
       </div>
       <section className="directory-section">
         <div className="directory-heading">
-          <div><span className="eyebrow">The directory</span><h2>Individual records</h2><p>Search by name, location, or details. Placeholder identities are used in this demonstration.</p></div>
+          <div><span className="eyebrow">The directory</span><h2>Individual records</h2><p>Search by name, location, or details.{isHistoricalPreview ? ' These records are awaiting editorial review.' : ' Placeholder identities are used in this demonstration.'}</p></div>
           <Link to="/submit" className="btn btn-primary">Submit a record <ArrowRight size={15} /></Link>
         </div>
         <div className="filter-toolbar">
           <label className="filter-search"><Search size={17} /><input value={keyword} onChange={(event) => updateKeyword(event.target.value)} placeholder="Keyword, name, or place" aria-label="Search records" /></label>
           <label className="filter-select"><span className="sr-only">District</span><select value={district} onChange={(event) => { setDistrict(event.target.value); setVisibleCount(pageSize) }}><option value="">All districts</option>{districts.map((item) => <option value={item} key={item}>{item}</option>)}</select></label>
           <label className="filter-select"><Filter size={15} /><select value={status} onChange={(event) => { setStatus(event.target.value); setVisibleCount(pageSize) }}><option value="">All statuses</option>{statuses.map((item) => <option key={item} value={item}>{item.replace('_', ' ')}</option>)}</select></label>
-          {(keyword || district || status) && <button className="clear-filters" type="button" onClick={() => { setKeyword(''); setDistrict(''); setStatus(''); setVisibleCount(pageSize); setSearchParams({}, { replace: true }) }}>Clear filters</button>}
+          {categories.length > 0 && <label className="filter-select"><span className="sr-only">Classification</span><select value={category} onChange={(event) => { setCategory(event.target.value); setVisibleCount(pageSize) }}><option value="">All classifications</option>{categories.map((item) => <option value={item} key={item}>{categoryLabels[item]}</option>)}</select></label>}
+          {(keyword || district || status || category) && <button className="clear-filters" type="button" onClick={() => { setKeyword(''); setDistrict(''); setStatus(''); setCategory(''); setVisibleCount(pageSize); setSearchParams({}, { replace: true }) }}>Clear filters</button>}
         </div>
         <div className="results-caption"><span>{filtered.length} {filtered.length === 1 ? 'record' : 'records'} found</span><span>Sorted by most recently added</span></div>
         {error && <div className="data-error" role="alert">{error}</div>}

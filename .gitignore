@@ -25,3 +25,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Historical data: downloaded documents and extracted records stay local.
+# This repository is public, so committing them would publish them.
+data/historical/raw/*
+data/historical/staging/*
+data/historical/review/*
+data/historical/approved/*
+!data/historical/*/.gitkeep
