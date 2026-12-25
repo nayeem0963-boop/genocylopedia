@@ -12,7 +12,7 @@ export function usePilotDataset() {
       .then((loaded) => { if (active) setDataset(loaded) })
       .catch((cause: unknown) => {
         console.error('Unable to load the pilot dataset.', cause)
-        if (active) setError('The pilot dataset could not be loaded. Run "npm run historical -- build" and reload.')
+        if (active) setError('The pilot dataset could not be loaded. Run "npm run historical -- registry" and reload.')
       })
     return () => { active = false }
   }, [])

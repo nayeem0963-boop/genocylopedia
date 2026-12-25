@@ -1,20 +1,26 @@
 import { randomUUID } from 'node:crypto'
 import { appendFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import type { MartyrRecord } from '../../src/types/archive.ts'
 import { createCollector, sha256 } from './collectors/fetch.ts'
 import { applyDecisions, findDuplicates, type Decision } from './deduplication/index.ts'
-import { duplicateReview, evidenceReport, pilotReport, toCsv, toPilotDataset } from './exporters/index.ts'
+import { duplicateReview, evidenceReport, pilotReport, toCsv } from './exporters/index.ts'
 import { buildImportPayload, toSql } from './importers/plan.ts'
 import type { HistoricalRecord, Mapping, SourceEntry } from './lib/types.ts'
 import { mapTable } from './normalizers/map.ts'
 import { parseDocument } from './parsers/index.ts'
 import { validateRecords, validateRegistry } from './validators/index.ts'
+import { buildRegistry, counts, toDataset, type RegistryDecision } from './registry/index.ts'
+import { writeRegistry } from './registry/write.ts'
 
 const USAGE = `Usage: npm run historical -- <command>
   check-registry                     validate the source registry
   extract <mapping.json>             collect (or read) one document into staging
   build [--limit 100]                validate, de-duplicate, export and report
+  import-records <mockData.ts>       take named records from a copy of the app's data file
+  registry [--limit 100]             consolidate all datasets into the master registry
   import-plan --importer <uuid>      write import SQL (dry run); add --write for a real import`
 
 const { values, positionals } = parseArgs({
@@ -85,6 +91,15 @@ async function load() {
   return { sources, staged, decisions: await readJson<Decision[]>(join(review, 'duplicate-decisions.json'), []) }
 }
 
+/** Takes the named (non-sample) records out of a copy of the app's mockData.ts, for consolidation. */
+async function importRecords(modulePath: string) {
+  const { mockMartyrs } = await import(pathToFileURL(resolve(root, modulePath)).href) as { mockMartyrs: MartyrRecord[] }
+  const named = mockMartyrs.filter((record) => !record.id.startsWith('sample-'))
+  await mkdir(review, { recursive: true })
+  await writeFile(join(review, 'imported-records.json'), JSON.stringify(named, null, 2))
+  console.log(`${named.length} named records imported, ${mockMartyrs.length - named.length} demo samples left out.`)
+}
+
 /** Title and date of each document the records came from, taken from the mappings. */
 async function documentsFor(records: HistoricalRecord[], sources: SourceEntry[]) {
   const folder = join(data, 'sources/mappings')
@@ -99,13 +114,12 @@ async function documentsFor(records: HistoricalRecord[], sources: SourceEntry[])
 async function build() {
   const limit = Number(values.limit)
   if (!Number.isInteger(limit) || limit < 1) throw new Error('--limit must be a positive whole number.')
-  const { sources, staged, decisions } = await load()
+  const { sources, staged } = await load()
   const records = staged.slice(0, limit)
   const issues = validateRecords(records, sources)
   const invalid = new Set(issues.filter((issue) => issue.level === 'error').map((issue) => issue.sourceRecordId))
   const valid = records.filter((record) => !invalid.has(record.sourceRecordId))
   const pairs = findDuplicates(valid)
-  const merged = applyDecisions(valid, pairs, decisions)
   const generatedAt = new Date().toISOString()
   const notes = await readFile(join(docs, 'PILOT_NOTES.md'), 'utf8').catch(() => undefined)
   const report = { records: valid, pairs, issues, sources, target: limit, generatedAt, notes }
@@ -114,12 +128,24 @@ async function build() {
   await mkdir(docs, { recursive: true })
   await writeFile(join(review, 'victims_pilot.json'), JSON.stringify(valid, null, 2))
   await writeFile(join(review, 'victims_pilot.csv'), toCsv(valid))
-  const dataset = toPilotDataset({ entries: valid, identities: merged.records, pairs, decisions, documents: await documentsFor(valid, sources), generatedAt })
-  await writeFile(join(review, 'pilot-dataset.json'), JSON.stringify(dataset, null, 2))
   await writeFile(join(review, 'DUPLICATE_REVIEW.md'), duplicateReview(report))
   await writeFile(join(docs, 'PILOT_COLLECTION_REPORT.md'), pilotReport(report))
   await writeFile(join(docs, 'EVIDENCE_VALIDATION_REPORT.md'), evidenceReport(report))
   console.log(`${staged.length} staged, ${records.length} in pilot, ${valid.length} valid, ${pairs.length} candidate duplicate pairs.`)
+}
+
+async function registryBuild() {
+  const { sources, staged } = await load()
+  const limit = Number(values.limit)
+  const gazette = staged.slice(0, limit)
+  const app = await readJson<MartyrRecord[]>(join(review, 'imported-records.json'), [])
+  const ruled = await readJson<RegistryDecision[]>(join(review, 'registry-decisions.json'), [])
+  const generatedAt = new Date().toISOString()
+  const built = buildRegistry({ gazette, app, decisions: ruled, generatedAt })
+  const dataset = toDataset(built, await documentsFor(gazette, sources), generatedAt)
+  await writeRegistry({ built, dataset, review, docs })
+  const total = counts(built)
+  console.log(`${total.sourceEntries} source entries -> ${total.identities} individuals; ${total.unresolvedCandidates} pairs unresolved. Files are in data/historical/review/.`)
 }
 
 async function importPlan() {
@@ -156,6 +182,8 @@ try {
   if (command === 'check-registry') console.log(`${(await registry()).length} sources: registry is valid.`)
   else if (command === 'extract' && argument) await extract(argument)
   else if (command === 'build') await build()
+  else if (command === 'import-records' && argument) await importRecords(argument)
+  else if (command === 'registry') await registryBuild()
   else if (command === 'import-plan') await importPlan()
   else { console.error(USAGE); process.exitCode = 1 }
 } catch (error) {

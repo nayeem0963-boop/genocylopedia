@@ -14,18 +14,18 @@ export async function loadPilotDataset(): Promise<PilotDataset> {
     return (await import('../data/syntheticPilot.json')).default as unknown as PilotDataset
   }
   if (import.meta.env.DEV && import.meta.env.MODE === 'historical') {
-    const files = import.meta.glob<PilotDataset>('../../data/historical/review/pilot-dataset.json', { import: 'default' })
+    const files = import.meta.glob<PilotDataset>('../../data/historical/review/master-dataset.json', { import: 'default' })
     const load = Object.values(files)[0]
     if (load) return load()
   }
-  throw new Error('No pilot dataset is available. Run "npm run historical -- build".')
+  throw new Error('No pilot dataset is available. Run "npm run historical -- registry".')
 }
 
 export async function loadPreviewRecords(): Promise<MartyrRecord[]> {
   return (await loadPilotDataset()).records
 }
 
-export const PILOT_NOTICE = 'Historical pilot dataset — awaiting human verification and publication approval. Record counts do not represent historical casualty totals.'
+export const PILOT_NOTICE = 'Historical review dataset — awaiting human verification and publication approval. Record counts do not represent historical casualty totals.'
 
 export const categoryLabels: Record<VictimCategory, string> = {
   CIVILIAN_GENOCIDE_VICTIM: 'Civilian genocide victim',
