@@ -241,10 +241,31 @@
 | `record-120` | Suresh Kedia | PENDING | Named in a local Golahat memorial account; spelling and identity await independent corroboration. |
 | `record-121` | Mita Kedia | PENDING | Named in a local Golahat memorial account; spelling and identity await independent corroboration. |
 
+## Batch 12 — 2026-12-25
+
+- **Records added:** `record-122`–`record-131` (10 records).
+- **Coverage:** Golahat railway culvert, Saidpur, Nilphamari.
+- **Cumulative records/statuses:** 131; 122 `PENDING`, 9 `DISPUTED`, 0 `VERIFIED`.
+- **Sources:** All 10 names are drawn from the same local Golahat memorial account cited in batch 11. Individual identities and spellings await independent corroboration; citations are marked `NEEDS_URL_CHECK`. Cumulatively all 131 records need direct URL verification.
+- **Validation:** `npm run build`, `npm run lint`, `git diff --check`, and record/source/audit consistency checks passed. IDs are sequential and unique; status counts match the cumulative totals. No separate schema-validation script exists.
+
+| ID | Subject | Status | Research / review note |
+| --- | --- | --- | --- |
+| `record-122` | Lalit Kumar | PENDING | Named in a local Golahat memorial account; the source provides no additional identifying details. |
+| `record-123` | Dilip Kumar | PENDING | Named in a local Golahat memorial account; the source provides no additional identifying details. |
+| `record-124` | Salil Kumar | PENDING | Named in a local Golahat memorial account; the source provides no additional identifying details. |
+| `record-125` | Sumitra Devi | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-126` | Usha Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-127` | Sunita | PENDING | The account gives only this name; no surname is inferred. |
+| `record-128` | Rita | PENDING | The account gives only this name; no surname is inferred. |
+| `record-129` | Purushottam Lal Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-130` | Bimal Kumar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+| `record-131` | Murulidhar Agarwala | PENDING | Named in a local Golahat memorial account; identity and spelling await independent corroboration. |
+
 ## Needs Human Review
 
 - Resolve the conflicting death date and confirm the exact site for Munshi Abdur Rouf before adding a date.
-- Confirm direct accessibility and contents of all 111 citations marked `NEEDS_URL_CHECK`.
+- Confirm direct accessibility and contents of all 131 citations marked `NEEDS_URL_CHECK`.
 - Review the inclusion/recognition basis for Mufti Mohammad Kased, whose reported martyr status is not official.
 - Confirm city-level location labels and Bengali name spellings where sources do not provide a formal upazila or Bengali spelling; verify Bengali spellings for the five Kamanna victims against the memorial plaque.
 - Verify Abdul Wahab Talukdar's upazila and Lutfunnahar Helen's exact death site.
@@ -258,4 +279,5 @@
 - Resolve whether Dr Yakub Ali and S M Yakub are the same Balarkhail victim and confirm Bengali spellings for the newly added Saidpur names.
 - Resolve whether the railway employee listed as Ayez Uddin is the same person as Ayez Ali, corroborate Phulchand Kedia's name independently, and confirm the reported killing-date chronology for the Azharul Haque/Hamayun Kabir records.
 - Resolve the conflicting fate/date/location claim for Abul Fazal Ziaur Rahman; corroborate the five individually named Golahat victims and verify their Bengali spellings.
-- Independently review all 121 records; none is marked `VERIFIED`.
+- Corroborate the additional ten Golahat names independently; the source provides little or no identifying detail for some entries, and verify all Bengali spellings.
+- Independently review all 131 records; none is marked `VERIFIED`.
