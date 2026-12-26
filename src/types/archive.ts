@@ -86,6 +86,8 @@ export interface MartyrRecord {
   /** Who checked the record, in words, when the status badge alone would overstate it. */
   verificationNote?: string
   birthPlace?: string
+  /** Where the cited sources disagree, in words the reader can check. */
+  sourceNote?: string
   /** Profession as the gazette records it. */
   occupation?: string
   /** What happened on incidentDate, e.g. "Date of arrest". */
