@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 import { BANGLADESH_EVENT_ID, mockMartyrs } from '../data/mockData'
+import { isHistoricalPreview, loadPilotDataset, loadPresentations } from './historicalPreview'
+import { publicRecords, toPublicRecord, type Presentation } from './publication'
+import { publishedRecords } from './publishedRecords'
+import { useOwnerReview } from './useOwnerReview'
+import { useShowProposed } from './stagingView'
+import type { PilotDataset } from '../types/pilot'
 import { isMockMode, supabase } from './supabase'
-import type { AuditLog, EvidenceSource, MartyrRecord, VerificationStatus } from '../types/archive'
+import type { AuditLog, EvidenceSource, MartyrRecord, VerificationStatus, VictimCategory } from '../types/archive'
 
 const STORAGE_KEY = 'genocyclopedia.mock.records'
 
@@ -22,15 +28,18 @@ export function getMartyrRecords(): MartyrRecord[] {
 type MartyrRow = {
   id: string
   event_id: string
-  name_en: string
+  name_en: string | null
   name_bn: string | null
   father_name: string | null
   mother_name: string | null
-  location_district: string
-  location_upazila: string
+  location_district: string | null
+  location_upazila: string | null
   location_village: string | null
   incident_date: string | null
-  incident_description: string
+  incident_description: string | null
+  birth_date?: string | null
+  death_date?: string | null
+  victim_categories?: VictimCategory[] | null
   verification_status: string
   created_at: string
   evidence_sources?: EvidenceRow[]
@@ -46,6 +55,10 @@ type EvidenceRow = {
   citation_text: string
   url: string | null
   publication_year: number | null
+  page_number?: string | null
+  gazette_reference?: string | null
+  extraction_method?: string | null
+  accessed_on?: string | null
 }
 
 type AuditRow = {
@@ -75,15 +88,18 @@ async function fetchSupabaseRecords(): Promise<MartyrRecord[]> {
     return {
       id: row.id,
       eventId: row.event_id,
-      nameEn: row.name_en,
+      nameEn: row.name_en ?? '',
       nameBn: row.name_bn ?? '',
       fatherName: row.father_name ?? undefined,
       motherName: row.mother_name ?? undefined,
-      district: row.location_district,
-      upazila: row.location_upazila,
+      district: row.location_district ?? '',
+      upazila: row.location_upazila ?? '',
       village: row.location_village ?? undefined,
       incidentDate: row.incident_date ?? undefined,
-      incidentDescription: row.incident_description,
+      incidentDescription: row.incident_description ?? '',
+      birthDate: row.birth_date ?? undefined,
+      deathDate: row.death_date ?? undefined,
+      categories: row.victim_categories ?? undefined,
       verificationStatus: row.verification_status as VerificationStatus,
       evidenceSources: (row.evidence_sources ?? []).map((source) => ({
         id: source.id,
@@ -94,6 +110,10 @@ async function fetchSupabaseRecords(): Promise<MartyrRecord[]> {
         citationText: source.citation_text,
         url: source.url ?? undefined,
         publicationYear: source.publication_year ?? undefined,
+        pageNumber: source.page_number ?? undefined,
+        gazetteReference: source.gazette_reference ?? undefined,
+        extractionMethod: source.extraction_method ?? undefined,
+        accessedOn: source.accessed_on ?? undefined,
       })),
       auditLogs: (row.audit_logs ?? []).map((log): AuditLog => ({
         id: log.id,
@@ -108,27 +128,48 @@ async function fetchSupabaseRecords(): Promise<MartyrRecord[]> {
   })
 }
 
+/** What the public pages show. Published records replace demonstration data entirely. */
 export function useArchiveRecords() {
-  const [records, setRecords] = useState<MartyrRecord[]>(() => isMockMode ? getMartyrRecords() : [])
-  const [loading, setLoading] = useState(!isMockMode)
+  // In private review the public pages are a staging copy: genuine records only, and only approved ones.
+  const hasPublished = publishedRecords.length > 0
+  const useLocalDemo = isMockMode && !isHistoricalPreview && !hasPublished
+  const [remote, setRecords] = useState<MartyrRecord[]>(() => useLocalDemo ? getMartyrRecords() : [])
+  const [staging, setStaging] = useState<{ dataset: PilotDataset; presentations: Presentation[] } | null>(null)
+  const [loading, setLoading] = useState(isHistoricalPreview || (!useLocalDemo && !hasPublished))
   const [error, setError] = useState('')
+  const { review } = useOwnerReview()
+  const showProposed = useShowProposed()
 
   useEffect(() => {
-    if (isMockMode) return
+    if (useLocalDemo || (hasPublished && !isHistoricalPreview)) return
     let active = true
-    fetchSupabaseRecords()
-      .then((items) => {
-        if (active) setRecords(items)
-      })
+    const request = isHistoricalPreview
+      ? Promise.all([loadPilotDataset(), loadPresentations()]).then(([dataset, presentations]) => { if (active) setStaging({ dataset, presentations }) })
+      : fetchSupabaseRecords().then((items) => { if (active) setRecords(items) })
+    request
       .catch((cause: unknown) => {
-        console.error('Unable to load records from Supabase.', cause)
-        if (active) setError('The archive could not be loaded from Supabase. Check the project connection and read policies.')
+        console.error('Unable to load archive records.', cause)
+        if (active) setError(isHistoricalPreview
+          ? 'The local review data could not be loaded. Run "npm run historical -- registry" again.'
+          : 'The archive could not be loaded from Supabase. Check the project connection and read policies.')
       })
       .finally(() => {
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [])
+  }, [useLocalDemo, hasPublished])
+
+  let records = hasPublished ? publishedRecords : remote
+  if (isHistoricalPreview) {
+    records = []
+    if (staging) {
+      const approved = publicRecords(staging.dataset, review, staging.presentations)
+      const done = new Set(approved.map((record) => record.id))
+      records = showProposed
+        ? [...approved, ...staging.presentations.filter((item) => !done.has(item.identityId)).map((item) => toPublicRecord(item))]
+        : approved
+    }
+  }
 
   return { records, loading, error }
 }

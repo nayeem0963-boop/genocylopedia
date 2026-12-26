@@ -1,5 +1,7 @@
 import { ArrowUpRight, BookOpen, Database, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { publishedRecords } from '../lib/publishedRecords'
+import { isHistoricalPreview, isSyntheticPilot } from '../lib/historicalPreview'
 import { isMockMode } from '../lib/supabase'
 
 function Footer() {
@@ -18,7 +20,7 @@ function Footer() {
         </div>
         <div className="footer-note">
           <span><ShieldCheck size={15} /> Transparency is part of the record. Every entry is subject to source review and correction.</span>
-          <span className="mode-indicator">{isMockMode ? 'Illustrative demo data' : 'Supabase connected'}</span>
+          <span className="mode-indicator">{isHistoricalPreview ? (isSyntheticPilot ? 'Synthetic review data · not real people' : 'Historical preview · awaiting editorial review') : publishedRecords.length ? 'Published records' : isMockMode ? 'Illustrative demo data' : 'Supabase connected'}</span>
         </div>
         <div className="footer-copyright">© 2025 Genocyclopedia · Built for remembrance, research, and accountability.</div>
       </div>

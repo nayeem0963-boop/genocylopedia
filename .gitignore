@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+__pycache__/
+*.py[cod]
+data/imports/generated-records.json
+data/imports/official-export.csv
+data/imports/quarantine.csv
+data/imports/review-batch.json
+data/imports/state/
+data/imports/sources/
 .env
 .env.*
 !.env.example
@@ -25,3 +33,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Historical data: downloaded documents and extracted records stay local.
+# This repository is public, so committing them would publish them.
+data/historical/raw/*
+data/historical/staging/*
+data/historical/review/*
+data/historical/approved/*
+!data/historical/*/.gitkeep

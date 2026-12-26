@@ -1,7 +1,10 @@
 import { NavLink } from 'react-router-dom'
 import { Archive, Languages } from 'lucide-react'
+import { isRealPilot, reviewEnabled } from '../lib/historicalPreview'
 
 const links = [
+  ...(isRealPilot ? [{ to: '/historical/first-five', label: 'First Five' }] : []),
+  ...(reviewEnabled ? [{ to: '/historical', label: 'Historical Review' }] : []),
   { to: '/events/bangladesh-1971', label: 'Event Hub' },
   { to: '/review', label: 'Verify Queue' },
   { to: '/submit', label: 'Submit Record' },
@@ -18,7 +21,7 @@ function Navbar() {
         </NavLink>
         <nav className="primary-nav" aria-label="Main navigation">
           {links.map(({ to, label }) => (
-            <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+            <NavLink key={to} to={to} end={to === '/historical'} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
               {label}
             </NavLink>
           ))}

@@ -1,0 +1,45 @@
+{
+  "sourceId": "SRC-001",
+  "format": "pdf",
+  "documentTitle": "“শহীদ বুদ্ধিজীবী” তালিকা গেজেট (first phase)",
+  "documentDate": "2021-05-27",
+  "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+  "noHeader": true,
+  "headings": [
+    "গেজেট নম্বর",
+    "শহীদ বুদ্ধিজীবীর নাম",
+    "পিতার নাম",
+    "পেশা",
+    "গ্রাম/মহল্লা/ওয়ার্ড",
+    "উপজেলা/থানা",
+    "জেলা"
+  ],
+  "columns": {
+    "sourceEntryNumber": 0,
+    "nameBn": 1,
+    "parents": 2,
+    "village": 4,
+    "upazila": 5,
+    "district": 6
+  },
+  "pdfColumnBoundaries": [
+    220,
+    321,
+    432,
+    532,
+    605,
+    662
+  ],
+  "pdfXRange": [
+    170,
+    720
+  ],
+  "pdfRowStartColumn": 0,
+  "pdfMaxLineGap": 24,
+  "pdfTableAfterNumbering": true,
+  "categories": [
+    "MARTYRED_INTELLECTUAL"
+  ],
+  "categoryBasis": "Listed in the gazette of 27 May 2021 titled “শহীদ বুদ্ধিজীবী” তালিকা, Ministry of Liberation War Affairs",
+  "gazetteReference": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169"
+}

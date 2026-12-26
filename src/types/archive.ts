@@ -11,7 +11,23 @@ export type EvidenceType =
   | 'NEWS'
   | 'ORAL_HISTORY'
   | 'BOOK'
+  | 'ENCYCLOPEDIA'
   | 'OTHER'
+
+export type VictimCategory =
+  | 'CIVILIAN_GENOCIDE_VICTIM'
+  | 'FREEDOM_FIGHTER'
+  | 'MARTYRED_INTELLECTUAL'
+  | 'OTHER_WARTIME'
+  | 'UNCERTAIN'
+
+export interface GazetteReference {
+  memoNumber?: string
+  publicationDate?: string
+  volume?: string
+  sourceAgency?: string
+  url?: string
+}
 
 export interface Event {
   id: string
@@ -33,6 +49,10 @@ export interface EvidenceSource {
   citationText: string
   url?: string
   publicationYear?: number
+  pageNumber?: string
+  gazetteReference?: string
+  extractionMethod?: string
+  accessedOn?: string
 }
 
 export interface AuditLog {
@@ -49,13 +69,27 @@ export interface MartyrRecord {
   eventId: string
   nameEn: string
   nameBn: string
+  /** Other documented spellings, and whether district and village are a home address. */
+  altNames?: string[]
+  placeKind?: 'address' | 'reported'
   fatherName?: string
   motherName?: string
   district: string
   upazila: string
   village?: string
   incidentDate?: string
+  birthDate?: string
+  deathDate?: string
+  categories?: VictimCategory[]
   incidentDescription: string
+  gazetteRef?: GazetteReference
+  /** Who checked the record, in words, when the status badge alone would overstate it. */
+  verificationNote?: string
+  birthPlace?: string
+  /** Profession as the gazette records it. */
+  occupation?: string
+  /** What happened on incidentDate, e.g. "Date of arrest". */
+  incidentDateLabel?: string
   verificationStatus: VerificationStatus
   evidenceSources: EvidenceSource[]
   auditLogs: AuditLog[]
