@@ -53,6 +53,7 @@ function MartyrDetailPage() {
             <h1 className="page-title">{displayName(record)}</h1>
             {record.nameEn && <p className="detail-bengali" lang="bn">{record.nameBn}</p>}
             <div className="detail-location"><MapPin size={16} /> {isReview && (record.placeKind === 'reported' ? 'Place named in the draft: ' : 'Recorded address: ')}{placeText(record.village, record.upazila, record.district)}</div>
+            {record.gazetteRef && <div className="gazette-reference"><strong>Official gazette reference</strong>{record.gazetteRef.memoNumber && <span>Memo: {record.gazetteRef.memoNumber}</span>}{record.gazetteRef.publicationDate && <span>Published: {record.gazetteRef.publicationDate}</span>}{record.gazetteRef.volume && <span>Volume: {record.gazetteRef.volume}</span>}{record.gazetteRef.sourceAgency && <span>{record.gazetteRef.sourceAgency}</span>}{record.gazetteRef.url && <a href={record.gazetteRef.url} target="_blank" rel="noreferrer">View gazette source ↗</a>}</div>}
             {isReview && <p>{record.placeKind === 'reported' ? 'This is not a confirmed home address. No source here gives one.' : 'This address comes from the source. It is not the place of death.'}</p>}
             {isReview && !!record.altNames?.length && <p lang="bn">Other spellings: {record.altNames.join(', ')}</p>}
           </div>

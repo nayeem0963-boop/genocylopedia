@@ -5,6 +5,12 @@ The deployments come from **separate branches that all start at `main` (cece6dd)
 `git merge-base` of every later commit with `5fe6217` is `main`, so Preview #2's work was never in #3, #4 or #5.
 Nothing was deleted or overwritten.
 
+**Since 2026-12-26:** `5fe6217` is merged into `corrective-integration`, including its import and extraction
+scripts and expansion log. One exception: the 183 draft records were left out of `src/data/mockData.ts`, so hosted
+builds do not show them. They remain in pull request 2 and in the owner review build. One import test now uses a
+sample record instead of `record-001`; the importer's duplicate check no longer sees the drafts on this branch.
+Merging pull request 2 again will not bring the drafts back; they would have to be restored explicitly.
+
 Synthetic names are **deliberate, not accidental**: `netlify.toml` (added in 0ebfd0b) builds deploy previews with
 `build:synthetic`, and real gazette data is Git-ignored because permission to republish is unresolved.
 The mistake was that no working way to see the real records was delivered with it.

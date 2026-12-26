@@ -20,6 +20,14 @@ export type VictimCategory =
   | 'OTHER_WARTIME'
   | 'UNCERTAIN'
 
+export interface GazetteReference {
+  memoNumber?: string
+  publicationDate?: string
+  volume?: string
+  sourceAgency?: string
+  url?: string
+}
+
 export interface Event {
   id: string
   slug: string
@@ -73,6 +81,7 @@ export interface MartyrRecord {
   deathDate?: string
   categories?: VictimCategory[]
   incidentDescription: string
+  gazetteRef?: GazetteReference
   verificationStatus: VerificationStatus
   evidenceSources: EvidenceSource[]
   auditLogs: AuditLog[]
