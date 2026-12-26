@@ -145,3 +145,6 @@ export function stageRecords(published: MartyrRecord[], staged: MartyrRecord[], 
   }
   return { staged: next, added, present, duplicates }
 }
+
+// The batch pathway's rules live in one place and are reached through this file, like the legacy ones.
+export { batchStatus, buildManifest, releasePlan } from './v2/policy.ts'

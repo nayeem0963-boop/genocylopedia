@@ -28,6 +28,8 @@ export interface SourceEntry {
   evidenceType: EvidenceType
   /** Hosts the collector may contact for this source. */
   allowedHosts: string[]
+  /** Batch pathway: owner-made findings about particular documents. None means nothing is cleared. */
+  qualifications?: import('../../../src/lib/v2/types.ts').SourceQualification[]
 }
 
 export type MappedField =

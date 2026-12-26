@@ -82,3 +82,5 @@ export interface RegistryIdentity {
   openCandidates: { with: string; class: string }[]
   conflicts: string[]
 }
+
+export type { BatchDecision, Candidate, Manifest, ReleaseStatus, ReviewMethod } from '../lib/v2/types.ts'

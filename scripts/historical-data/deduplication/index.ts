@@ -115,3 +115,38 @@ export function probableUniqueCount(records: HistoricalRecord[], pairs: Duplicat
   for (const pair of pairs) if (pair.level !== 'uncertain') parent.set(root(pair.a), root(pair.b))
   return new Set(records.map((record) => root(record.sourceRecordId))).size
 }
+
+/** One identity to compare in the batch pathway: proposed, published, staged or historical. */
+export interface Identity { id: string; cohort: string; names: string[]; fatherName?: string | null; district?: string | null; locator?: string | null; content?: string }
+export interface IdentityDecision { a: string; b: string; decision: 'same' | 'distinct'; by: 'owner' | 'automated' }
+
+const squash = (name: string) => matchKey(name).replace(/\./g, '').replace(/ /g, '')
+
+/**
+ * Which proposed candidates must be held. Nothing is merged. A similar name is enough to hold, never
+ * to merge; only the owner's decision that two people are distinct releases the hold.
+ */
+export function holdDuplicates(proposed: Identity[], others: Identity[], decisions: IdentityDecision[]) {
+  const held = new Map<string, string>()
+  const repeated = new Set<string>()
+  const distinct = new Set(decisions.filter((item) => item.decision === 'distinct' && item.by === 'owner').map(({ a, b }) => pairKey(a, b)))
+  const same = decisions.filter((item) => item.decision === 'same')
+  const parent = new Map<string, string>()
+  const root = (id: string): string => parent.has(id) ? root(parent.get(id)!) : id
+  for (const { a, b } of same) if (root(a) !== root(b)) parent.set(root(b), root(a))
+  for (const { a, b, decision } of decisions) if (decision === 'distinct' && root(a) === root(b)) { held.set(a, 'conflicting decisions'); held.set(b, 'conflicting decisions') }
+  const names = (item: Identity) => item.names.map(squash).filter(Boolean)
+  proposed.forEach((item, index) => {
+    for (const other of [...proposed.slice(index + 1), ...others]) {
+      // The same row of the same source, imported again with the same content, is one import.
+      if (item.locator && item.locator === other.locator) {
+        if (item.content === other.content && other.cohort === item.cohort) { repeated.add(other.id); continue }
+        held.set(item.id, 'same source row'); held.set(other.id, 'same source row'); continue
+      }
+      const match = names(item).some((a) => names(other).some((b) => a === b || (Math.min(a.length, b.length) >= 6 && editDistanceAtMost(a, b, 1))))
+      const decided = same.some(({ a, b }) => pairKey(a, b) === pairKey(item.id, other.id))
+      if (decided || (match && !distinct.has(pairKey(item.id, other.id)))) { held.set(item.id, decided ? 'decided same' : 'possible same person'); held.set(other.id, 'possible same person') }
+    }
+  })
+  return { held: new Set(proposed.filter((item) => held.has(item.id)).map((item) => item.id)), repeated: new Set([...repeated]) }
+}

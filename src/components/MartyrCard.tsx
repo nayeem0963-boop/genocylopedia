@@ -10,7 +10,7 @@ function MartyrCard({ record }: { record: MartyrRecord }) {
   return (
     <article className="martyr-card panel">
       <div className="martyr-card-top">
-        <StatusBadge status={record.verificationStatus} />
+        <StatusBadge status={record.verificationStatus} basis={record.evidenceBasis} />
         <span className="evidence-count">{record.evidenceSources.length} {isHistoricalPreview ? (record.evidenceSources.length === 1 ? 'source entry' : 'source entries') : record.evidenceSources.length === 1 ? 'source' : 'sources'}</span>
       </div>
       <CategoryBadges categories={record.categories} />

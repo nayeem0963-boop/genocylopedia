@@ -16,6 +16,7 @@ function HomePage() {
     verified: records.filter((record) => record.verificationStatus === 'VERIFIED').length,
     review: records.filter((record) => record.verificationStatus === 'IN_REVIEW').length,
     pending: records.filter((record) => record.verificationStatus === 'PENDING').length,
+    documented: records.filter((record) => record.verificationStatus === 'DOCUMENTED').length,
   }
   const featured = mockEvents[0]
   // Genuine records: published ones, or the private staging copy of the public archive.
@@ -68,6 +69,7 @@ function HomePage() {
         </div>
         <div className="count-grid">
           <div className="count-card count-verified"><div><CheckCircle2 size={18} /><span>Verified</span></div><strong>{loading ? '—' : counts.verified.toLocaleString()}</strong><small>{genuine ? 'Checked and approved by the archive owner' : 'Checked against sources'}</small></div>
+          {counts.documented > 0 && <div className="count-card"><div><BookOpen size={18} /><span>Documented</span></div><strong>{counts.documented.toLocaleString()}</strong><small>Listed by a cited source; not individually verified</small></div>}
           {live ? <>
             <div className="count-card count-review"><div><BookOpen size={18} /><span>Citations</span></div><strong>{records.reduce((total, record) => total + record.evidenceSources.length, 0).toLocaleString()}</strong><small>Sources cited across these records</small></div>
             <div className="count-card count-pending"><div><UsersRound size={18} /><span>Community</span></div><strong>0</strong><small>Independent community reviews so far</small></div>

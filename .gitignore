@@ -40,4 +40,5 @@ data/historical/raw/*
 data/historical/staging/*
 data/historical/review/*
 data/historical/approved/*
+data/historical/v2/
 !data/historical/*/.gitkeep

@@ -4,6 +4,8 @@ export type VerificationStatus =
   | 'PENDING'
   | 'DISPUTED'
   | 'REJECTED'
+  /** Batch pathway: a cited source supports inclusion. It does not mean a person verified the record. */
+  | 'DOCUMENTED'
 
 export type EvidenceType =
   | 'ARCHIVE'
@@ -93,6 +95,9 @@ export interface MartyrRecord {
   /** What happened on incidentDate, e.g. "Date of arrest". */
   incidentDateLabel?: string
   verificationStatus: VerificationStatus
+  /** Only set on batch-pathway records. Legacy records have neither. */
+  evidenceBasis?: import('../lib/v2/types.ts').EvidenceBasis
+  reviewMethod?: import('../lib/v2/types.ts').ReviewMethod
   evidenceSources: EvidenceSource[]
   auditLogs: AuditLog[]
   createdAt: string

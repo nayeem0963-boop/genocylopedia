@@ -14,7 +14,7 @@ The review app and the command use the same code (`src/lib/publication.ts`). A c
 the source entries withdraws verification and approval. Only the presentation is published: draft summaries written
 by an AI session, gazette page images and every other record stay private.
 
-`src/data/published.json` is empty. **Committing and merging it is publication**: the repository is public.
+`src/data/published.json` holds the published records. **Committing and merging it is publication**: the repository is public.
 When it holds records the public pages show only those and no demonstration records (the demo data is still
 present in the bundle, unused).
 

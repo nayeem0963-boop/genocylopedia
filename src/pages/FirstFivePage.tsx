@@ -26,6 +26,7 @@ function FirstFivePage() {
         <ul>{publishedRecords.map((record) => <li key={record.id}><Link className="text-link" to={`/records/${record.id}`}><span lang="bn">{record.nameBn}</span> · {record.nameEn}</Link></li>)}</ul>
       </details>
       <ol className="panel guide">{presentations.map((item) => <li key={item.identityId}><a className="text-link" href="#" onClick={(event) => { event.preventDefault(); document.getElementById(item.identityId)?.scrollIntoView() }}><span lang="bn">{item.nameBn}</span> · {item.nameEn}</a>{item.differences.length > 0 && ' — needs your judgment'}</li>)}</ol>
+      <p><Link className="text-link" to="/historical/batch">Batch review (for large, low-risk cohorts)</Link>. This page remains the path for anything complex, disputed or held.</p>
       <section className="panel guide">
         <h2>How to do this</h2>
         <p><strong>Clicking here never publishes anything.</strong> It records your decisions in this browser only.</p>

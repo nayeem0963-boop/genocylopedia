@@ -478,3 +478,7 @@ fieldset.checklist { border: 1px solid var(--line); border-radius: 8px; padding:
 .sheet-table tbody th { min-width: 90px; }
 .guide ol { list-style: decimal; padding-left: 22px; }
 .sheet-table .needs-judgment { background: #fbf3df; }
+
+.status-documented { background: #eef1f6; color: #34495e; }
+.batch-page h2 { margin: 30px 0 10px; font-size: 1.25rem; }
+.batch-page .martyr-card { margin-bottom: 12px; padding: 18px; }

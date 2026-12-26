@@ -14,6 +14,8 @@ const MethodologyPage = lazy(() => import('./pages/MethodologyPage'))
 const PilotReviewPage = lazy(() => import('./pages/PilotReviewPage'))
 const ReviewQueuePage = lazy(() => import('./pages/ReviewQueuePage'))
 const FirstFivePage = lazy(() => import('./pages/FirstFivePage'))
+// Named only inside a review-mode condition, so hosted production builds do not contain it.
+const BatchReviewPage = reviewEnabled ? lazy(() => import('./pages/BatchReviewPage')) : null
 const SubmitRecordPage = lazy(() => import('./pages/SubmitRecordPage'))
 const SubmissionsClosedPage = lazy(() => import('./pages/SubmissionsClosedPage'))
 
@@ -46,6 +48,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             {isRealPilot && <Route path="/historical/first-five" element={<FirstFivePage />} />}
             {reviewEnabled && <Route path="/historical" element={<PilotReviewPage />} />}
+            {BatchReviewPage && <Route path="/historical/batch" element={<BatchReviewPage />} />}
             {reviewEnabled && <Route path="/historical/records/:id" element={<MartyrDetailPage />} />}
             <Route path="/events" element={<EventHubPage />} />
             <Route path="/events/bangladesh-1971" element={<EventHubPage />} />

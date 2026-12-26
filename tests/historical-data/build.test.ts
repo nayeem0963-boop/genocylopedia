@@ -1,7 +1,7 @@
 // Builds the real bundles and looks inside them: the hosted outputs must never carry review data.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -14,7 +14,7 @@ async function bundle(mode: string) {
   const json = files.filter((item) => item.name.endsWith('.json')).map((item) => item.name)
   const text = (await Promise.all(files.map((item) => readFile(join(item.parentPath, item.name), 'utf8')))).join('\n')
   await rm(folder, { recursive: true })
-  return { text, json }
+  return { text, json, maps: files.some((item) => item.name.endsWith('.map')) }
 }
 
 const stringsIn = (value: unknown): string[] => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(stringsIn) : []
@@ -34,15 +34,32 @@ async function privateValues(): Promise<string[]> {
   ]).concat(presented.flatMap((item) => [item.nameEn, item.account])).filter((value): value is string => (value?.length ?? 0) >= 8 && !published.some((text) => text.includes(value!)))
 }
 
+/** Invented secrets in every sensitive field of a private batch file, so the check runs on any machine. */
+async function plantCanaries() {
+  const file = 'data/historical/v2/batch.json'
+  if (await readFile(file, 'utf8').then(() => true, () => false)) return { values: [] as string[], remove: async () => {} }
+  const values = ['name', 'original', 'alias', 'reviewer', 'permission', 'locator', 'note', 'address'].map((field) => `CANARY-${field}-7f3a91`)
+  const [name, original, alias, reviewer, permission, locator, note, address] = values
+  await mkdir('data/historical/v2', { recursive: true })
+  await writeFile(file, JSON.stringify({ candidates: [{ claims: [{ value: name, original, evidence: [{ locator }] }], aliases: [alias], privateNotes: note, address }], sources: [{ reviewedBy: reviewer, permission: { basis: permission } }] }))
+  return { values, remove: () => rm(file) }
+}
+
 test('hosted builds carry no private value and no data file; production carries no synthetic data', async (t) => {
-  const values = await privateValues()
-  if (!values.length) t.diagnostic('No private data on this machine: the private-value check did not run.')
-  const [production, synthetic] = [await bundle('production'), await bundle('synthetic')]
+  const owned = await privateValues()
+  if (!owned.length) t.diagnostic('No owner data on this machine: only the planted canaries were checked.')
+  const canaries = await plantCanaries()
+  const values = [...owned, ...canaries.values]
+  const [production, synthetic] = await (async () => [await bundle('production'), await bundle('synthetic')])().finally(canaries.remove)
+  assert.ok(!production.maps && !synthetic.maps, 'source maps would be served')
+  assert.ok(!production.text.includes('SYN-OFFICIAL') && !production.text.includes('Synthetic Person'), 'batch fixtures in the production bundle')
   assert.ok(!production.text.includes('কৃত্রিম'), 'synthetic fixture in the production bundle')
   assert.ok(synthetic.text.includes('কৃত্রিম'), 'synthetic fixture missing from the synthetic bundle')
-  const published = JSON.parse(await readFile('src/data/published.json', 'utf8')) as { nameBn: string; verificationStatus: string }[]
+  const published = JSON.parse(await readFile('src/data/published.json', 'utf8')) as { nameBn: string; verificationStatus: string; evidenceBasis?: string; reviewMethod?: string }[]
   for (const record of published) {
-    assert.equal(record.verificationStatus, 'VERIFIED')
+    // Legacy records are person-checked; a batch record must say what it is and may not say "Verified".
+    assert.equal(record.verificationStatus, record.evidenceBasis ? 'DOCUMENTED' : 'VERIFIED')
+    assert.equal(Boolean(record.evidenceBasis), Boolean(record.reviewMethod))
     assert.ok(production.text.includes(record.nameBn), 'a published record is missing from the production bundle')
     assert.ok(!synthetic.text.includes(record.nameBn), 'a real record is in the synthetic bundle')
   }

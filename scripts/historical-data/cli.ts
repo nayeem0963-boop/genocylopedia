@@ -18,6 +18,7 @@ import type { PilotDataset } from '../../src/types/pilot.ts'
 import { emptyReview, parseReview } from '../../src/lib/ownerReview.ts'
 import { applyOwnerReview, buildRegistry, counts, markPublished, sourceItems, toDataset, unregisteredMatches, type RegistryDecision } from './registry/index.ts'
 import { writeRegistry } from './registry/write.ts'
+import { runV2 } from './v2.ts'
 
 const USAGE = `Usage: npm run historical -- <command>
   check-registry                     validate the source registry
@@ -27,6 +28,9 @@ const USAGE = `Usage: npm run historical -- <command>
   registry [--limit 100]             consolidate all datasets into the master registry
   stage [--decisions <file>]         add verified and approved records to the private staged dataset
   publish --confirm "<phrase>"       production gate: write staged records to the public archive file
+  v2-template <source-id>            blank source qualification (every answer unknown)
+  v2-demo | v2-qualify | v2-sample | v2-audit | v2-plan
+                                     batch pathway, dry runs only; see docs/VERIFICATION_V2_OWNER_GUIDE.md
   import-plan --importer <uuid>      write import SQL (dry run); add --write for a real import`
 
 const { values, positionals } = parseArgs({
@@ -39,6 +43,9 @@ const { values, positionals } = parseArgs({
     out: { type: 'string' },
     decisions: { type: 'string' },
     confirm: { type: 'string' },
+    input: { type: 'string' },
+    seed: { type: 'string' },
+    decision: { type: 'string' },
   },
 })
 
@@ -241,6 +248,7 @@ try {
   else if (command === 'registry') await registryBuild()
   else if (command === 'stage') await stage()
   else if (command === 'publish') await publish()
+  else if (command?.startsWith('v2-')) await runV2(command, argument, { root, input: values.input, seed: values.seed, decision: values.decision, out: values.out })
   else if (command === 'import-plan') await importPlan()
   else { console.error(USAGE); process.exitCode = 1 }
 } catch (error) {

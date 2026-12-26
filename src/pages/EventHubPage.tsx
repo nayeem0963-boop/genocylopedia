@@ -59,7 +59,7 @@ function EventHubPage() {
         <div className="event-date-card"><span>DOCUMENTING</span><strong>1971</strong><small>Bangladesh</small></div>
       </section>
       <div className="event-stats-row">
-        {statuses.slice(0, live ? 1 : 4).map((item) => (
+        {(live ? [statuses[0], ...allRecords.some((record) => record.verificationStatus === 'DOCUMENTED') ? ['DOCUMENTED' as const] : []] : statuses.slice(0, 4)).map((item) => (
           <button key={item} type="button" className="event-stat" onClick={() => { setStatus(status === item ? '' : item); setPage(0) }}>
             <StatusBadge status={item} /><strong>{loading ? '—' : allRecords.filter((record) => record.verificationStatus === item).length}</strong>
           </button>

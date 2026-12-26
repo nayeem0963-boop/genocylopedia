@@ -49,7 +49,7 @@ function MartyrDetailPage() {
       <div className="detail-layout">
         <div className="detail-main">
           <div className="detail-record-head">
-            <div className="detail-badges"><StatusBadge status={record.verificationStatus} /><CategoryBadges categories={record.categories} /><span className="record-id">RECORD · {record.id}</span></div>
+            <div className="detail-badges"><StatusBadge status={record.verificationStatus} basis={record.evidenceBasis} /><CategoryBadges categories={record.categories} /><span className="record-id">RECORD · {record.id}</span></div>
             <h1 className="page-title">{displayName(record)}</h1>
             {record.nameEn && <p className="detail-bengali" lang="bn">{record.nameBn}</p>}
             <div className="detail-location"><MapPin size={16} /> {record.placeKind && (record.placeKind === 'reported' ? 'Place named in the draft: ' : 'Recorded address: ')}{placeText(record.village, record.upazila, record.district)}</div>

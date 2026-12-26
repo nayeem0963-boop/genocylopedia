@@ -133,6 +133,9 @@ export function useArchiveRecords() {
   // In private review the public pages are a staging copy: genuine records only, and only approved ones.
   const hasPublished = publishedRecords.length > 0
   const useLocalDemo = isMockMode && !isHistoricalPreview && !hasPublished
+  // Fails closed: a connected database is read only when that is switched on deliberately, so an empty
+  // published file cannot expose rows that never passed this repository's publication rules.
+  const remoteAllowed = import.meta.env.VITE_SUPABASE_PUBLIC_READ === 'true'
   const [remote, setRecords] = useState<MartyrRecord[]>(() => useLocalDemo ? getMartyrRecords() : [])
   const [staging, setStaging] = useState<{ dataset: PilotDataset; presentations: Presentation[] } | null>(null)
   const [loading, setLoading] = useState(isHistoricalPreview || (!useLocalDemo && !hasPublished))
@@ -145,7 +148,7 @@ export function useArchiveRecords() {
     let active = true
     const request = isHistoricalPreview
       ? Promise.all([loadPilotDataset(), loadPresentations()]).then(([dataset, presentations]) => { if (active) setStaging({ dataset, presentations }) })
-      : fetchSupabaseRecords().then((items) => { if (active) setRecords(items) })
+      : (remoteAllowed ? fetchSupabaseRecords() : Promise.resolve([])).then((items) => { if (active) setRecords(items) })
     request
       .catch((cause: unknown) => {
         console.error('Unable to load archive records.', cause)
@@ -157,7 +160,7 @@ export function useArchiveRecords() {
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [useLocalDemo, hasPublished])
+  }, [useLocalDemo, hasPublished, remoteAllowed])
 
   let records = hasPublished ? publishedRecords : remote
   if (isHistoricalPreview) {

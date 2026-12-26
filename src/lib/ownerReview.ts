@@ -40,3 +40,24 @@ export function parseReview(text: string): OwnerReview {
   if (value.reuse !== undefined && value.reuse !== null && !(isObject(value.reuse) && typeof value.reuse.at === 'string')) throw new Error('This is not an owner review file.')
   return { ...emptyReview(), ...value } as OwnerReview
 }
+
+const DECISION_KEYS = ['schema', 'version', 'manifestDigest', 'seeds', 'sampleIds', 'audit', 'approval']
+const strings = (value: unknown) => Array.isArray(value) && value.every((item) => typeof item === 'string' && item !== '')
+const onlyKeys = (value: Record<string, unknown>, keys: string[]) => Object.keys(value).every((key) => keys.includes(key))
+
+/**
+ * A batch decision file, checked strictly: unknown versions or fields are refused. The file is only
+ * as trustworthy as whoever holds it; a digest ties it to content but does not authenticate anyone.
+ */
+export function parseBatchDecision(text: string): import('./v2/types.ts').BatchDecision {
+  const value: unknown = JSON.parse(text)
+  const fail = () => new Error('This is not a valid batch decision file.')
+  if (!isObject(value) || !onlyKeys(value, DECISION_KEYS) || value.schema !== 'genocyclopedia.v2-decision' || value.version !== 1) throw fail()
+  if (typeof value.manifestDigest !== 'string' || !/^[0-9a-f]{64}$/.test(value.manifestDigest) || !strings(value.seeds) || !strings(value.sampleIds)) throw fail()
+  if (!Array.isArray(value.audit) || !value.audit.every((item) => isObject(item) && onlyKeys(item, ['id', 'result', 'at'])
+    && typeof item.id === 'string' && typeof item.at === 'string' && item.at !== '' && ['pass', 'minor', 'critical'].includes(item.result as string))) throw fail()
+  const approval = value.approval
+  if (approval !== null && !(isObject(approval) && onlyKeys(approval, ['at', 'expiresAt', 'by', 'authority']) && approval.authority === 'owner'
+    && [approval.at, approval.expiresAt, approval.by].every((item) => typeof item === 'string' && item !== ''))) throw fail()
+  return value as unknown as import('./v2/types.ts').BatchDecision
+}
