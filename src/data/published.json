@@ -1,1 +1,334 @@
-[]
+[
+  {
+    "id": "GNC-47f825c30e",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Munier Chowdhury",
+    "nameBn": "আবু নায়ীম মোহাম্মদ মুনীর চৌধুরী",
+    "altNames": [
+      "মুনীর চৌধুরী"
+    ],
+    "fatherName": "খান বাহাদুর আবদুল হালিম চৌধুরী",
+    "motherName": "আফিয়া বেগম",
+    "village": "গোপাইরবাগ",
+    "upazila": "চাটখিল",
+    "district": "নোয়াখালী",
+    "placeKind": "address",
+    "birthDate": "27 November 1925",
+    "occupation": "শিক্ষক ও সাহিত্যিক (নাট্যকার), অধ্যাপক, বাংলা বিভাগ, ঢাকা বিশ্ববিদ্যালয়",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Educationist, playwright and literary critic who taught in the English and Bangla departments of Dhaka University. According to Banglapedia, he was kidnapped from his residence in Dhaka and killed by an anti-liberation force just two days before the end of the war in 1971.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-47f825c30e-s1",
+        "martyrId": "GNC-47f825c30e",
+        "title": "Gazette of martyred intellectuals, serial 24",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 24, PDF page 5.",
+        "pageNumber": "5",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-47f825c30e-s2",
+        "martyrId": "GNC-47f825c30e",
+        "title": "Banglapedia: Chowdhury, Munier",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Chowdhury,_Munier",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-47f825c30e-v",
+        "martyrId": "GNC-47f825c30e",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T07:14:52.301Z"
+      },
+      {
+        "id": "GNC-47f825c30e-a",
+        "martyrId": "GNC-47f825c30e",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T07:14:53.397Z"
+      }
+    ],
+    "createdAt": "2026-12-26T07:14:53.397Z"
+  },
+  {
+    "id": "GNC-adef6c8b64",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Altaf Mahmud",
+    "nameBn": "আলতাফ মাহমুদ",
+    "fatherName": "এ. এম. নেজাম আলী",
+    "motherName": "কদবানু",
+    "village": "পাতারচর",
+    "upazila": "মুলাদী",
+    "district": "বরিশাল",
+    "placeKind": "address",
+    "birthDate": "1933",
+    "occupation": "কণ্ঠশিল্পী, সুরকার, সংগীত পরিচালক, সাংস্কৃতিক সংগঠক",
+    "incidentDate": "1971-08-30",
+    "incidentDateLabel": "Date of arrest",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Singer, composer and cultural activist who set to music the Ekushe February song \"Amar Bhaier Rakte Rangano\". According to Banglapedia, the Pakistan Army arrested him from his residence on 30 August 1971 and killed him.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-adef6c8b64-s1",
+        "martyrId": "GNC-adef6c8b64",
+        "title": "Gazette of martyred intellectuals, serial 34",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 34, PDF page 7.",
+        "pageNumber": "7",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-adef6c8b64-s2",
+        "martyrId": "GNC-adef6c8b64",
+        "title": "Banglapedia: Mahmud, Shaheed Altaf",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Mahmud,_Shaheed_Altaf",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-adef6c8b64-v",
+        "martyrId": "GNC-adef6c8b64",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T07:15:02.013Z"
+      },
+      {
+        "id": "GNC-adef6c8b64-a",
+        "martyrId": "GNC-adef6c8b64",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T07:15:02.709Z"
+      }
+    ],
+    "createdAt": "2026-12-26T07:15:02.709Z"
+  },
+  {
+    "id": "GNC-29bcfe99b1",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Govinda Chandra Dev",
+    "nameBn": "ড. অধ্যাপক গোবিন্দ চন্দ্র দেব",
+    "altNames": [
+      "গোবিন্দ চন্দ্র দেব"
+    ],
+    "fatherName": "ঈশ্বরচন্দ্র দেব পুরকায়স্থ",
+    "motherName": "শরৎ সুন্দরী দেবী",
+    "village": "নন্দিরফল",
+    "upazila": "বিয়ানিবাজার",
+    "district": "সিলেট",
+    "placeKind": "address",
+    "birthDate": "1 February 1907",
+    "birthPlace": "Lauta, Biyani Bazar, Sylhet",
+    "deathDate": "26 March 1971",
+    "occupation": "শিক্ষক; অধ্যাপক, দর্শন বিভাগ, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-03-26",
+    "incidentDateLabel": "Date killed",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Philosopher and educationist who joined the Philosophy Department of Dhaka University in 1953. According to Banglapedia, he was killed in the army crackdown of 26 March 1971 and lies buried in the mass grave at Jagannath Hall.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-29bcfe99b1-s1",
+        "martyrId": "GNC-29bcfe99b1",
+        "title": "Gazette of martyred intellectuals, serial 68",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 68, PDF page 12.",
+        "pageNumber": "12",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-29bcfe99b1-s2",
+        "martyrId": "GNC-29bcfe99b1",
+        "title": "Banglapedia: Dev, Govinda Chandra",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Dev%2C_Govinda_Chandra",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-29bcfe99b1-v",
+        "martyrId": "GNC-29bcfe99b1",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T07:15:08.845Z"
+      },
+      {
+        "id": "GNC-29bcfe99b1-a",
+        "martyrId": "GNC-29bcfe99b1",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T07:15:09.613Z"
+      }
+    ],
+    "createdAt": "2026-12-26T07:15:09.613Z"
+  },
+  {
+    "id": "GNC-3b5b317313",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Jyotirmoy Guhathakurta",
+    "nameBn": "ড. অধ্যাপক জোতির্ময় গুহ ঠাকুরতা",
+    "altNames": [
+      "জ্যোতির্ময় গুহঠাকুরতা"
+    ],
+    "fatherName": "কুমুদ চন্দ্র গুহ ঠাকুরতা",
+    "motherName": "সুমতি গুহ ঠাকুরতা",
+    "village": "বড়বাসা",
+    "upazila": "ময়মনসিংহ শহর",
+    "district": "ময়মনসিংহ",
+    "placeKind": "address",
+    "birthDate": "10 July 1920",
+    "deathDate": "30 March 1971",
+    "occupation": "শিক্ষক; অধ্যাপক, ইংরেজি বিভাগ, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-03-25",
+    "incidentDateLabel": "Date shot",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Educationist who taught English at Dhaka University and was provost of Jagannath Hall. According to Banglapedia, he was shot when the Pakistan Army raided the university campus on 25 March 1971 and died of his wounds at Dhaka Medical College Hospital on 30 March.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-3b5b317313-s1",
+        "martyrId": "GNC-3b5b317313",
+        "title": "Gazette of martyred intellectuals, serial 77",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 77, PDF page 13.",
+        "pageNumber": "13",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-3b5b317313-s2",
+        "martyrId": "GNC-3b5b317313",
+        "title": "Banglapedia: Guhathakurta, Jyotirmoy",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Guhathakurta,_Jyotirmoy",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-3b5b317313-v",
+        "martyrId": "GNC-3b5b317313",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T07:15:17.709Z"
+      },
+      {
+        "id": "GNC-3b5b317313-a",
+        "martyrId": "GNC-3b5b317313",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T07:15:18.382Z"
+      }
+    ],
+    "createdAt": "2026-12-26T07:15:18.382Z"
+  },
+  {
+    "id": "GNC-7930bc4df8",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Dhirendranath Datta",
+    "nameBn": "ধীরেন্দ্র নাথ দত্ত",
+    "altNames": [
+      "ধীরেন্দ্রনাথ দত্ত"
+    ],
+    "fatherName": "জগবন্ধু দত্ত",
+    "village": "গ্রাম-রামরাইল",
+    "upazila": "",
+    "district": "ব্রাহ্মণবাড়িয়া",
+    "placeKind": "address",
+    "birthDate": "2 November 1886",
+    "occupation": "রাজনীতিবিদ ও আইনজীবী; ডেপুটি লিডার, হাউজ অব ইউনাইটেড ইন্ডিয়া; পাকিস্তান গণপরিষদের সদস্য, ১৯৪৭; পূর্ববঙ্গ আইনসভার সদস্য, ১৯৫৪; মন্ত্রিসভার সদস্য, ১৯৫৬-৫৮",
+    "incidentDate": "1971-03-29",
+    "incidentDateLabel": "Date of arrest (night)",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Lawyer and political leader who in 1948 demanded the use of Bangla in the Pakistan Constituent Assembly and served as a provincial minister from 1956 to 1958. According to Banglapedia, he was arrested with his son Dilipkumar Datta on the night of 29 March 1971, taken to Mainamati Cantonment and tortured to death.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-7930bc4df8-s1",
+        "martyrId": "GNC-7930bc4df8",
+        "title": "Gazette of martyred intellectuals, serial 79",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 79, PDF page 13.",
+        "pageNumber": "13",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-7930bc4df8-s2",
+        "martyrId": "GNC-7930bc4df8",
+        "title": "Banglapedia: Datta, Dhirendranath",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Datta,_Dhirendranath",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-7930bc4df8-v",
+        "martyrId": "GNC-7930bc4df8",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T07:15:24.509Z"
+      },
+      {
+        "id": "GNC-7930bc4df8-a",
+        "martyrId": "GNC-7930bc4df8",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T07:15:25.070Z"
+      }
+    ],
+    "createdAt": "2026-12-26T07:15:25.070Z"
+  }
+]

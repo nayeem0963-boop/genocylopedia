@@ -17,17 +17,21 @@ async function bundle(mode: string) {
   return { text, json }
 }
 
+const stringsIn = (value: unknown): string[] => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(stringsIn) : []
+
 /** Names, parents, villages and citation links from the local private registry, when this machine has one. */
 async function privateValues(): Promise<string[]> {
   const file = await readFile('data/historical/review/master-dataset.json', 'utf8').catch(() => null)
   if (!file) return []
   const { entries } = JSON.parse(file) as { entries: { nameBn: string | null; fatherName: string | null; cells: { heading: string; text: string }[] }[] }
   const presented = await readFile('data/historical/review/first-five.json', 'utf8').then((text) => JSON.parse(text) as { nameEn: string; account: string }[], () => [])
+  // What the owner has approved and published is public; everything else must stay out of hosted builds.
+  const published = await readFile('src/data/published.json', 'utf8').then((text) => stringsIn(JSON.parse(text)))
   return entries.flatMap((entry) => [
     entry.nameBn, entry.fatherName,
     ...entry.cells.filter((cell) => cell.heading === 'English name').map((cell) => cell.text),
     ...entry.cells.flatMap((cell) => cell.heading.startsWith('Citation ') ? cell.text.match(/https?:\/\/\S+/g) ?? [] : []),
-  ]).concat(presented.flatMap((item) => [item.nameEn, item.account])).filter((value): value is string => (value?.length ?? 0) >= 8)
+  ]).concat(presented.flatMap((item) => [item.nameEn, item.account])).filter((value): value is string => (value?.length ?? 0) >= 8 && !published.some((text) => text.includes(value!)))
 }
 
 test('hosted builds carry no private value and no data file; production carries no synthetic data', async (t) => {
@@ -36,6 +40,12 @@ test('hosted builds carry no private value and no data file; production carries 
   const [production, synthetic] = [await bundle('production'), await bundle('synthetic')]
   assert.ok(!production.text.includes('কৃত্রিম'), 'synthetic fixture in the production bundle')
   assert.ok(synthetic.text.includes('কৃত্রিম'), 'synthetic fixture missing from the synthetic bundle')
+  const published = JSON.parse(await readFile('src/data/published.json', 'utf8')) as { nameBn: string; verificationStatus: string }[]
+  for (const record of published) {
+    assert.equal(record.verificationStatus, 'VERIFIED')
+    assert.ok(production.text.includes(record.nameBn), 'a published record is missing from the production bundle')
+    assert.ok(!synthetic.text.includes(record.nameBn), 'a real record is in the synthetic bundle')
+  }
   for (const built of [production, synthetic]) {
     assert.deepEqual(built.json, [], 'a static data file would be served')
     assert.equal(values.filter((value) => built.text.includes(value)).length, 0, 'a private value is in a hosted bundle')
