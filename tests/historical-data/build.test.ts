@@ -46,6 +46,9 @@ test('hosted builds carry no private value and no data file; production carries 
     assert.ok(production.text.includes(record.nameBn), 'a published record is missing from the production bundle')
     assert.ok(!synthetic.text.includes(record.nameBn), 'a real record is in the synthetic bundle')
   }
+  assert.ok(production.text.includes('Public submissions are temporarily unavailable'), 'the submissions notice is missing')
+  assert.ok(!production.text.includes('open-data.csv'), 'the dead Open Data link is back')
+  assert.ok(!/community[- ](verified|reviewed) archive/i.test(production.text), 'a community verification claim is back')
   for (const built of [production, synthetic]) {
     assert.deepEqual(built.json, [], 'a static data file would be served')
     assert.equal(values.filter((value) => built.text.includes(value)).length, 0, 'a private value is in a hosted bundle')

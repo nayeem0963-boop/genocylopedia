@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import { communityFeaturesOpen } from './lib/features'
 import { isMockMode } from './lib/supabase'
 import { isHistoricalPreview, isRealPilot, isSyntheticPilot, PILOT_NOTICE, reviewEnabled } from './lib/historicalPreview'
 import { publishedRecords } from './lib/publishedRecords'
@@ -14,6 +15,7 @@ const PilotReviewPage = lazy(() => import('./pages/PilotReviewPage'))
 const ReviewQueuePage = lazy(() => import('./pages/ReviewQueuePage'))
 const FirstFivePage = lazy(() => import('./pages/FirstFivePage'))
 const SubmitRecordPage = lazy(() => import('./pages/SubmitRecordPage'))
+const SubmissionsClosedPage = lazy(() => import('./pages/SubmissionsClosedPage'))
 
 // The offline review file is opened from disk, where only hash addresses work.
 const Router = import.meta.env.MODE === 'owner-review' ? HashRouter : BrowserRouter
@@ -48,8 +50,8 @@ function App() {
             <Route path="/events" element={<EventHubPage />} />
             <Route path="/events/bangladesh-1971" element={<EventHubPage />} />
             <Route path="/records/:id" element={<MartyrDetailPage />} />
-            <Route path="/submit" element={<SubmitRecordPage />} />
-            <Route path="/review" element={<ReviewQueuePage />} />
+            <Route path="/submit" element={communityFeaturesOpen ? <SubmitRecordPage /> : <SubmissionsClosedPage />} />
+            <Route path="/review" element={communityFeaturesOpen ? <ReviewQueuePage /> : <Navigate to="/" replace />} />
             <Route path="/methodology" element={<MethodologyPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -18,7 +18,7 @@ export const mockEvents: Event[] = [
     startYear: 1971,
     endYear: 1971,
     summary:
-      'A community-verified archive of individual lives affected during the 1971 Liberation War, grounded in cited sources and transparent review.',
+      'An archive of individual lives affected during the 1971 Liberation War, grounded in cited sources.',
     status: 'ACTIVE',
   },
 ]

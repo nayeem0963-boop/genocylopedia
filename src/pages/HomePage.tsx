@@ -20,6 +20,8 @@ function HomePage() {
   const featured = mockEvents[0]
   // Genuine records: published ones, or the private staging copy of the public archive.
   const genuine = isHistoricalPreview || publishedRecords.length > 0
+  // The live archive holds only verified records, so review-stage counts would always read zero.
+  const live = publishedRecords.length > 0 && !isHistoricalPreview
   const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     navigate(`/events/bangladesh-1971?search=${encodeURIComponent(query)}`)
@@ -66,8 +68,13 @@ function HomePage() {
         </div>
         <div className="count-grid">
           <div className="count-card count-verified"><div><CheckCircle2 size={18} /><span>Verified</span></div><strong>{loading ? '—' : counts.verified.toLocaleString()}</strong><small>{genuine ? 'Checked and approved by the archive owner' : 'Checked against sources'}</small></div>
-          <div className="count-card count-review"><div><UsersRound size={18} /><span>In review</span></div><strong>{loading ? '—' : counts.review.toLocaleString()}</strong><small>Under review</small></div>
-          <div className="count-card count-pending"><div><FilePlus2 size={18} /><span>Pending</span></div><strong>{loading ? '—' : counts.pending.toLocaleString()}</strong><small>Awaiting an initial review</small></div>
+          {live ? <>
+            <div className="count-card count-review"><div><BookOpen size={18} /><span>Citations</span></div><strong>{records.reduce((total, record) => total + record.evidenceSources.length, 0).toLocaleString()}</strong><small>Sources cited across these records</small></div>
+            <div className="count-card count-pending"><div><UsersRound size={18} /><span>Community</span></div><strong>0</strong><small>Independent community reviews so far</small></div>
+          </> : <>
+            <div className="count-card count-review"><div><UsersRound size={18} /><span>In review</span></div><strong>{loading ? '—' : counts.review.toLocaleString()}</strong><small>Under review</small></div>
+            <div className="count-card count-pending"><div><FilePlus2 size={18} /><span>Pending</span></div><strong>{loading ? '—' : counts.pending.toLocaleString()}</strong><small>Awaiting an initial review</small></div>
+          </>}
         </div>
       </section>
       {error && <div className="container data-error" role="alert">{error}</div>}
@@ -94,7 +101,7 @@ function HomePage() {
 
       <section className="container sample-record-section">
         <div className="section-heading">
-          <div><span className="eyebrow">From the archive</span><h2>Records in different stages</h2><p>{genuine ? (records.length ? 'Records with their cited sources.' : 'No record has been approved yet.') : isMockMode ? 'All names below are placeholders used to demonstrate the archive.' : 'Recent public records with cited source details.'}</p></div>
+          <div><span className="eyebrow">From the archive</span><h2>{live ? 'Published records' : 'Records in different stages'}</h2><p>{genuine ? (records.length ? 'Records with their cited sources.' : 'No record has been approved yet.') : isMockMode ? 'All names below are placeholders used to demonstrate the archive.' : 'Recent public records with cited source details.'}</p></div>
           <Link to="/events/bangladesh-1971" className="text-link">Browse all records <ArrowRight size={14} /></Link>
         </div>
         <div className="record-grid">
