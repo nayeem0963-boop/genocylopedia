@@ -249,6 +249,15 @@ function toEntry(item: SourceItem, identity: string): PilotEntry {
   }
 }
 
+/** Flags individuals already on the public site. Their verification lives in the published record, not here. */
+export function markPublished(registry: Registry, published: MartyrRecord[]) {
+  for (const { id } of published) {
+    const identity = registry.identities.find((item) => item.id === id)
+    if (!identity) throw new Error(`Published record ${id} has no individual in the registry. Its identifier must not change.`)
+    identity.published = true
+  }
+}
+
 export function counts(registry: Registry) {
   const of = (type: CandidateClass) => registry.candidates.filter((candidate) => candidate.class === type)
   const extra = (type: CandidateClass) => registry.identities.reduce((sum, identity) => sum + identity.duplicateHistory.filter((d) => d.class === type).length, 0)

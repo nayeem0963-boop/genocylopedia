@@ -330,5 +330,1348 @@
       }
     ],
     "createdAt": "2026-12-26T07:15:25.070Z"
+  },
+  {
+    "id": "GNC-de467e11f8",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Ghiyasuddin Ahmad",
+    "nameBn": "গিয়াস উদ্দিন আহমদ",
+    "altNames": [
+      "গিয়াসউদ্দিন আহমদ"
+    ],
+    "fatherName": "আব্দুল গফুর",
+    "motherName": "শামসুন্নাহার",
+    "upazila": "বেলাবো",
+    "district": "নরসিংদী",
+    "placeKind": "address",
+    "birthDate": "11 August 1933",
+    "birthPlace": "Belabo, Narsingdi",
+    "occupation": "শিক্ষক; সিনিয়র প্রভাষক, ইতিহাস বিভাগ; হাউজ টিউটর, মহসিন হল, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-12-14",
+    "incidentDateLabel": "Date taken away",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Historian who taught at Dhaka University. According to Banglapedia, he was picked up from his residence at Mohsin Hall on the morning of 14 December 1971, and his body was recovered 20 days later at Rayer Bazar.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-de467e11f8-s1",
+        "martyrId": "GNC-de467e11f8",
+        "title": "Gazette of martyred intellectuals, serial 67",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 67, PDF page 12.",
+        "pageNumber": "12",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-de467e11f8-s2",
+        "martyrId": "GNC-de467e11f8",
+        "title": "Banglapedia: Ghiyasuddin Ahmad",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Ahmad,_Ghiyasuddin",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-de467e11f8-v",
+        "martyrId": "GNC-de467e11f8",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:29:25.783Z"
+      },
+      {
+        "id": "GNC-de467e11f8-a",
+        "martyrId": "GNC-de467e11f8",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:29:27.104Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:29:27.104Z"
+  },
+  {
+    "id": "GNC-e5fc071ab3",
+    "eventId": "bangladesh-1971",
+    "nameEn": "ANM Faizul Mohee",
+    "nameBn": "ড. ন.আ.ম. ফয়জুল মহী",
+    "altNames": [
+      "এ.এন.এম. ফয়জুল মোহী"
+    ],
+    "fatherName": "মওলানা মো. নূরুল ইসলাম চৌধুরী",
+    "upazila": "",
+    "district": "ফেনী",
+    "placeKind": "address",
+    "birthDate": "10 August 1939",
+    "birthPlace": "Feni",
+    "occupation": "শিক্ষক ও সাহিত্যিক; সহকারী অধ্যাপক, শিল্পকলা বিভাগ, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-12-14",
+    "incidentDateLabel": "Date of abduction",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Teacher and writer at Dhaka University. According to Banglapedia, he was abducted from his university quarters on 14 December 1971 and his body was later recovered at Rayer Bazar.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-e5fc071ab3-s1",
+        "martyrId": "GNC-e5fc071ab3",
+        "title": "Gazette of martyred intellectuals, serial 80",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 80, PDF page 14.",
+        "pageNumber": "14",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-e5fc071ab3-s2",
+        "martyrId": "GNC-e5fc071ab3",
+        "title": "Banglapedia: ANM Faizul Mohee",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Mohee,_ANM_Faizul",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-e5fc071ab3-v",
+        "martyrId": "GNC-e5fc071ab3",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:30:02.463Z"
+      },
+      {
+        "id": "GNC-e5fc071ab3-a",
+        "martyrId": "GNC-e5fc071ab3",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:30:03.568Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:30:03.568Z"
+  },
+  {
+    "id": "GNC-726972bdc0",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Serajul Haque Khan",
+    "nameBn": "ড. সিরাজুল হক খান",
+    "altNames": [
+      "সেরাজুল হক খান"
+    ],
+    "fatherName": "চাঁদ মিয়া খান",
+    "motherName": "ইজ্জাতননেছা",
+    "village": "সাতকুচিয়া",
+    "upazila": "পরশুরাম",
+    "district": "ফেনী",
+    "placeKind": "address",
+    "birthDate": "1924",
+    "birthPlace": "Satkuchia, Parshuram, Feni",
+    "occupation": "শিক্ষক: সহকারী অধ্যাপক, শিক্ষা ও গবেষণা ইনষ্টিটিউট, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-12-14",
+    "incidentDateLabel": "Date of abduction",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Educationist at Dhaka University. According to Banglapedia, he was abducted from the university staff quarters on 14 December 1971 and his body was later recovered at Mirpur.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-726972bdc0-s1",
+        "martyrId": "GNC-726972bdc0",
+        "title": "Gazette of martyred intellectuals, serial 177",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 177, PDF page 30.",
+        "pageNumber": "30",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-726972bdc0-s2",
+        "martyrId": "GNC-726972bdc0",
+        "title": "Banglapedia: Serajul Haque Khan",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Khan,_Serajul_Haque",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-726972bdc0-v",
+        "martyrId": "GNC-726972bdc0",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:30:26.582Z"
+      },
+      {
+        "id": "GNC-726972bdc0-a",
+        "martyrId": "GNC-726972bdc0",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:30:27.576Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:30:27.576Z"
+  },
+  {
+    "id": "GNC-2e4f14d69c",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Mohammad Mortaza",
+    "nameBn": "ডা. মোহাম্মদ মোর্তজা",
+    "altNames": [
+      "মোহাম্মদ মোর্তজা"
+    ],
+    "fatherName": "মওলানা আব্দুল মান্নান আল আযহারী",
+    "motherName": "সায়রা বেগম",
+    "village": "আড়ংঘাটা ব্যাঙ্কের হাট",
+    "upazila": "দৌলতপুর",
+    "district": "খুলনা",
+    "placeKind": "address",
+    "birthDate": "1 April 1931",
+    "birthPlace": "24 Parganas, West Bengal",
+    "occupation": "চিকিৎসক ও লেখক; চিফ মেডিকেল অফিসার, ঢাকা বিশ্ববিদ্যালয় চিকিৎসা কেন্দ্র",
+    "incidentDate": "1971-12-14",
+    "incidentDateLabel": "Date of abduction",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Physician and writer, chief medical officer of the Dhaka University medical centre. According to Banglapedia, he was abducted on 14 December 1971 and his body was recovered at Mirpur on 3 January 1972.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-2e4f14d69c-s1",
+        "martyrId": "GNC-2e4f14d69c",
+        "title": "Gazette of martyred intellectuals, serial 141",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 141, PDF page 23.",
+        "pageNumber": "23",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-2e4f14d69c-s2",
+        "martyrId": "GNC-2e4f14d69c",
+        "title": "Banglapedia: Mohammad Mortaza",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Mortaza,_Mohammad",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-2e4f14d69c-v",
+        "martyrId": "GNC-2e4f14d69c",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:30:49.674Z"
+      },
+      {
+        "id": "GNC-2e4f14d69c-a",
+        "martyrId": "GNC-2e4f14d69c",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:30:50.544Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:30:50.544Z"
+  },
+  {
+    "id": "GNC-3b5b5e0d8f",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Mir Abdul Qayyum",
+    "nameBn": "মীর আব্দুল কাইয়ুম",
+    "fatherName": "মীর সুবেদ আলী",
+    "village": "মীরবাড়ি ঘাগড়া",
+    "upazila": "গফরগাঁও",
+    "district": "ময়মনসিংহ",
+    "placeKind": "address",
+    "birthDate": "6 July 1939",
+    "birthPlace": "Ghagra, Gafargaon, Mymensingh",
+    "occupation": "শিক্ষক; প্রভাষক, মনোবিজ্ঞান বিভাগ, রাজশাহী বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-11-25",
+    "incidentDateLabel": "Date of arrest (night)",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Lecturer in psychology at Rajshahi University. According to Banglapedia, the Pakistan army arrested him on the night of 25 November 1971.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-3b5b5e0d8f-s1",
+        "martyrId": "GNC-3b5b5e0d8f",
+        "title": "Gazette of martyred intellectuals, serial 113",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 113, PDF page 18.",
+        "pageNumber": "18",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-3b5b5e0d8f-s2",
+        "martyrId": "GNC-3b5b5e0d8f",
+        "title": "Banglapedia: Mir Abdul Qayyum",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Qayyum,_Mir_Abdul",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-3b5b5e0d8f-v",
+        "martyrId": "GNC-3b5b5e0d8f",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:31:23.819Z"
+      },
+      {
+        "id": "GNC-3b5b5e0d8f-a",
+        "martyrId": "GNC-3b5b5e0d8f",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:31:25.528Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:31:25.528Z"
+  },
+  {
+    "id": "GNC-a54f714e87",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Suleman Khan",
+    "nameBn": "ডা. সুলেমান খান",
+    "altNames": [
+      "সুলেমান খান"
+    ],
+    "fatherName": "মো. ইউসুফ খান",
+    "motherName": "নুরেন্নসা খানম",
+    "village": "শেখদী",
+    "upazila": "ফরিদগঞ্জ",
+    "district": "চাঁদপুর",
+    "placeKind": "address",
+    "birthDate": "1939",
+    "birthPlace": "Sheikhdi, Faridganj, Chandpur",
+    "occupation": "চিকিৎসক, আবাসিক চিকিৎসক, টঙ্গী জুট মিল, ঢাকা",
+    "incidentDate": "1971-04-24",
+    "incidentDateLabel": "Date shot (night)",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Physician. According to Banglapedia, armed men attacked his village home on the night of 24 April 1971 and shot him in the chest.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-a54f714e87-s1",
+        "martyrId": "GNC-a54f714e87",
+        "title": "Gazette of martyred intellectuals, serial 181",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 181, PDF page 30.",
+        "pageNumber": "30",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-a54f714e87-s2",
+        "martyrId": "GNC-a54f714e87",
+        "title": "Banglapedia: Suleman Khan",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Khan,_Suleman",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-a54f714e87-v",
+        "martyrId": "GNC-a54f714e87",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:31:48.618Z"
+      },
+      {
+        "id": "GNC-a54f714e87-a",
+        "martyrId": "GNC-a54f714e87",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:31:49.537Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:31:49.537Z"
+  },
+  {
+    "id": "GNC-4510fae0ad",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Mohammad Fazle Rabbee",
+    "nameBn": "ডা. অধ্যাপক মোহাম্মদ ফজলে রাব্বী",
+    "altNames": [
+      "মোহাম্মদ ফজলে রাব্বী"
+    ],
+    "fatherName": "আফসার উদ্দীন আহমেদ",
+    "motherName": "সুফিয়া খাতুন",
+    "village": "ছাতিয়ানি",
+    "upazila": "হেমায়েতপুর",
+    "district": "পাবনা",
+    "placeKind": "address",
+    "birthDate": "22 September 1932",
+    "birthPlace": "Chhatiani, Pabna",
+    "occupation": "চিকিৎসক; মেডিসিন ও হৃদরোগ বিশেষজ্ঞ, অধ্যাপক, মেডিসিন ও কার্ডিওলজি বিভাগ, ঢাকা মেডিক্যাল কলেজ হাসপাতাল",
+    "incidentDate": "1971-12-15",
+    "incidentDateLabel": "Date of abduction",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Physician and cardiologist, professor at Dhaka Medical College. According to Banglapedia, he was abducted from his residence on 15 December 1971 and his body was recovered at Rayer Bazar on 18 December.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-4510fae0ad-s1",
+        "martyrId": "GNC-4510fae0ad",
+        "title": "Gazette of martyred intellectuals, serial 138",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 138, PDF page 23.",
+        "pageNumber": "23",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-4510fae0ad-s2",
+        "martyrId": "GNC-4510fae0ad",
+        "title": "Banglapedia: Mohammad Fazle Rabbee",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Rabbee,_Mohammad_Fazle",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-4510fae0ad-v",
+        "martyrId": "GNC-4510fae0ad",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:32:10.243Z"
+      },
+      {
+        "id": "GNC-4510fae0ad-a",
+        "martyrId": "GNC-4510fae0ad",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:32:11.258Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:32:11.258Z"
+  },
+  {
+    "id": "GNC-d6588622ec",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Shahidullah Kaiser",
+    "nameBn": "শহীদুল্লা কায়সার (আবু নঈম মোহাম্মদ শহীদুল্লা কায়সার)",
+    "altNames": [
+      "শহীদুল্লাহ কায়সার"
+    ],
+    "fatherName": "মওলানা মোহাম্মদ হাবীবুল্লাহ",
+    "motherName": "সায়েদা সুফিয়া খাতুন",
+    "village": "মাজুপুর",
+    "upazila": "সোনাগাজী",
+    "district": "ফেনী",
+    "placeKind": "address",
+    "birthDate": "16 February 1927",
+    "birthPlace": "Mazupur, Feni",
+    "occupation": "সাহিত্যিক ও সাংবাদিক; দৈনিক ইত্তেফাক, সংবাদ",
+    "incidentDate": "1971-12-14",
+    "incidentDateLabel": "Date taken away (night)",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Journalist and novelist. According to Banglapedia, occupation forces took him on the night of 14 December 1971 and he never returned.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-d6588622ec-s1",
+        "martyrId": "GNC-d6588622ec",
+        "title": "Gazette of martyred intellectuals, serial 161",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 161, PDF page 27.",
+        "pageNumber": "27",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-d6588622ec-s2",
+        "martyrId": "GNC-d6588622ec",
+        "title": "Banglapedia: Shahidullah Kaiser",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Kaiser,_Shahidullah",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-d6588622ec-v",
+        "martyrId": "GNC-d6588622ec",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:32:35.621Z"
+      },
+      {
+        "id": "GNC-d6588622ec-a",
+        "martyrId": "GNC-d6588622ec",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:32:36.698Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:32:36.698Z"
+  },
+  {
+    "id": "GNC-d3b99f265c",
+    "eventId": "bangladesh-1971",
+    "nameEn": "ANM Muniruzzaman",
+    "nameBn": "এ.এন.এম. মনিরুজ্জামান",
+    "altNames": [
+      "এ.এন.এম. মুনীরুজ্জামান"
+    ],
+    "fatherName": "মুহম্মদ মুসা",
+    "motherName": "শামসুন্নেছা খাতুন",
+    "village": "গ্রাম-কাঁচেরকোল",
+    "upazila": "শৈলকুপা",
+    "district": "ঝিনাইদহ",
+    "placeKind": "address",
+    "birthDate": "1924",
+    "birthPlace": "Kacherkol, Shailkupa, Jhenaidah",
+    "deathDate": "25 March 1971",
+    "occupation": "শিক্ষক, অধ্যাপক, বিভাগীয় প্রধান, পরিসংখ্যান বিভাগ, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-03-25",
+    "incidentDateLabel": "Date killed (night)",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Professor and head of the statistics department at Dhaka University. According to Banglapedia, the Pakistan army killed him at his residence on the night of 25 March 1971.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-d3b99f265c-s1",
+        "martyrId": "GNC-d3b99f265c",
+        "title": "Gazette of martyred intellectuals, serial 41",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 41, PDF page 8.",
+        "pageNumber": "8",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-d3b99f265c-s2",
+        "martyrId": "GNC-d3b99f265c",
+        "title": "Banglapedia: ANM Muniruzzaman",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php?title=Muniruzzaman,_ANM",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-d3b99f265c-v",
+        "martyrId": "GNC-d3b99f265c",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:32:59.975Z"
+      },
+      {
+        "id": "GNC-d3b99f265c-a",
+        "martyrId": "GNC-d3b99f265c",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:33:01.038Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:33:01.038Z"
+  },
+  {
+    "id": "GNC-73a3487d3a",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Santosh Chandra Bhattacharyya",
+    "nameBn": "অধ্যাপক সন্তোষ চন্দ্র ভট্টাচার্য",
+    "altNames": [
+      "সন্তোষ চন্দ্র ভট্টাচার্য"
+    ],
+    "fatherName": "ক্ষিতিশচন্দ্র ভট্টাচার্য",
+    "motherName": "সরযুবালা দেবী",
+    "village": "যন্দ্রাইল",
+    "upazila": "নবাবগঞ্জ",
+    "district": "ঢাকা",
+    "placeKind": "address",
+    "birthDate": "30 August 1915",
+    "birthPlace": "Jantrail, Nawabganj, Dhaka",
+    "deathDate": "14 December 1971",
+    "occupation": "শিক্ষক; অধ্যাপক, ইতিহাস বিভাগ, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-12-14",
+    "incidentDateLabel": "Date of death",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Historian and Sanskrit scholar who taught at Dhaka University. According to Banglapedia, he died on 14 December 1971 at the hands of a pro-Pakistani militia.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-73a3487d3a-s1",
+        "martyrId": "GNC-73a3487d3a",
+        "title": "Gazette of martyred intellectuals, serial 171",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 171, PDF page 29.",
+        "pageNumber": "29",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-73a3487d3a-s2",
+        "martyrId": "GNC-73a3487d3a",
+        "title": "Banglapedia: Santosh Chandra Bhattacharyya",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Bhattacharyya,_Santosh_Chandra",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-73a3487d3a-v",
+        "martyrId": "GNC-73a3487d3a",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:33:23.172Z"
+      },
+      {
+        "id": "GNC-73a3487d3a-a",
+        "martyrId": "GNC-73a3487d3a",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:33:24.108Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:33:24.108Z"
+  },
+  {
+    "id": "GNC-c6536f779a",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Selina Parvin",
+    "nameBn": "সেলিনা পারভীন",
+    "fatherName": "মো. আবিদুর রহমান",
+    "village": "ছোট কল্যাণনগর",
+    "upazila": "রামগঞ্জ",
+    "district": "নোয়াখালী",
+    "placeKind": "address",
+    "birthDate": "31 March 1931",
+    "birthPlace": "Chhota Kalyan Nagar, Ramganj, Noakhali",
+    "occupation": "সাংবাদিক ও সাহিত্যিক (কবি), সম্পাদক, শিলালিপি",
+    "incidentDate": "1971-12-13",
+    "incidentDateLabel": "Date of abduction",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Journalist, poet and editor of Shilalipi. According to Banglapedia, she was abducted from her residence on 13 December 1971 and her body was found at Rayer Bazar.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-c6536f779a-s1",
+        "martyrId": "GNC-c6536f779a",
+        "title": "Gazette of martyred intellectuals, serial 183",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 183, PDF page 30.",
+        "pageNumber": "30",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-c6536f779a-s2",
+        "martyrId": "GNC-c6536f779a",
+        "title": "Banglapedia: Selina Parvin",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php?title=Parvin,_Selina",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-c6536f779a-v",
+        "martyrId": "GNC-c6536f779a",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:33:53.429Z"
+      },
+      {
+        "id": "GNC-c6536f779a-a",
+        "martyrId": "GNC-c6536f779a",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:33:54.496Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:33:54.496Z"
+  },
+  {
+    "id": "GNC-e0ab2a9218",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Nizamuddin Ahmad",
+    "nameBn": "নিজামউদ্দীন আহমদ",
+    "altNames": [
+      "নিজামউদ্দিন আহমদ"
+    ],
+    "fatherName": "সিরাজুল ইসলাম",
+    "motherName": "ফাতেমা বেগম",
+    "village": "মাওয়া",
+    "upazila": "লৌহজং বিক্রমপুর",
+    "district": "মুন্সীগঞ্জ",
+    "placeKind": "address",
+    "birthDate": "1929",
+    "birthPlace": "Mawa, Munshiganj",
+    "occupation": "সাংবাদিক; জেনারেল ম্যানেজার, পাকিস্তান প্রেস ইন্টারন্যাশনাল (পিপিআই)",
+    "incidentDate": "1971-12-12",
+    "incidentDateLabel": "Date of abduction",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Journalist, general manager of Pakistan Press International. According to Banglapedia, he was abducted from his Dhaka residence on 12 December 1971 and killed.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-e0ab2a9218-s1",
+        "martyrId": "GNC-e0ab2a9218",
+        "title": "Gazette of martyred intellectuals, serial 85",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 85, PDF page 14.",
+        "pageNumber": "14",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-e0ab2a9218-s2",
+        "martyrId": "GNC-e0ab2a9218",
+        "title": "Banglapedia: Nizamuddin Ahmad",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php?title=Ahmad,_Nizamuddin",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-e0ab2a9218-v",
+        "martyrId": "GNC-e0ab2a9218",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:34:14.462Z"
+      },
+      {
+        "id": "GNC-e0ab2a9218-a",
+        "martyrId": "GNC-e0ab2a9218",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:34:15.511Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:34:15.511Z"
+  },
+  {
+    "id": "GNC-a2fd60d4e4",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Sukharanjan Samaddar",
+    "nameBn": "সুখরঞ্জন সমাদ্দার",
+    "fatherName": "কার্তিকচন্দ্র সমাদ্দার",
+    "motherName": "প্রফুল্ল বালা সমদ্দার",
+    "upazila": "",
+    "district": "",
+    "placeKind": "address",
+    "birthDate": "15 January 1938",
+    "birthPlace": "Eluhar, Banaripara, Barisal",
+    "occupation": "শিক্ষক ও কণ্ঠশিল্পী; প্রভাষক, সংস্কৃত বিভাগ, রাজশাহী বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-04-14",
+    "incidentDateLabel": "Date of abduction",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Lecturer in Sanskrit at Rajshahi University and singer. According to Banglapedia, the Pakistan army took him from his residence on 14 April 1971 and he was not traced.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-a2fd60d4e4-s1",
+        "martyrId": "GNC-a2fd60d4e4",
+        "title": "Gazette of martyred intellectuals, serial 178",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 178, PDF page 30.",
+        "pageNumber": "30",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-a2fd60d4e4-s2",
+        "martyrId": "GNC-a2fd60d4e4",
+        "title": "Banglapedia: Sukharanjan Samaddar",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php?title=Samaddar,_Sukharanjan",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-a2fd60d4e4-v",
+        "martyrId": "GNC-a2fd60d4e4",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:34:38.573Z"
+      },
+      {
+        "id": "GNC-a2fd60d4e4-a",
+        "martyrId": "GNC-a2fd60d4e4",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:34:39.622Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:34:39.622Z"
+  },
+  {
+    "id": "GNC-44ffd756e2",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Shahid Saber",
+    "nameBn": "শহীদ সাবের (এ কে এম শহীদুল্লাহ)",
+    "altNames": [
+      "শহীদ সাবের"
+    ],
+    "fatherName": "সালামতউল্লাহ",
+    "motherName": "শরীফা খাতুন",
+    "village": "ঈদগাও",
+    "upazila": "",
+    "district": "কক্সবাজার",
+    "placeKind": "address",
+    "birthDate": "18 December 1930",
+    "birthPlace": "Eidgah, Cox’s Bazar",
+    "deathDate": "31 March 1971",
+    "occupation": "সাংবাদিক ও সাহিত্যিক; দৈনিক সংবাদ",
+    "incidentDate": "1971-03-31",
+    "incidentDateLabel": "Date killed",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Journalist and writer. According to Banglapedia, he died when Pakistani forces set fire to the Sangbad newspaper office on 31 March 1971.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-44ffd756e2-s1",
+        "martyrId": "GNC-44ffd756e2",
+        "title": "Gazette of martyred intellectuals, serial 160",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 160, PDF page 27.",
+        "pageNumber": "27",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-44ffd756e2-s2",
+        "martyrId": "GNC-44ffd756e2",
+        "title": "Banglapedia: Shahid Saber",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Saber,_Shahid",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-44ffd756e2-v",
+        "martyrId": "GNC-44ffd756e2",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:34:58.162Z"
+      },
+      {
+        "id": "GNC-44ffd756e2-a",
+        "martyrId": "GNC-44ffd756e2",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:34:59.022Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:34:59.022Z"
+  },
+  {
+    "id": "GNC-b9a044be86",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Muhammad Habibar Rahman",
+    "nameBn": "অধ্যাপক হবিবুর রহমান",
+    "altNames": [
+      "মুহাম্মদ হাবিবার রহমান"
+    ],
+    "fatherName": "মওলানা কলিমউদ্দিন আহমেদ ভূইয়া",
+    "motherName": "সিদ্দিকা খাতুন",
+    "village": "বালিয়াধর",
+    "upazila": "চাটখিল",
+    "district": "নোয়াখালী",
+    "placeKind": "address",
+    "birthDate": "1 January 1923",
+    "birthPlace": "Baliadhar, Noakhali",
+    "occupation": "শিক্ষক, অধ্যাপক, বিভাগীয় প্রধান, গণিত বিভাগ, রাজশাহী বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-04-15",
+    "incidentDateLabel": "Date of arrest",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Professor and head of mathematics at Rajshahi University. According to Banglapedia, the Pakistan army arrested him on 15 April 1971 and he was not traced.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-b9a044be86-s1",
+        "martyrId": "GNC-b9a044be86",
+        "title": "Gazette of martyred intellectuals, serial 188",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 188, PDF page 31.",
+        "pageNumber": "31",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-b9a044be86-s2",
+        "martyrId": "GNC-b9a044be86",
+        "title": "Banglapedia: Muhammad Habibar Rahman",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Rahman,_Muhammad_Habibar",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-b9a044be86-v",
+        "martyrId": "GNC-b9a044be86",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:35:18.345Z"
+      },
+      {
+        "id": "GNC-b9a044be86-a",
+        "martyrId": "GNC-b9a044be86",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:35:19.422Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:35:19.422Z"
+  },
+  {
+    "id": "GNC-0b6db864df",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Ataur Rahman Khan Khadim",
+    "nameBn": "আতাউর রাহমান খান খাদিম",
+    "altNames": [
+      "আতাউর রহমান খান খাদিম"
+    ],
+    "fatherName": "দৌলত আহমেদ খান",
+    "motherName": "আঞ্জুমান নেসা খাতুন",
+    "village": "খড়মপুর",
+    "upazila": "আখাউড়া",
+    "district": "ব্রাহ্মণবাড়িয়া",
+    "placeKind": "address",
+    "birthDate": "1933",
+    "birthPlace": "Kharampur, Akhaura, Brahmanbaria",
+    "deathDate": "25 March 1971",
+    "occupation": "শিক্ষক ও গবেষক, প্রভাষক, পদার্থ বিজ্ঞান বিভাগ, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-03-25",
+    "incidentDateLabel": "Date killed (night)",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Physicist and lecturer at Dhaka University. According to Banglapedia, the Pakistan army killed him at the Shahidullah Hall teachers’ quarters on the night of 25 March 1971.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-0b6db864df-s1",
+        "martyrId": "GNC-0b6db864df",
+        "title": "Gazette of martyred intellectuals, serial 9",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 9, PDF page 3.",
+        "pageNumber": "3",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-0b6db864df-s2",
+        "martyrId": "GNC-0b6db864df",
+        "title": "Banglapedia: Ataur Rahman Khan Khadim",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php?title=Khadim,_Ataur_Rahman_Khan",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-0b6db864df-v",
+        "martyrId": "GNC-0b6db864df",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:35:39.665Z"
+      },
+      {
+        "id": "GNC-0b6db864df-a",
+        "martyrId": "GNC-0b6db864df",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:35:43.040Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:35:43.040Z"
+  },
+  {
+    "id": "GNC-568600d5cb",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Sirajuddin Hossain",
+    "nameBn": "সিরাজুদ্দীন হোসেন",
+    "fatherName": "মৌলভী মো. মযহারুল হক",
+    "motherName": "মোসাম্মাত আশরাফুন্নেসা",
+    "village": "শরশুনা",
+    "upazila": "শালিখা",
+    "district": "মাগুরা",
+    "placeKind": "address",
+    "birthDate": "1 March 1929",
+    "birthPlace": "Sharshuna, Shalikha, Magura",
+    "occupation": "সাংবাদিক; দৈনিক আজাদ; কার্যনির্বাহী সম্পাদক, দৈনিক ইত্তেফাক; ব্যুরো চীফ, পি. পি. আই; সভাপতি, পূর্ব পাকিস্তান সাংবাদিক ইউনিয়ন",
+    "incidentDate": "1971-12-10",
+    "incidentDateLabel": "Date of arrest",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Journalist, executive editor of The Daily Ittefaq. According to Banglapedia, the Pakistan army arrested him at his residence on 10 December 1971; he never returned.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-568600d5cb-s1",
+        "martyrId": "GNC-568600d5cb",
+        "title": "Gazette of martyred intellectuals, serial 176",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 176, PDF page 29.",
+        "pageNumber": "29",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-568600d5cb-s2",
+        "martyrId": "GNC-568600d5cb",
+        "title": "Banglapedia: Sirajuddin Hossain",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Hossain,_Sirajuddin",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-568600d5cb-v",
+        "martyrId": "GNC-568600d5cb",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:36:02.288Z"
+      },
+      {
+        "id": "GNC-568600d5cb-a",
+        "martyrId": "GNC-568600d5cb",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:36:03.340Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:36:03.340Z"
+  },
+  {
+    "id": "GNC-56106bfffe",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Mohammad Sadat Ali",
+    "nameBn": "ড. মোহাম্মদ সাদত আলী",
+    "altNames": [
+      "মোহাম্মদ সাদত আলী"
+    ],
+    "fatherName": "মৌলভী মো. হযরত আলী",
+    "village": "রসূলপুর",
+    "upazila": "",
+    "district": "নরসিংদী",
+    "placeKind": "address",
+    "birthDate": "28 January 1942",
+    "birthPlace": "Rasulpur, Narsingdi",
+    "occupation": "শিক্ষক; সহকারী অধ্যাপক ও বিভাগীয় প্রধান, বাণিজ্য বিভাগ, শিক্ষা ও গবেষণা ইনস্টিটিউট, ঢাকা বিশ্ববিদ্যালয়",
+    "incidentDate": "1971-04-26",
+    "incidentDateLabel": "Date of arrest",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Teacher and department head at the Institute of Education and Research, Dhaka University. According to Banglapedia, the Pakistan army arrested him on 26 April 1971 and he was not traced.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-56106bfffe-s1",
+        "martyrId": "GNC-56106bfffe",
+        "title": "Gazette of martyred intellectuals, serial 148",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 148, PDF page 24.",
+        "pageNumber": "24",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-56106bfffe-s2",
+        "martyrId": "GNC-56106bfffe",
+        "title": "Banglapedia: Mohammad Sadat Ali",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php?title=Ali,_Mohammad_Sadat",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-56106bfffe-v",
+        "martyrId": "GNC-56106bfffe",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:36:23.608Z"
+      },
+      {
+        "id": "GNC-56106bfffe-a",
+        "martyrId": "GNC-56106bfffe",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:36:24.529Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:36:24.529Z"
+  },
+  {
+    "id": "GNC-7fb1795f7c",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Mashiur Rahman",
+    "nameBn": "মোহাম্মদ মশিউর রহমান",
+    "altNames": [
+      "মশিউর রহমান"
+    ],
+    "fatherName": "ইসমাইল",
+    "village": "সিংহঝুলি",
+    "upazila": "চৌগাছা",
+    "district": "যশোর",
+    "placeKind": "address",
+    "birthDate": "1920",
+    "birthPlace": "Singhajhuli, Chaugachha, Jessore",
+    "deathDate": "25 April 1971",
+    "occupation": "রাজনীতিবিদ ও আইনজীবী; গণপরিষদের সদস্য (এম এন এ)",
+    "incidentDate": "1971-04-25",
+    "incidentDateLabel": "Date killed",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Lawyer and member of the National Assembly elected in 1970. According to Banglapedia, the Pakistan army killed him in Jessore cantonment on 25 April 1971.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-7fb1795f7c-s1",
+        "martyrId": "GNC-7fb1795f7c",
+        "title": "Gazette of martyred intellectuals, serial 139",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 139, PDF page 23.",
+        "pageNumber": "23",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-7fb1795f7c-s2",
+        "martyrId": "GNC-7fb1795f7c",
+        "title": "Banglapedia: Mashiur Rahman",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Rahman,_Mashiur",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-7fb1795f7c-v",
+        "martyrId": "GNC-7fb1795f7c",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:36:39.917Z"
+      },
+      {
+        "id": "GNC-7fb1795f7c-a",
+        "martyrId": "GNC-7fb1795f7c",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:36:41.273Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:36:41.273Z"
+  },
+  {
+    "id": "GNC-f3342b382d",
+    "eventId": "bangladesh-1971",
+    "nameEn": "Sheikh Abdus Salam",
+    "nameBn": "শেখ আবদুস সালাম",
+    "fatherName": "শেখ আবদুল গফুর",
+    "motherName": "ফুলজান বেগম",
+    "village": "বিলবাউচ",
+    "upazila": "কালিয়া সদর",
+    "district": "নড়াইল",
+    "placeKind": "address",
+    "birthDate": "12 July 1940",
+    "birthPlace": "Bilbaoch, Kalia, Narail",
+    "deathDate": "13 May 1971",
+    "occupation": "শিক্ষক ও রাজনীতিবিদ; প্রধান শিক্ষক, কালিয়া বহুমুখী মাধ্যমিক বিদ্যালয়; স্থানীয় সংগ্রাম পরিষদের আহ্বায়ক; কালিয়া থানা আওয়ামী লীগের সাধারণ সম্পাদক",
+    "incidentDate": "1971-05-13",
+    "incidentDateLabel": "Date killed",
+    "categories": [
+      "MARTYRED_INTELLECTUAL"
+    ],
+    "incidentDescription": "Headmaster and local political organiser in Kalia. According to Banglapedia, he was arrested in early May 1971 and killed on 13 May 1971 after torture.",
+    "verificationStatus": "VERIFIED",
+    "verificationNote": "Checked against the cited sources by the archive owner on 2026-12-26. No independent community review.",
+    "evidenceSources": [
+      {
+        "id": "GNC-f3342b382d-s1",
+        "martyrId": "GNC-f3342b382d",
+        "title": "Gazette of martyred intellectuals, serial 167",
+        "sourceOrganization": "Ministry of Liberation War Affairs",
+        "sourceType": "GOVERNMENT",
+        "url": "https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/39943_83495.pdf",
+        "citationText": "Bangladesh Gazette, Extraordinary, 27 May 2021, notification 48.00.0000.004.37.499.17/169. Serial 167, PDF page 28.",
+        "pageNumber": "28",
+        "accessedOn": "2026-12-26"
+      },
+      {
+        "id": "GNC-f3342b382d-s2",
+        "martyrId": "GNC-f3342b382d",
+        "title": "Banglapedia: Sheikh Abdus Salam",
+        "sourceOrganization": "Asiatic Society of Bangladesh",
+        "sourceType": "ENCYCLOPEDIA",
+        "url": "https://en.banglapedia.org/index.php/Salam,_Sheikh_Abdus",
+        "citationText": "Secondary reference: encyclopedia article supporting the biography and the account of the death.",
+        "accessedOn": "2026-12-26"
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "GNC-f3342b382d-v",
+        "martyrId": "GNC-f3342b382d",
+        "action": "Verified",
+        "actorLabel": "Archive owner",
+        "detail": "Compared with the cited sources.",
+        "createdAt": "2026-12-26T09:36:59.421Z"
+      },
+      {
+        "id": "GNC-f3342b382d-a",
+        "martyrId": "GNC-f3342b382d",
+        "action": "Approved for publication",
+        "actorLabel": "Archive owner",
+        "detail": "Approved this presentation.",
+        "createdAt": "2026-12-26T09:37:00.377Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:37:00.377Z"
   }
 ]

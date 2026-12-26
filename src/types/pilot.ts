@@ -76,6 +76,8 @@ export interface RegistryIdentity {
   sourceKeys: string[]
   verificationStatus: 'PENDING' | 'DISPUTED'
   humanVerified: false
+  /** Already on the public site, under this identifier. */
+  published?: boolean
   duplicateHistory: { a: string; b: string; class: string; confidence: string; evidence: string; reasoning: string }[]
   openCandidates: { with: string; class: string }[]
   conflicts: string[]

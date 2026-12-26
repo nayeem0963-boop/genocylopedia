@@ -114,3 +114,9 @@ export function publicRecords(dataset: PilotDataset, review: OwnerReview, presen
   return presentations.filter((item) => blockers(dataset, review, item.identityId, item).length === 0)
     .map((item) => toPublicRecord(item, { verifiedAt: review.verifications[item.identityId].verifiedAt!, approvedAt: review.approvals[item.identityId].at }))
 }
+
+/** Publishing only ever adds: a record that is already public stays exactly as it was published. */
+export function addToPublished(published: MartyrRecord[], approved: MartyrRecord[]): MartyrRecord[] {
+  const ids = new Set(published.map((record) => record.id))
+  return [...published, ...approved.filter((record) => !ids.has(record.id))]
+}
