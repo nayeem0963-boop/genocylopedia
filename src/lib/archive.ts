@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BANGLADESH_EVENT_ID, mockMartyrs } from '../data/mockData'
 import { isHistoricalPreview, loadPilotDataset, loadPresentations } from './historicalPreview'
-import { publicRecords, toPublicRecord, type Presentation } from './publication'
+import { addToPublished, publicRecords, toPublicRecord, type Presentation } from './publication'
 import { publishedRecords } from './publishedRecords'
 import { useOwnerReview } from './useOwnerReview'
 import { useShowProposed } from './stagingView'
@@ -163,7 +163,7 @@ export function useArchiveRecords() {
   if (isHistoricalPreview) {
     records = []
     if (staging) {
-      const approved = publicRecords(staging.dataset, review, staging.presentations)
+      const approved = addToPublished(publishedRecords, publicRecords(staging.dataset, review, staging.presentations))
       const done = new Set(approved.map((record) => record.id))
       records = showProposed
         ? [...approved, ...staging.presentations.filter((item) => !done.has(item.identityId)).map((item) => toPublicRecord(item))]

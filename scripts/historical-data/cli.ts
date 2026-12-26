@@ -12,10 +12,10 @@ import type { HistoricalRecord, Mapping, SourceEntry } from './lib/types.ts'
 import { mapTable } from './normalizers/map.ts'
 import { parseDocument } from './parsers/index.ts'
 import { validateRecords, validateRegistry } from './validators/index.ts'
-import { blockers, publicRecords, type Presentation } from '../../src/lib/publication.ts'
+import { addToPublished, blockers, publicRecords, type Presentation } from '../../src/lib/publication.ts'
 import type { PilotDataset } from '../../src/types/pilot.ts'
 import { emptyReview, parseReview } from '../../src/lib/ownerReview.ts'
-import { applyOwnerReview, buildRegistry, counts, sourceItems, toDataset, unregisteredMatches, type RegistryDecision } from './registry/index.ts'
+import { applyOwnerReview, buildRegistry, counts, markPublished, sourceItems, toDataset, unregisteredMatches, type RegistryDecision } from './registry/index.ts'
 import { writeRegistry } from './registry/write.ts'
 
 const USAGE = `Usage: npm run historical -- <command>
@@ -139,19 +139,24 @@ async function build() {
   console.log(`${staged.length} staged, ${records.length} in pilot, ${valid.length} valid, ${pairs.length} candidate duplicate pairs.`)
 }
 
-/** Writes what the public site shows. Only individuals with nothing outstanding are included. */
+const presentationFiles = ['first-five.json', 'batch-2.json']
+const publishedFile = () => join(root, 'src/data/published.json')
+
+/** Adds newly approved individuals to what the public site shows. Published records are never changed. */
 async function publish() {
   const dataset = await readJson<PilotDataset>(join(review, 'master-dataset.json'))
-  const presentations = await readJson<Presentation[]>(join(review, 'first-five.json'), [])
+  const presentations = (await Promise.all(presentationFiles.map((name) => readJson<Presentation[]>(join(review, name), [])))).flat()
   const owner = parseReview(await readFile(join(review, 'owner-review.json'), 'utf8'))
-  const records = publicRecords(dataset, owner, presentations)
+  const published = await readJson<MartyrRecord[]>(publishedFile(), [])
+  const records = addToPublished(published, publicRecords(dataset, owner, presentations))
   const out = resolve(root, values.out ?? 'src/data/published.json')
   await writeFile(out, `${JSON.stringify(records, null, 2)}\n`)
-  for (const item of presentations) {
+  const live = new Set(published.map((record) => record.id))
+  for (const item of presentations.filter((item) => !live.has(item.identityId))) {
     const missing = blockers(dataset, owner, item.identityId, item)
     if (missing.length) console.log(`Excluded ${item.identityId}: ${missing.join('; ')}`)
   }
-  console.log(`${records.length} approved record(s) written to ${out}. Committing that file is what publishes them.`)
+  console.log(`${published.length} already published (unchanged), ${records.length - published.length} added. Written to ${out}. Committing that file is what publishes them.`)
 }
 
 async function registryBuild() {
@@ -164,6 +169,7 @@ async function registryBuild() {
   const ownerFile = await readFile(join(review, 'owner-review.json'), 'utf8').catch((error: NodeJS.ErrnoException) => { if (error.code === 'ENOENT') return null; throw error })
   const owner = applyOwnerReview(ownerFile ? parseReview(ownerFile) : emptyReview(), sourceItems(gazette, app), recorded)
   const built = buildRegistry({ gazette, app, decisions: owner.decisions, checked: owner.checked, generatedAt })
+  markPublished(built, await readJson<MartyrRecord[]>(publishedFile(), []))
   const dataset = { ...toDataset(built, await documentsFor(gazette, sources), generatedAt), unregistered: unregisteredMatches(app, staged.slice(limit)) }
   await writeRegistry({ built, dataset, review, docs })
   const total = counts(built)

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 const KEY = 'genocyclopedia.staging.proposed'
 const listeners = new Set<() => void>()
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }
-const read = () => window.sessionStorage.getItem(KEY) === 'yes'
+const read = () => window.sessionStorage.getItem(KEY) !== 'no'
 
 export const useShowProposed = () => useSyncExternalStore(subscribe, read)
 export function setShowProposed(value: boolean) {

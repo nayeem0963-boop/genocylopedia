@@ -24,7 +24,7 @@ async function privateValues(): Promise<string[]> {
   const file = await readFile('data/historical/review/master-dataset.json', 'utf8').catch(() => null)
   if (!file) return []
   const { entries } = JSON.parse(file) as { entries: { nameBn: string | null; fatherName: string | null; cells: { heading: string; text: string }[] }[] }
-  const presented = await readFile('data/historical/review/first-five.json', 'utf8').then((text) => JSON.parse(text) as { nameEn: string; account: string }[], () => [])
+  const presented = (await Promise.all(['first-five.json', 'batch-2.json'].map((name) => readFile(`data/historical/review/${name}`, 'utf8').then((text) => JSON.parse(text) as { nameEn: string; account: string }[], () => [])))).flat()
   // What the owner has approved and published is public; everything else must stay out of hosted builds.
   const published = await readFile('src/data/published.json', 'utf8').then((text) => stringsIn(JSON.parse(text)))
   return entries.flatMap((entry) => [

@@ -4,7 +4,7 @@ import { applyOwnerReview, type RegistryDecision } from '../../scripts/historica
 import { syntheticDataset } from '../../scripts/historical-data/synthetic.ts'
 import { approvalCovers, emptyReview, parseReview, verdictPending } from '../../src/lib/ownerReview.ts'
 import { reconcile } from '../../src/lib/reconcile.ts'
-import { toPublicRecord, blockers, fingerprint, publicRecords, type Presentation } from '../../src/lib/publication.ts'
+import { addToPublished, toPublicRecord, blockers, fingerprint, publicRecords, type Presentation } from '../../src/lib/publication.ts'
 
 const decision: RegistryDecision = { a: 'gazette:1', b: 'gazette:2', class: 'confirmed', confidence: 'high', evidence: 'e', reasoning: 'r' }
 
@@ -89,4 +89,13 @@ test('an AI-assisted check never verifies, approves or voids anything', () => {
   assert.deepEqual(blockers(dataset, emptyReview(), identityId, checked), blockers(dataset, emptyReview(), identityId, base))
   assert.deepEqual(publicRecords(dataset, emptyReview(), [checked]), [])
   assert.ok(!JSON.stringify(toPublicRecord(checked)).includes('AI-assisted') && !('aiReviews' in toPublicRecord(checked)))
+})
+
+test('publishing only adds: published records are never dropped, replaced or downgraded', () => {
+  const record = (id: string, note: string) => ({ ...toPublicRecord({ identityId: id, sourceKeys: [], checkKeys: [], nameBn: 'ক', nameEn: id, occupation: '', district: 'D', account: note, citations: [], differences: [], duplicateAssessment: '' }, { verifiedAt: '2026-01-01', approvedAt: '2026-01-02' }) })
+  const published = [record('A', 'as published')]
+  assert.deepEqual(addToPublished(published, []), published)
+  const next = addToPublished(published, [record('A', 'changed'), record('B', 'new')])
+  assert.deepEqual(next.map((item) => item.id), ['A', 'B'])
+  assert.deepEqual(next[0], published[0])
 })

@@ -4,7 +4,7 @@ import { communityFeaturesOpen } from '../lib/features'
 import { isRealPilot, reviewEnabled } from '../lib/historicalPreview'
 
 const links = [
-  ...(isRealPilot ? [{ to: '/historical/first-five', label: 'First Five' }] : []),
+  ...(isRealPilot ? [{ to: '/historical/first-five', label: 'Review Batch' }] : []),
   ...(reviewEnabled ? [{ to: '/historical', label: 'Historical Review' }] : []),
   { to: '/events/bangladesh-1971', label: 'Event Hub' },
   ...(communityFeaturesOpen ? [{ to: '/review', label: 'Verify Queue' }] : []),
