@@ -1,6 +1,6 @@
 # Validation (run 2026-12-26 on this machine)
 
-Passed: 29 tests (`npm test`), type check, script type check, lint, production, synthetic and owner-review builds.
+Passed: 30 tests (`npm test`), the 6 importer and 9 extractor tests, type check, script type check, lint, production, synthetic and owner-review builds.
 
 Browser run (headless Chromium) on the owner review file and a local copy of the synthetic build:
 267 individuals on the home page; Bengali and English name search; district and upazila filters; a duplicate
@@ -19,3 +19,6 @@ The browser script is not part of `npm test`.
 ## Fixed during review
 Approval surviving a later merge; a verdict clearing a blocker before the rebuild; damaged decision files being
 accepted; long URLs overflowing the comparison; public demo figures without a notice.
+
+## Added later
+All 183 drafts are reachable by paging the source-entry view; its search and source filter work; no requests or errors.

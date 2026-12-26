@@ -468,3 +468,4 @@ button { cursor: pointer; }
 .pair-columns dd { margin: 0 0 6px; white-space: pre-line; }
 .review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .review-actions button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.entry-table td { vertical-align: top; overflow-wrap: anywhere; min-width: 130px; }

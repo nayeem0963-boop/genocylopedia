@@ -22,6 +22,13 @@ Every source entry checked, no undecided duplicate, not disputed, reuse permissi
 covering exactly the current entries. Reuse permission is `false` in code, so **nothing can be published**.
 There is deliberately no publish action.
 
+## Why there is no hosted review yet
+- The GitHub repository is public, so a host that builds from it cannot be given the private data.
+- Pull request 2 and 3 previews answered `401` with a Netlify login page (checked 2026-12-26). Pull request 6's
+  could not be reached from the development environment.
+- **The 183 drafts are already readable in the public repository** on pull request 2's branch and in this branch's
+  history. No build setting changes that. Only making the repository private (or rewriting history) would.
+
 ## Not built (needs owner approval)
 A hosted review site with login: Supabase Auth with row-level security, or Netlify password protection.
 The first changes the database; the second may need a paid plan. The migration has not been applied anywhere.

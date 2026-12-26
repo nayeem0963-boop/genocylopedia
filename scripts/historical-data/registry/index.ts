@@ -265,7 +265,7 @@ export function counts(registry: Registry) {
 }
 
 export function toDataset(registry: Registry, documents: PilotDataset['documents'], generatedAt: string, synthetic = false): PilotDataset {
-  return { synthetic, reusePermitted: false, generatedAt, documents, records: registry.records, entries: registry.entries, candidates: registry.candidates, counts: counts(registry), limitations: LIMITATIONS }
+  return { synthetic, reusePermitted: false, unregistered: { records: 0, matches: [] }, generatedAt, documents, records: registry.records, entries: registry.entries, candidates: registry.candidates, counts: counts(registry), limitations: LIMITATIONS }
 }
 
 const LIMITATIONS = [
@@ -276,3 +276,12 @@ const LIMITATIONS = [
   'For draft-only individuals the district and place are what the draft names, usually where the death happened, not a home address.',
   'These counts describe this archive’s entries. They are not the number of people killed in 1971.',
 ]
+
+/** Compares drafts with extracted records left out of the registry. Nothing is added or merged. */
+export function unregisteredMatches(drafts: MartyrRecord[], records: HistoricalRecord[]): PilotDataset['unregistered'] {
+  const matches = drafts.flatMap((draft) => records.flatMap((record) => {
+    const signal = nameSignal(draft.nameBn, record.nameBn ?? '')
+    return signal ? [{ appKey: `app:${draft.id}`, label: `Gazette entry ${gazetteNumber(record)}`, nameBn: record.nameBn ?? '', signal }] : []
+  }))
+  return { records: records.length, matches }
+}

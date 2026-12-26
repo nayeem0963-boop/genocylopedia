@@ -3,6 +3,7 @@ import test from 'node:test'
 import { applyOwnerReview, type RegistryDecision } from '../../scripts/historical-data/registry/index.ts'
 import { syntheticDataset } from '../../scripts/historical-data/synthetic.ts'
 import { approvalCovers, emptyReview, parseReview, verdictPending } from '../../src/lib/ownerReview.ts'
+import { reconcile } from '../../src/lib/reconcile.ts'
 import { publicationBlockers, type PublicationFacts } from '../../src/lib/publication.ts'
 
 const decision: RegistryDecision = { a: 'gazette:1', b: 'gazette:2', class: 'confirmed', confidence: 'high', evidence: 'e', reasoning: 'r' }
@@ -49,4 +50,12 @@ test('a verdict that would change a merge stays unsettled until the rebuild', ()
   assert.equal(verdictPending(true, 'distinct'), true)
   assert.equal(verdictPending(true, 'same'), false)
   assert.equal(verdictPending(false, 'distinct'), false)
+})
+
+test('the reconciliation adds up and unmatched datasets are not double counted', () => {
+  const dataset = syntheticDataset()
+  const r = reconcile(dataset)
+  assert.equal(r.gazetteEntries + r.draftEntries, dataset.counts.sourceEntries)
+  assert.equal(r.individuals, dataset.counts.identities)
+  assert.equal(r.inBoth + r.gazetteOnly + r.draftOnly, r.individuals)
 })

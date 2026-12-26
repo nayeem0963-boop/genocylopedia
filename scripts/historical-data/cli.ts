@@ -13,7 +13,7 @@ import { mapTable } from './normalizers/map.ts'
 import { parseDocument } from './parsers/index.ts'
 import { validateRecords, validateRegistry } from './validators/index.ts'
 import { emptyReview, parseReview } from '../../src/lib/ownerReview.ts'
-import { applyOwnerReview, buildRegistry, counts, sourceItems, toDataset, type RegistryDecision } from './registry/index.ts'
+import { applyOwnerReview, buildRegistry, counts, sourceItems, toDataset, unregisteredMatches, type RegistryDecision } from './registry/index.ts'
 import { writeRegistry } from './registry/write.ts'
 
 const USAGE = `Usage: npm run historical -- <command>
@@ -145,7 +145,7 @@ async function registryBuild() {
   const ownerFile = await readFile(join(review, 'owner-review.json'), 'utf8').catch((error: NodeJS.ErrnoException) => { if (error.code === 'ENOENT') return null; throw error })
   const owner = applyOwnerReview(ownerFile ? parseReview(ownerFile) : emptyReview(), sourceItems(gazette, app), recorded)
   const built = buildRegistry({ gazette, app, decisions: owner.decisions, checked: owner.checked, generatedAt })
-  const dataset = toDataset(built, await documentsFor(gazette, sources), generatedAt)
+  const dataset = { ...toDataset(built, await documentsFor(gazette, sources), generatedAt), unregistered: unregisteredMatches(app, staged.slice(limit)) }
   await writeRegistry({ built, dataset, review, docs })
   const total = counts(built)
   console.log(`${total.sourceEntries} source entries -> ${total.identities} individuals; ${total.unresolvedCandidates} pairs unresolved. Files are in data/historical/review/.`)

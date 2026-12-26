@@ -8,7 +8,16 @@
   These match the earlier session's report.
 - Merging never removes a source entry. Extracted text, original encoding, pages and citations are kept per entry.
 - The merge decisions were recovered from the earlier session's transcript by running only the script that wrote them.
-- No private name from the registry is in any tracked file or hosted bundle built here (checked; also a test).
+- No private name, father's name or citation link is in a hosted bundle built here (a test on a machine with the data).
+- Correction: an earlier version said no tracked file held a private name. `docs/EXPANSION_LOG.md`, merged from pull
+  request 2, lists most drafts' English names. The check had covered Bengali names only.
+
+## Reconciliation (283 source entries → 267 individuals)
+100 gazette entries + 183 drafts − 16 repeats (15 draft/gazette links, 1 owner merge of gazette 53 and 55).
+Individuals: 15 in both, 84 gazette only, 168 drafts only. No draft repeats another draft.
+91 extracted gazette records are outside the registry (pilot limit of 100). 36 drafts resemble at least one of them
+by name (38 resemblances). They are listed in the private review app, not merged: "drafts only" is an upper figure.
+Draft fields: Bengali name, district and upazila 183; named place 180; father and mother 0.
 
 ## Assumptions
 - The recovered decisions are complete because every count matches. They were not compared file to file.

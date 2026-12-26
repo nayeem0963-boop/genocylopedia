@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PairReview from '../components/PairReview'
+import Reconciliation from '../components/Reconciliation'
 import ReviewFile from '../components/ReviewFile'
+import SourceEntries from '../components/SourceEntries'
 import StatusBadge from '../components/StatusBadge'
 import { isSyntheticPilot } from '../lib/historicalPreview'
 import { approvalCovers } from '../lib/ownerReview'
@@ -66,6 +68,8 @@ function PilotReviewPage() {
       </dl>
       <p>These count entries in this review dataset only, not the public archive and not the number of people killed in 1971. {counts.sourceEntries} source entries = {entries.filter((entry) => entry.dataset === 'gazette').length} gazette entries + {entries.filter((entry) => entry.dataset === 'app').length} draft records.</p>
       <ReviewFile />
+      <Reconciliation dataset={dataset} />
+      <SourceEntries dataset={dataset} />
 
       <section className="pilot-section" aria-labelledby="registry-individuals">
         <h2 id="registry-individuals">Individuals</h2>
