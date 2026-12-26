@@ -24,6 +24,10 @@ export interface PilotEntry {
 
 export interface PilotDataset {
   synthetic: boolean
+  /** True only when every source in the dataset allows republication. */
+  reusePermitted: boolean
+  /** Extracted gazette records that are not in the registry yet, and drafts whose name resembles one. */
+  unregistered: { records: number; matches: { appKey: string; label: string; nameBn: string; signal: string }[] }
   generatedAt: string
   documents: { title: string; date: string; publisher: string; url: string | null; gazetteReference: string | null }[]
   entries: PilotEntry[]

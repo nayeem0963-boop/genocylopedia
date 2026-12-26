@@ -7,12 +7,16 @@ import type { HistoricalRecord } from './lib/types.ts'
 
 const GENERATED_AT = '2026-01-01T00:00:00.000Z'
 const LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ']
+// Very different invented words, so the matcher sees different people as different.
+const GIVEN = ['অরণ্য', 'বৃষ্টিধারা', 'চন্দ্রমল্লিক', 'দিগন্ত', 'ঝিলিমিলি', 'কুয়াশাচ্ছন্ন', 'মেঘদূত', 'নক্ষত্রবীথি', 'পলাশরাঙা', 'শঙ্খচিল']
+const FAMILY = ['সরোবরপুরী', 'তরঙ্গমালা', 'উপত্যকাবাসী', 'হিমাদ্রিশেখর', 'ফাল্গুনী', 'গোধূলিবেলা', 'ইন্দ্রধনুক', 'জোনাকিবন', 'লবঙ্গলতিকা', 'ঋতুচক্রবর্তী', 'ময়ূরপঙ্খী']
+const invented = (person: number) => `${GIVEN[person % 10]} ${FAMILY[Math.floor(person / 10) % 11]}`
 const digits = (value: number) => String(value).replace(/\d/g, (digit) => '০১২৩৪৫৬৭৮৯'[Number(digit)])
 
 function entry(number: number): HistoricalRecord {
   // Entry 55 repeats the person in entry 53, with more detail.
   const person = number === 55 ? 53 : number
-  const nameBn = `কৃত্রিম ব্যক্তি ${digits(person)}`
+  const nameBn = `কৃত্রিম ${invented(person)}`
   const district = `কৃত্রিম জেলা ${LETTERS[person % 5]}`
   const upazila = number % 4 === 0 || person === 53 ? null : `কৃত্রিম উপজেলা ${LETTERS[person % 3]}`
   const fatherName = number === 53 || number % 7 === 0 ? null : `কৃত্রিম পিতা ${digits(person)}`
@@ -38,7 +42,7 @@ function entry(number: number): HistoricalRecord {
 function draft(number: number, person: number): MartyrRecord {
   const id = `record-${number}`
   return {
-    id, eventId: 'bangladesh-1971', nameEn: `Synthetic Person ${number}`, nameBn: `কৃত্রিম ব্যক্তি ${digits(person)}`,
+    id, eventId: 'bangladesh-1971', nameEn: `Synthetic Person ${number}`, nameBn: `কৃত্রিম ${invented(person)}`,
     district: 'Synthetic District', upazila: '', incidentDescription: 'Invented summary for interface review.',
     verificationStatus: number === 3 ? 'DISPUTED' : 'PENDING',
     evidenceSources: [{ id: `${id}-s`, martyrId: id, title: 'Synthetic citation', sourceOrganization: 'Invented for interface review', sourceType: 'OTHER', citationText: 'Synthetic citation. No real source.' }],

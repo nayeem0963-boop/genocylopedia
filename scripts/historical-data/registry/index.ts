@@ -7,6 +7,7 @@ import type { PilotDataset, PilotEntry, RegistryCandidate, RegistryIdentity } fr
 import { toAppRecords } from '../exporters/index.ts'
 import type { HistoricalRecord } from '../lib/types.ts'
 import { matchKey } from '../normalizers/bengali.ts'
+import type { OwnerReview } from '../../../src/lib/ownerReview.ts'
 import { toBengaliDistrict } from './districts.ts'
 
 export type CandidateClass = 'confirmed' | 'owner_provisional' | 'probable' | 'possible' | 'distinct' | 'insufficient'
@@ -111,7 +112,28 @@ export interface Registry {
   candidates: RegistryCandidate[]
 }
 
+/** Lays the owner's review over the recorded decisions and the source entries. */
+export function applyOwnerReview(review: OwnerReview, items: { key: string }[], decisions: RegistryDecision[]) {
+  const known = new Set(items.map((item) => item.key))
+  const verdicts = Object.values(review.pairs).filter(({ a, b }) => known.has(a) && known.has(b))
+  const replaced = new Set(verdicts.map(({ a, b }) => pairKey(a, b)))
+  const own = verdicts.map(({ a, b, verdict }): RegistryDecision => {
+    const earlier = decisions.find((decision) => pairKey(decision.a, decision.b) === pairKey(a, b))
+    return {
+      // The earlier order decides which entry's fields the individual keeps.
+      a: earlier?.a ?? a, b: earlier?.b ?? b,
+      class: verdict === 'same' ? 'owner_provisional' : verdict === 'distinct' ? 'distinct' : 'possible',
+      confidence: verdict === 'unsure' ? 'low' : 'medium',
+      evidence: earlier?.evidence ?? 'Compared by the archive owner.',
+      reasoning: `The archive owner’s verdict: ${verdict}. No independent source is implied.`,
+    }
+  })
+  const checked = new Set(Object.entries(review.checks).filter(([, check]) => check.status === 'matches').map(([key]) => key))
+  return { decisions: [...decisions.filter((decision) => !replaced.has(pairKey(decision.a, decision.b))), ...own], checked }
+}
+
 export function buildRegistry(input: {
+  checked?: Set<string>
   gazette: HistoricalRecord[]
   app: MartyrRecord[]
   decisions: RegistryDecision[]
@@ -175,7 +197,7 @@ export function buildRegistry(input: {
     const gazetteRecords = toAppRecords(gazette, input.generatedAt)
     const evidence = [
       ...gazetteRecords.flatMap((r) => r.evidenceSources),
-      ...app.flatMap((r) => r.evidenceSources.map((source) => ({ ...source, url: source.url ?? source.citationText.match(/https?:\/\/\S+/)?.[0] }))),
+      ...app.flatMap((r) => r.evidenceSources.map((source) => ({ ...source, sourceType: /banglapedia/i.test(source.sourceOrganization) ? 'ENCYCLOPEDIA' as const : source.sourceType, url: source.url ?? source.citationText.match(/https?:\/\/\S+/)?.[0] }))),
     ].map((source, index) => ({ ...source, id: `${id}-source-${index + 1}`, martyrId: id }))
     const district = address?.district ?? toBengaliDistrict(known(app[0]?.district))
     records.push({
@@ -183,6 +205,7 @@ export function buildRegistry(input: {
       altNames: alternativeSpellings,
       placeKind: address ? 'address' : 'reported',
       fatherName, motherName,
+      occupation: first(gazette.map((r) => r.original['পেশা']?.replace(/\s+/g, ' '))),
       district: district ?? '',
       upazila: (address ? address.upazila : known(app[0]?.upazila)) ?? '',
       village: (address ? address.village : known(app[0]?.village)) || undefined,
@@ -196,7 +219,7 @@ export function buildRegistry(input: {
       createdAt: input.generatedAt,
     })
 
-    for (const item of members) entries.push(toEntry(item, id))
+    for (const item of members) entries.push({ ...toEntry(item, id), ...input.checked?.has(item.key) && { humanChecked: true } })
   }
   return { identities, records, entries, candidates }
 }
@@ -243,7 +266,7 @@ export function counts(registry: Registry) {
 }
 
 export function toDataset(registry: Registry, documents: PilotDataset['documents'], generatedAt: string, synthetic = false): PilotDataset {
-  return { synthetic, generatedAt, documents, records: registry.records, entries: registry.entries, candidates: registry.candidates, counts: counts(registry), limitations: LIMITATIONS }
+  return { synthetic, reusePermitted: false, unregistered: { records: 0, matches: [] }, generatedAt, documents, records: registry.records, entries: registry.entries, candidates: registry.candidates, counts: counts(registry), limitations: LIMITATIONS }
 }
 
 const LIMITATIONS = [
@@ -254,3 +277,12 @@ const LIMITATIONS = [
   'For draft-only individuals the district and place are what the draft names, usually where the death happened, not a home address.',
   'These counts describe this archive’s entries. They are not the number of people killed in 1971.',
 ]
+
+/** Compares drafts with extracted records left out of the registry. Nothing is added or merged. */
+export function unregisteredMatches(drafts: MartyrRecord[], records: HistoricalRecord[]): PilotDataset['unregistered'] {
+  const matches = drafts.flatMap((draft) => records.flatMap((record) => {
+    const signal = nameSignal(draft.nameBn, record.nameBn ?? '')
+    return signal ? [{ appKey: `app:${draft.id}`, label: `Gazette entry ${gazetteNumber(record)}`, nameBn: record.nameBn ?? '', signal }] : []
+  }))
+  return { records: records.length, matches }
+}

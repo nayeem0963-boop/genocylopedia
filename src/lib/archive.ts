@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { BANGLADESH_EVENT_ID, mockMartyrs } from '../data/mockData'
-import { isHistoricalPreview, loadPreviewRecords } from './historicalPreview'
+import { isHistoricalPreview, loadPilotDataset, loadPresentations } from './historicalPreview'
+import { publicRecords, toPublicRecord, type Presentation } from './publication'
+import { publishedRecords } from './publishedRecords'
+import { useOwnerReview } from './useOwnerReview'
+import { useShowProposed } from './stagingView'
+import type { PilotDataset } from '../types/pilot'
 import { isMockMode, supabase } from './supabase'
 import type { AuditLog, EvidenceSource, MartyrRecord, VerificationStatus, VictimCategory } from '../types/archive'
 
@@ -123,32 +128,48 @@ async function fetchSupabaseRecords(): Promise<MartyrRecord[]> {
   })
 }
 
+/** What the public pages show. Published records replace demonstration data entirely. */
 export function useArchiveRecords() {
-  // The historical preview shows only collected records: no demo, browser or Supabase data.
-  const useLocalDemo = isMockMode && !isHistoricalPreview
-  const [records, setRecords] = useState<MartyrRecord[]>(() => useLocalDemo ? getMartyrRecords() : [])
-  const [loading, setLoading] = useState(!useLocalDemo)
+  // In private review the public pages are a staging copy: genuine records only, and only approved ones.
+  const hasPublished = publishedRecords.length > 0
+  const useLocalDemo = isMockMode && !isHistoricalPreview && !hasPublished
+  const [remote, setRecords] = useState<MartyrRecord[]>(() => useLocalDemo ? getMartyrRecords() : [])
+  const [staging, setStaging] = useState<{ dataset: PilotDataset; presentations: Presentation[] } | null>(null)
+  const [loading, setLoading] = useState(isHistoricalPreview || (!useLocalDemo && !hasPublished))
   const [error, setError] = useState('')
+  const { review } = useOwnerReview()
+  const showProposed = useShowProposed()
 
   useEffect(() => {
-    if (useLocalDemo) return
+    if (useLocalDemo || (hasPublished && !isHistoricalPreview)) return
     let active = true
-    const request = isHistoricalPreview ? loadPreviewRecords() : fetchSupabaseRecords()
+    const request = isHistoricalPreview
+      ? Promise.all([loadPilotDataset(), loadPresentations()]).then(([dataset, presentations]) => { if (active) setStaging({ dataset, presentations }) })
+      : fetchSupabaseRecords().then((items) => { if (active) setRecords(items) })
     request
-      .then((items) => {
-        if (active) setRecords(items)
-      })
       .catch((cause: unknown) => {
         console.error('Unable to load archive records.', cause)
         if (active) setError(isHistoricalPreview
-          ? 'The local preview file could not be loaded. Run "npm run historical -- registry" again.'
+          ? 'The local review data could not be loaded. Run "npm run historical -- registry" again.'
           : 'The archive could not be loaded from Supabase. Check the project connection and read policies.')
       })
       .finally(() => {
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [useLocalDemo])
+  }, [useLocalDemo, hasPublished])
+
+  let records = hasPublished ? publishedRecords : remote
+  if (isHistoricalPreview) {
+    records = []
+    if (staging) {
+      const approved = publicRecords(staging.dataset, review, staging.presentations)
+      const done = new Set(approved.map((record) => record.id))
+      records = showProposed
+        ? [...approved, ...staging.presentations.filter((item) => !done.has(item.identityId)).map((item) => toPublicRecord(item))]
+        : approved
+    }
+  }
 
   return { records, loading, error }
 }

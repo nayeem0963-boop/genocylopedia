@@ -5,6 +5,7 @@ import MartyrCard from '../components/MartyrCard'
 import { useArchiveRecords } from '../lib/archive'
 import { mockEvents } from '../data/mockData'
 import { isHistoricalPreview } from '../lib/historicalPreview'
+import { publishedRecords } from '../lib/publishedRecords'
 import { isMockMode } from '../lib/supabase'
 
 function HomePage() {
@@ -17,6 +18,8 @@ function HomePage() {
     pending: records.filter((record) => record.verificationStatus === 'PENDING').length,
   }
   const featured = mockEvents[0]
+  // Genuine records: published ones, or the private staging copy of the public archive.
+  const genuine = isHistoricalPreview || publishedRecords.length > 0
   const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     navigate(`/events/bangladesh-1971?search=${encodeURIComponent(query)}`)
@@ -48,7 +51,7 @@ function HomePage() {
               <div className="hero-river" />
               <div className="hero-visual-label"><span>01 / 1971</span><span>Bangladesh</span></div>
             </div>
-            <div className="hero-visual-caption"><span className="caption-dot" /> Records are reviewed by people, not reduced to numbers.</div>
+            <div className="hero-visual-caption"><span className="caption-dot" /> {genuine ? 'Every record shown is tied to its sources.' : 'People are not reduced to numbers.'}</div>
           </div>
         </div>
       </section>
@@ -57,12 +60,13 @@ function HomePage() {
         <div className="overview-intro">
           <span className="eyebrow">The work so far</span>
           <h2>Careful records.<br />Transparent process.</h2>
-          <p>Each submission is checked against documented evidence and reviewed in stages. Counts reflect the current archive, not a claim about total lives lost.</p>
+          <p>Records are compared with their sources, then verified by the archive owner. Independent community review is not yet in place. Counts reflect the current archive, not a claim about total lives lost.</p>
+          {genuine && <p><strong>These count records in this archive, not people killed.</strong></p>}
           <Link className="text-link" to="/methodology">Read our methodology <ArrowRight size={14} /></Link>
         </div>
         <div className="count-grid">
-          <div className="count-card count-verified"><div><CheckCircle2 size={18} /><span>Verified</span></div><strong>{loading ? '—' : counts.verified.toLocaleString()}</strong><small>Passed all review stages</small></div>
-          <div className="count-card count-review"><div><UsersRound size={18} /><span>In review</span></div><strong>{loading ? '—' : counts.review.toLocaleString()}</strong><small>Being assessed by reviewers</small></div>
+          <div className="count-card count-verified"><div><CheckCircle2 size={18} /><span>Verified</span></div><strong>{loading ? '—' : counts.verified.toLocaleString()}</strong><small>{genuine ? 'Checked and approved by the archive owner' : 'Checked against sources'}</small></div>
+          <div className="count-card count-review"><div><UsersRound size={18} /><span>In review</span></div><strong>{loading ? '—' : counts.review.toLocaleString()}</strong><small>Under review</small></div>
           <div className="count-card count-pending"><div><FilePlus2 size={18} /><span>Pending</span></div><strong>{loading ? '—' : counts.pending.toLocaleString()}</strong><small>Awaiting an initial review</small></div>
         </div>
       </section>
@@ -80,17 +84,17 @@ function HomePage() {
               <div className="featured-kicker"><span className="live-dot" /> ACTIVE EVENT <span>·</span> SOUTH ASIA</div>
               <h3>{featured.name}</h3>
               <p>{featured.summary}</p>
-              <div className="featured-meta"><span><BookOpen size={15} /> Individual records with cited sources</span><span><ShieldCheck size={15} /> Community review in progress</span></div>
+              <div className="featured-meta"><span><BookOpen size={15} /> Individual records with cited sources</span><span><ShieldCheck size={15} /> {genuine ? 'No community review yet' : 'Community review not yet open'}</span></div>
               <Link className="btn btn-primary" to="/events/bangladesh-1971">Explore Bangladesh 1971 <ArrowRight size={15} /></Link>
             </div>
-            <div className="featured-event-number"><strong>{loading ? '—' : records.length.toLocaleString()}</strong><span>{isHistoricalPreview ? 'unreviewed preview' : isMockMode ? 'illustrative demo' : 'public archive'}<br />records shown</span></div>
+            <div className="featured-event-number"><strong>{loading ? '—' : records.length.toLocaleString()}</strong><span>{isHistoricalPreview ? 'staging' : genuine || !isMockMode ? 'public archive' : 'illustrative demo'}<br />records shown</span></div>
           </div>
         </div>
       </section>
 
       <section className="container sample-record-section">
         <div className="section-heading">
-          <div><span className="eyebrow">From the archive</span><h2>Records in different stages</h2><p>{isHistoricalPreview ? 'Extracted from cited sources and awaiting editorial review.' : isMockMode ? 'All names below are placeholders used to demonstrate the archive.' : 'Recent public records with cited source details.'}</p></div>
+          <div><span className="eyebrow">From the archive</span><h2>Records in different stages</h2><p>{genuine ? (records.length ? 'Records with their cited sources.' : 'No record has been approved yet.') : isMockMode ? 'All names below are placeholders used to demonstrate the archive.' : 'Recent public records with cited source details.'}</p></div>
           <Link to="/events/bangladesh-1971" className="text-link">Browse all records <ArrowRight size={14} /></Link>
         </div>
         <div className="record-grid">
