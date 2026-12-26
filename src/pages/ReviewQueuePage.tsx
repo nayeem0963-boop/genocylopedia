@@ -37,7 +37,7 @@ function ReviewQueuePage() {
   return (
     <div className="container review-page">
       <div className="breadcrumb"><Link to="/">Archive</Link><span>/</span><span>Verify queue</span></div>
-      <div className="review-heading"><div><span className="eyebrow">Community review</span><h1 className="page-title">Verify queue</h1><p className="lead">Assess the evidence, not just the entry. Every decision needs a written rationale and becomes part of the record history.</p></div><div className="review-queue-count"><strong>{loading ? '—' : records.length}</strong><span>awaiting review</span></div></div>
+      <div className="review-heading"><div><span className="eyebrow">Review · community review is not yet open</span><h1 className="page-title">Verify queue</h1><p className="lead">Assess the evidence, not just the entry. Every decision needs a written rationale and becomes part of the record history.</p></div><div className="review-queue-count"><strong>{loading ? '—' : records.length}</strong><span>awaiting review</span></div></div>
       <div className="review-guidance"><ShieldCheck size={18} /><p><strong>Review with care.</strong> Check the citation, identity details, and possible duplicate records. Choose “Needs more info” when evidence is insufficient; do not infer missing facts.</p><Link to="/methodology">Review standards <ArrowRight size={14} /></Link></div>
       {error && <div className="data-error" role="alert">{error}</div>}
       <div className="queue-list">

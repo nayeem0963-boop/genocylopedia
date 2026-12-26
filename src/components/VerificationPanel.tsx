@@ -16,12 +16,12 @@ function VerificationPanel({ dataset, identityId, presentation }: { dataset: Pil
   const approval = review.approvals[identityId]
   const approved = approvalCovers(approval, keys) && approval?.fingerprint === print
   const canVerify = ticked.length === CHECKLIST.length && !missing.some((item) => item.includes('gazette entr') || item.includes('duplicate') || item.includes('disputes'))
-  const canApprove = verified && missing.every((item) => item.startsWith('not approved'))
+  const canApprove = verified && missing.every((item) => item.startsWith('Press “Approve'))
 
   return (
     <section className="detail-section">
       <span className="eyebrow">Verification and publication</span>
-      <h2>{missing.length === 0 ? 'Ready: approved by you' : 'Not publishable yet'}</h2>
+      <h2>{missing.length === 0 ? 'Ready: approved by you' : 'Still to do before this can be published'}</h2>
       {missing.length > 0 && <ul>{missing.map((item) => <li key={item}>{item}</li>)}</ul>}
       {presentation && <>
         <fieldset className="checklist"><legend>Verification checklist</legend>

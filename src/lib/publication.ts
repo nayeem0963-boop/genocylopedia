@@ -23,24 +23,29 @@ export interface Presentation {
   birthDate?: string
   deathDate?: string
   account: string
-  citations: { title: string; organization: string; type: 'GOVERNMENT' | 'OTHER'; url: string; text: string; accessedOn: string; page?: string }[]
+  /** Only a calendar date a cited source states, with what happened on it. */
+  incidentDate?: string
+  incidentDateLabel?: string
+  citations: { title: string; organization: string; type: 'GOVERNMENT' | 'ENCYCLOPEDIA' | 'OTHER'; url: string; text: string; accessedOn: string; page?: string }[]
   /** Points where the sources differ or are silent. */
   differences: string[]
   duplicateAssessment: string
+  /** Field-by-field comparison with the sources, shown to the reviewer only. */
+  sheet?: { field: string; proposed: string; original: string; source: string; result: string; judgment?: string }[]
   /** Image of the gazette page, shown to the reviewer only. */
   pageImage?: string
 }
 
 export const CHECKLIST = [
-  ['name', 'The Bengali name is as printed in the gazette'],
-  ['gazette', 'Parents, address and occupation match the gazette page'],
-  ['account', 'Every biographical statement is supported by the cited article'],
-  ['differences', 'I have considered where the sources differ'],
-  ['duplicates', 'I agree with the duplicate assessment'],
+  ['name', 'The Bengali name is spelled as the gazette prints it'],
+  ['gazette', 'Parents, address and profession are the same as on the gazette page'],
+  ['account', 'The article says everything the account and dates say'],
+  ['differences', 'I have read the points marked “your judgment” and accept them'],
+  ['duplicates', 'I agree these source entries are one person'],
 ] as const
 
 /** Changes whenever anything that would be published changes. */
-export function fingerprint({ pageImage: _image, ...presentation }: Presentation): string {
+export function fingerprint({ pageImage: _image, sheet: _sheet, ...presentation }: Presentation): string {
   let hash = 0x811c9dc5
   for (const char of JSON.stringify(presentation)) hash = Math.imul(hash ^ char.codePointAt(0)!, 0x01000193) >>> 0
   return hash.toString(16)
@@ -49,8 +54,8 @@ export function fingerprint({ pageImage: _image, ...presentation }: Presentation
 export function blockers(dataset: PilotDataset, review: OwnerReview, identityId: string, presentation?: Presentation): string[] {
   const entries = dataset.entries.filter((entry) => entry.identityId === identityId)
   const keys = entries.map((entry) => entry.key)
-  if (!presentation) return ['no public presentation has been prepared from the sources']
-  if (!approvalCovers({ at: '', sourceKeys: presentation.sourceKeys }, keys)) return ['the source entries changed since the presentation was prepared']
+  if (!presentation) return ['No public version of this record has been prepared yet']
+  if (!approvalCovers({ at: '', sourceKeys: presentation.sourceKeys }, keys)) return ['The source entries changed after this version was prepared']
   const print = fingerprint(presentation)
   const unchecked = presentation.checkKeys.filter((key) => !entries.find((entry) => entry.key === key)?.humanChecked && review.checks[key]?.status !== 'matches').length
   const undecided = dataset.candidates.filter((pair) => {
@@ -63,12 +68,12 @@ export function blockers(dataset: PilotDataset, review: OwnerReview, identityId:
   const verification = review.verifications[identityId]
   const approval = review.approvals[identityId]
   return [
-    unchecked > 0 && `${unchecked} gazette entr${unchecked === 1 ? 'y' : 'ies'} not yet compared with the source page`,
-    undecided > 0 && `${undecided} possible duplicate(s) undecided`,
-    dataset.records.find((record) => record.id === identityId)?.verificationStatus === 'DISPUTED' && 'a source disputes this record',
-    !(verification?.verifiedAt && verification.fingerprint === print) && 'not marked as verified by you',
-    !(dataset.reusePermitted || review.reuse) && 'permission to publish from these sources is not confirmed',
-    !(approvalCovers(approval, keys) && approval?.fingerprint === print) && 'not approved for publication by you',
+    unchecked > 0 && `Press “The gazette row matches” (${unchecked} gazette entr${unchecked === 1 ? 'y' : 'ies'} left)`,
+    undecided > 0 && `${undecided} possible duplicate(s) still to decide`,
+    dataset.records.find((record) => record.id === identityId)?.verificationStatus === 'DISPUTED' && 'A source disputes this record',
+    !(verification?.verifiedAt && verification.fingerprint === print) && 'Tick every box, then press “Mark as verified”',
+    !(dataset.reusePermitted || review.reuse) && 'Confirm at the top of this page that you may publish from these sources',
+    !(approvalCovers(approval, keys) && approval?.fingerprint === print) && 'Press “Approve for publication”',
   ].filter((blocker): blocker is string => Boolean(blocker))
 }
 
@@ -81,6 +86,7 @@ export function toPublicRecord(presentation: Presentation, decided?: { verifiedA
     fatherName: presentation.fatherName, motherName: presentation.motherName,
     village: presentation.village, upazila: presentation.upazila ?? '', district: presentation.district, placeKind: 'address',
     birthDate: presentation.birthDate, deathDate: presentation.deathDate,
+    occupation: presentation.occupation, incidentDate: presentation.incidentDate, incidentDateLabel: presentation.incidentDateLabel,
     categories: ['MARTYRED_INTELLECTUAL'],
     incidentDescription: presentation.account,
     verificationStatus: decided ? 'VERIFIED' : 'PENDING',

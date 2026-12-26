@@ -11,6 +11,7 @@ export type EvidenceType =
   | 'NEWS'
   | 'ORAL_HISTORY'
   | 'BOOK'
+  | 'ENCYCLOPEDIA'
   | 'OTHER'
 
 export type VictimCategory =
@@ -84,6 +85,10 @@ export interface MartyrRecord {
   gazetteRef?: GazetteReference
   /** Who checked the record, in words, when the status badge alone would overstate it. */
   verificationNote?: string
+  /** Profession as the gazette records it. */
+  occupation?: string
+  /** What happened on incidentDate, e.g. "Date of arrest". */
+  incidentDateLabel?: string
   verificationStatus: VerificationStatus
   evidenceSources: EvidenceSource[]
   auditLogs: AuditLog[]

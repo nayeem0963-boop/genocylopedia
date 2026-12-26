@@ -51,7 +51,7 @@ function EventHubPage() {
         <div className="event-title-copy">
           <span className="eyebrow"><span className="live-dot" /> ACTIVE EVENT · SOUTH ASIA</span>
           <h1 className="page-title">Bangladesh Liberation War</h1>
-          <p className="lead">{genuine ? 'Records tied to their cited sources. Each states who has checked it.' : 'An evidence-based, community-reviewed archive of people affected in 1971. Every entry is a work in progress until its sources and details have been carefully assessed.'}</p>
+          <p className="lead">{genuine ? 'Records tied to their cited sources. Each states who has checked it.' : 'An evidence-based archive of people affected in 1971. Every entry is a work in progress until its sources and details have been carefully assessed.'}</p>
         </div>
         <div className="event-date-card"><span>DOCUMENTING</span><strong>1971</strong><small>Bangladesh</small></div>
       </section>

@@ -30,3 +30,12 @@ present in the bundle, unused).
 - The approval is kept in one browser until the decisions file is downloaded.
 - The five biography accounts were written by an AI session from the cited articles. No person has checked them.
 - Publishing is not connected to Supabase.
+
+## Editorial refinement (2026-12-26)
+The owner accepted the staging design; verification and approval are still pending.
+- Sources are headed "Sources and Evidence"; Banglapedia is typed as a secondary encyclopedia reference.
+- Profession is shown separately, as the gazette records it. Incident dates appear only where a cited source states
+  a calendar date, labelled with what happened (arrest, shooting, death).
+- Methodology and home page text describe the current process; no community review is claimed.
+- Each of the five records has a field-by-field sheet (in the private review app and `verification-sheets.html`).
+  The comparison was a second reading by the AI session that prepared them, not independent verification.

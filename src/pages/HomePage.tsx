@@ -51,7 +51,7 @@ function HomePage() {
               <div className="hero-river" />
               <div className="hero-visual-label"><span>01 / 1971</span><span>Bangladesh</span></div>
             </div>
-            <div className="hero-visual-caption"><span className="caption-dot" /> {genuine ? 'Every record shown is tied to its sources.' : 'Records are reviewed by people, not reduced to numbers.'}</div>
+            <div className="hero-visual-caption"><span className="caption-dot" /> {genuine ? 'Every record shown is tied to its sources.' : 'People are not reduced to numbers.'}</div>
           </div>
         </div>
       </section>
@@ -60,13 +60,13 @@ function HomePage() {
         <div className="overview-intro">
           <span className="eyebrow">The work so far</span>
           <h2>Careful records.<br />Transparent process.</h2>
-          <p>Each submission is checked against documented evidence and reviewed in stages. Counts reflect the current archive, not a claim about total lives lost.</p>
+          <p>Records are compared with their sources, then verified by the archive owner. Independent community review is not yet in place. Counts reflect the current archive, not a claim about total lives lost.</p>
           {genuine && <p><strong>These count records in this archive, not people killed.</strong></p>}
           <Link className="text-link" to="/methodology">Read our methodology <ArrowRight size={14} /></Link>
         </div>
         <div className="count-grid">
-          <div className="count-card count-verified"><div><CheckCircle2 size={18} /><span>Verified</span></div><strong>{loading ? '—' : counts.verified.toLocaleString()}</strong><small>{genuine ? 'Checked and approved by the archive owner' : 'Passed all review stages'}</small></div>
-          <div className="count-card count-review"><div><UsersRound size={18} /><span>In review</span></div><strong>{loading ? '—' : counts.review.toLocaleString()}</strong><small>Being assessed by reviewers</small></div>
+          <div className="count-card count-verified"><div><CheckCircle2 size={18} /><span>Verified</span></div><strong>{loading ? '—' : counts.verified.toLocaleString()}</strong><small>{genuine ? 'Checked and approved by the archive owner' : 'Checked against sources'}</small></div>
+          <div className="count-card count-review"><div><UsersRound size={18} /><span>In review</span></div><strong>{loading ? '—' : counts.review.toLocaleString()}</strong><small>Under review</small></div>
           <div className="count-card count-pending"><div><FilePlus2 size={18} /><span>Pending</span></div><strong>{loading ? '—' : counts.pending.toLocaleString()}</strong><small>Awaiting an initial review</small></div>
         </div>
       </section>
@@ -84,7 +84,7 @@ function HomePage() {
               <div className="featured-kicker"><span className="live-dot" /> ACTIVE EVENT <span>·</span> SOUTH ASIA</div>
               <h3>{featured.name}</h3>
               <p>{featured.summary}</p>
-              <div className="featured-meta"><span><BookOpen size={15} /> Individual records with cited sources</span><span><ShieldCheck size={15} /> {genuine ? 'No community review yet' : 'Community review in progress'}</span></div>
+              <div className="featured-meta"><span><BookOpen size={15} /> Individual records with cited sources</span><span><ShieldCheck size={15} /> {genuine ? 'No community review yet' : 'Community review not yet open'}</span></div>
               <Link className="btn btn-primary" to="/events/bangladesh-1971">Explore Bangladesh 1971 <ArrowRight size={15} /></Link>
             </div>
             <div className="featured-event-number"><strong>{loading ? '—' : records.length.toLocaleString()}</strong><span>{isHistoricalPreview ? 'staging' : genuine || !isMockMode ? 'public archive' : 'illustrative demo'}<br />records shown</span></div>

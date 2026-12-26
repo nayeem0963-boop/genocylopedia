@@ -197,7 +197,7 @@ export function buildRegistry(input: {
     const gazetteRecords = toAppRecords(gazette, input.generatedAt)
     const evidence = [
       ...gazetteRecords.flatMap((r) => r.evidenceSources),
-      ...app.flatMap((r) => r.evidenceSources.map((source) => ({ ...source, url: source.url ?? source.citationText.match(/https?:\/\/\S+/)?.[0] }))),
+      ...app.flatMap((r) => r.evidenceSources.map((source) => ({ ...source, sourceType: /banglapedia/i.test(source.sourceOrganization) ? 'ENCYCLOPEDIA' as const : source.sourceType, url: source.url ?? source.citationText.match(/https?:\/\/\S+/)?.[0] }))),
     ].map((source, index) => ({ ...source, id: `${id}-source-${index + 1}`, martyrId: id }))
     const district = address?.district ?? toBengaliDistrict(known(app[0]?.district))
     records.push({
@@ -205,6 +205,7 @@ export function buildRegistry(input: {
       altNames: alternativeSpellings,
       placeKind: address ? 'address' : 'reported',
       fatherName, motherName,
+      occupation: first(gazette.map((r) => r.original['পেশা']?.replace(/\s+/g, ' '))),
       district: district ?? '',
       upazila: (address ? address.upazila : known(app[0]?.upazila)) ?? '',
       village: (address ? address.village : known(app[0]?.village)) || undefined,

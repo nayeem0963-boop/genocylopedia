@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import VerificationPanel from '../components/VerificationPanel'
+import VerificationSheet from '../components/VerificationSheet'
 import EntryCheck from '../components/EntryCheck'
 import ReviewFile from '../components/ReviewFile'
-import { publicRecords } from '../lib/publication'
+import { blockers, fingerprint, publicRecords } from '../lib/publication'
 import { setShowProposed, useShowProposed } from '../lib/stagingView'
 import { useOwnerReview } from '../lib/useOwnerReview'
 import { usePilotDataset } from '../lib/usePilotDataset'
@@ -20,45 +21,42 @@ function FirstFivePage() {
       <span className="eyebrow">First publication candidates</span>
       <h1 className="page-title">Five records for your review</h1>
       <p className="lead">{publicRecords(dataset, review, presentations).length} of {presentations.length} are verified and approved. Nothing is published.</p>
-      <ol>
-        <li>For each record, compare the gazette row and the cited article, then press “Matches the source”.</li>
-        <li>Work through the checklist and mark it verified.</li>
-        <li>Confirm below that you may publish from these sources.</li>
-        <li>Approve, then download your decisions and send the file back.</li>
-      </ol>
-      <label className="checklist"><input type="checkbox" checked={Boolean(review.reuse)} onChange={() => update((next) => { next.reuse = next.reuse ? null : { at: new Date().toISOString() } })} /> I am the archive owner and confirm that I may publish these facts from the gazette and the cited articles.</label>
+      <section className="panel guide">
+        <h2>How to do this</h2>
+        <p><strong>Clicking here never publishes anything.</strong> It records your decisions in this browser only.</p>
+        <ol>
+          <li><strong>Once:</strong> read the permission statement below and tick it only if it is true.</li>
+          <li><strong>Read the sheet</strong> for one person. Open the gazette page picture and the article link and compare.</li>
+          <li>If the gazette row is right, press <strong>The gazette row matches</strong>. If not, press <strong>Needs correction</strong> and tell us what is wrong.</li>
+          <li><strong>Tick the five boxes</strong> that you agree with, then press <strong>Mark as verified</strong>.</li>
+          <li>If you want this person on the public site, press <strong>Approve for publication</strong>. If not, leave it.</li>
+          <li><strong>When finished:</strong> press <strong>Download decisions</strong> and send us the file <code>owner-review.json</code>. You may stop at any point and send it.</li>
+        </ol>
+        <p>Not sure about something? Leave that box unticked and write to us. Changing a box removes your approval, so approve last.</p>
+      </section>
+      <label className="checklist"><input type="checkbox" checked={Boolean(review.reuse)} onChange={() => update((next) => { next.reuse = next.reuse ? null : { at: new Date().toISOString() } })} /> Permission: I am the archive owner and confirm that I may publish these facts from the gazette and the cited articles.</label>
       <label className="checklist"><input type="checkbox" checked={showProposed} onChange={() => setShowProposed(!showProposed)} /> Preview the proposals on the public pages (home, event page, search) before approving</label>
       <p><Link className="text-link" to="/">Home page</Link> · <Link className="text-link" to="/events/bangladesh-1971">Event page</Link></p>
-      <ReviewFile />
-      {presentations.map((item) => {
+      {presentations.map((item, position) => {
         const entries = dataset.entries.filter((entry) => item.sourceKeys.includes(entry.key))
         return <article className="pilot-section" key={item.identityId}>
-          <h2><span lang="bn">{item.nameBn}</span> · {item.nameEn}</h2>
-          <div className="pair-columns">
-            <dl>
-              {([['Occupation (gazette)', item.occupation], ['Father', item.fatherName], ['Mother', item.motherName], ['Village', item.village], ['Upazila', item.upazila], ['District', item.district], ['Born', item.birthDate], ['Died', item.deathDate]] as const).map(([label, value]) => <div key={label}><dt>{label}</dt><dd lang="bn">{value || 'Unavailable'}</dd></div>)}
-            </dl>
-            <div>
-              <h3>Proposed public account</h3>
-              <p>{item.account}</p>
-              <h3>Sources</h3>
-              <ul>{item.citations.map((source) => <li key={source.url}><a className="text-link" href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a><br />{source.text}</li>)}</ul>
-              <h3>Where the sources differ or are silent</h3>
-              <ul>{item.differences.map((difference) => <li key={difference}>{difference}</li>)}</ul>
-              <h3>Duplicate assessment</h3>
-              <p>{item.duplicateAssessment}</p>
-              <p><Link className="text-link" to={`/records/${item.identityId}`} onClick={() => setShowProposed(true)}>See the proposed public page</Link> · <Link className="text-link" to={`/historical/records/${item.identityId}`}>All source entries</Link></p>
-            </div>
-          </div>
+          <h2>{position + 1}. <span lang="bn">{item.nameBn}</span> · {item.nameEn}</h2>
+          <p><strong>{blockers(dataset, review, item.identityId, item).length === 0 ? 'Done: approved by you' : review.verifications[item.identityId]?.verifiedAt && review.verifications[item.identityId].fingerprint === fingerprint(item) ? 'Verified, not yet approved' : 'Not yet verified'}</strong></p>
+          <VerificationSheet rows={item.sheet ?? []} />
+          <h3>Public account</h3>
+          <p>{item.account}</p>
+          <ul>{item.citations.map((source) => <li key={source.url}><a className="text-link" href={source.url} target="_blank" rel="noreferrer">Open: {source.title} ↗</a></li>)}</ul>
+          <p>{item.duplicateAssessment}</p>
+          <p><Link className="text-link" to={`/records/${item.identityId}`} onClick={() => setShowProposed(true)}>See how the public page would look</Link> · <Link className="text-link" to={`/historical/records/${item.identityId}`}>All source entries</Link></p>
           {entries.filter((entry) => item.checkKeys.includes(entry.key)).map((entry) => <div key={entry.key}>
-            <h3>{entry.label}, page {entry.page}: extracted text</h3>
-            <div className="pilot-table-wrap"><table className="pilot-table"><tbody>{entry.cells.map((cell) => <tr key={cell.heading}><th lang="bn">{cell.heading}</th><td lang="bn">{cell.text || 'Unavailable'}</td></tr>)}</tbody></table></div>
-            {item.pageImage && <details className="pair-review" open><summary>Gazette page {entry.page} as published (find serial {entry.entryNumber})</summary><img className="source-page" src={item.pageImage} alt={`Gazette page ${entry.page}`} /></details>}
-            <EntryCheck entryKey={entry.key} />
+            {item.pageImage && <details className="pair-review" open><summary>Gazette page picture: find row {entry.entryNumber} on page {entry.page}</summary><img className="source-page" src={item.pageImage} alt={`Gazette page ${entry.page}`} /></details>}
+            <EntryCheck entryKey={entry.key} matchLabel="The gazette row matches" />
           </div>)}
           <VerificationPanel dataset={dataset} identityId={item.identityId} presentation={item} />
         </article>
       })}
+      <h2>Finished?</h2>
+      <ReviewFile />
     </div>
   )
 }
