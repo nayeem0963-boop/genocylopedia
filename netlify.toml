@@ -1,10 +1,11 @@
-# Deploy previews and branch deploys show invented records only. Production builds are unchanged.
+# Pull request previews show the public site: a hosted build can only contain published records.
+# Branch deploys show invented records only.
 [build]
   command = "npm run build"
   publish = "dist"
 
 [context.deploy-preview]
-  command = "npm run build:synthetic"
+  command = "npm run build"
 
 [context.branch-deploy]
   command = "npm run build:synthetic"

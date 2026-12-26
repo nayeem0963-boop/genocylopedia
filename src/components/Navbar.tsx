@@ -1,12 +1,13 @@
 import { NavLink } from 'react-router-dom'
-import { Archive, Languages } from 'lucide-react'
+import { Archive } from 'lucide-react'
+import { communityFeaturesOpen } from '../lib/features'
 import { isRealPilot, reviewEnabled } from '../lib/historicalPreview'
 
 const links = [
   ...(isRealPilot ? [{ to: '/historical/first-five', label: 'First Five' }] : []),
   ...(reviewEnabled ? [{ to: '/historical', label: 'Historical Review' }] : []),
   { to: '/events/bangladesh-1971', label: 'Event Hub' },
-  { to: '/review', label: 'Verify Queue' },
+  ...(communityFeaturesOpen ? [{ to: '/review', label: 'Verify Queue' }] : []),
   { to: '/submit', label: 'Submit Record' },
   { to: '/methodology', label: 'Methodology' },
 ]
@@ -25,9 +26,6 @@ function Navbar() {
               {label}
             </NavLink>
           ))}
-          <button type="button" className="language-toggle" title="Bengali language support is coming soon" aria-label="Language: English. Bengali support coming soon">
-            <Languages size={16} /> EN <span className="language-divider">/</span> BN
-          </button>
         </nav>
       </div>
     </header>
