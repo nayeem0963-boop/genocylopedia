@@ -39,3 +39,7 @@ The owner accepted the staging design; verification and approval are still pendi
 - Methodology and home page text describe the current process; no community review is claimed.
 - Each of the five records has a field-by-field sheet (in the private review app and `verification-sheets.html`).
   The comparison was a second reading by the AI session that prepared them, not independent verification.
+
+## AI-assisted source check
+An outside AI tool's assessment can be recorded per presentation (`aiReviews`), with the version it saw. It is shown to
+the owner only. It never counts as verification or approval, is not part of the fingerprint, and is not published.

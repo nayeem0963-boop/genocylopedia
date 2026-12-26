@@ -4,7 +4,7 @@ import { applyOwnerReview, type RegistryDecision } from '../../scripts/historica
 import { syntheticDataset } from '../../scripts/historical-data/synthetic.ts'
 import { approvalCovers, emptyReview, parseReview, verdictPending } from '../../src/lib/ownerReview.ts'
 import { reconcile } from '../../src/lib/reconcile.ts'
-import { blockers, fingerprint, publicRecords, type Presentation } from '../../src/lib/publication.ts'
+import { toPublicRecord, blockers, fingerprint, publicRecords, type Presentation } from '../../src/lib/publication.ts'
 
 const decision: RegistryDecision = { a: 'gazette:1', b: 'gazette:2', class: 'confirmed', confidence: 'high', evidence: 'e', reasoning: 'r' }
 
@@ -78,4 +78,15 @@ test('the reconciliation adds up and unmatched datasets are not double counted',
   assert.equal(r.gazetteEntries + r.draftEntries, dataset.counts.sourceEntries)
   assert.equal(r.individuals, dataset.counts.identities)
   assert.equal(r.inBoth + r.gazetteOnly + r.draftOnly, r.individuals)
+})
+
+test('an AI-assisted check never verifies, approves or voids anything', () => {
+  const dataset = syntheticDataset()
+  const identityId = dataset.entries[0].identityId
+  const base: Presentation = { identityId, sourceKeys: [], checkKeys: [], nameBn: 'ক', nameEn: 'A', occupation: '', district: 'D', account: '', citations: [], differences: [], duplicateAssessment: '' }
+  const checked: Presentation = { ...base, aiReviews: [{ reviewer: 'AI', date: '2026-12-26', result: 'Pass', note: '', reviewedVersion: fingerprint(base) }] }
+  assert.equal(fingerprint(checked), fingerprint(base))
+  assert.deepEqual(blockers(dataset, emptyReview(), identityId, checked), blockers(dataset, emptyReview(), identityId, base))
+  assert.deepEqual(publicRecords(dataset, emptyReview(), [checked]), [])
+  assert.ok(!JSON.stringify(toPublicRecord(checked)).includes('AI-assisted') && !('aiReviews' in toPublicRecord(checked)))
 })

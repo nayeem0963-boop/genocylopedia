@@ -23,6 +23,8 @@ export interface Presentation {
   birthDate?: string
   deathDate?: string
   account: string
+  /** Where a source says the person was born; not the gazette's recorded address. */
+  birthPlace?: string
   /** Only a calendar date a cited source states, with what happened on it. */
   incidentDate?: string
   incidentDateLabel?: string
@@ -32,6 +34,8 @@ export interface Presentation {
   duplicateAssessment: string
   /** Field-by-field comparison with the sources, shown to the reviewer only. */
   sheet?: { field: string; proposed: string; original: string; source: string; result: string; judgment?: string }[]
+  /** Assessments by an AI tool. Informational only: they never count as verification or approval. */
+  aiReviews?: { reviewer: string; date: string; result: 'Pass' | 'Conditional pass'; note: string; reviewedVersion: string }[]
   /** Image of the gazette page, shown to the reviewer only. */
   pageImage?: string
 }
@@ -45,7 +49,7 @@ export const CHECKLIST = [
 ] as const
 
 /** Changes whenever anything that would be published changes. */
-export function fingerprint({ pageImage: _image, sheet: _sheet, ...presentation }: Presentation): string {
+export function fingerprint({ pageImage: _image, sheet: _sheet, aiReviews: _ai, ...presentation }: Presentation): string {
   let hash = 0x811c9dc5
   for (const char of JSON.stringify(presentation)) hash = Math.imul(hash ^ char.codePointAt(0)!, 0x01000193) >>> 0
   return hash.toString(16)
@@ -85,7 +89,7 @@ export function toPublicRecord(presentation: Presentation, decided?: { verifiedA
     nameEn: presentation.nameEn, nameBn: presentation.nameBn, altNames: presentation.altNames,
     fatherName: presentation.fatherName, motherName: presentation.motherName,
     village: presentation.village, upazila: presentation.upazila ?? '', district: presentation.district, placeKind: 'address',
-    birthDate: presentation.birthDate, deathDate: presentation.deathDate,
+    birthDate: presentation.birthDate, birthPlace: presentation.birthPlace, deathDate: presentation.deathDate,
     occupation: presentation.occupation, incidentDate: presentation.incidentDate, incidentDateLabel: presentation.incidentDateLabel,
     categories: ['MARTYRED_INTELLECTUAL'],
     incidentDescription: presentation.account,

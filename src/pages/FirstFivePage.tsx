@@ -42,6 +42,12 @@ function FirstFivePage() {
         return <article className="pilot-section" key={item.identityId}>
           <h2>{position + 1}. <span lang="bn">{item.nameBn}</span> · {item.nameEn}</h2>
           <p><strong>{blockers(dataset, review, item.identityId, item).length === 0 ? 'Done: approved by you' : review.verifications[item.identityId]?.verifiedAt && review.verifications[item.identityId].fingerprint === fingerprint(item) ? 'Verified, not yet approved' : 'Not yet verified'}</strong></p>
+          {item.aiReviews?.map((ai) => <aside className="panel guide" key={ai.reviewer + ai.date}>
+            <strong>AI-assisted source check: {ai.result}</strong> · {ai.reviewer}, {ai.date}
+            <p>{ai.note}</p>
+            {ai.reviewedVersion !== fingerprint(item) && <p>The record has been edited since this check. The edits have not been re-checked by that reviewer.</p>}
+            <p>This is not human verification and does not allow publication.</p>
+          </aside>)}
           <VerificationSheet rows={item.sheet ?? []} />
           <h3>Public account</h3>
           <p>{item.account}</p>
