@@ -120,3 +120,28 @@ export function addToPublished(published: MartyrRecord[], approved: MartyrRecord
   const ids = new Set(published.map((record) => record.id))
   return [...published, ...approved.filter((record) => !ids.has(record.id))]
 }
+
+const gazetteSerials = (record: MartyrRecord) => (record.evidenceSources ?? []).filter((source) => source.sourceType === 'GOVERNMENT').map((source) => `${source.url} ${source.title}`)
+const samePerson = (a: MartyrRecord, b: MartyrRecord) =>
+  gazetteSerials(a).some((serial) => gazetteSerials(b).includes(serial)) ||
+  (a.nameBn === b.nameBn && (a.fatherName ?? '') === (b.fatherName ?? ''))
+
+/**
+ * Adds one review cycle's approved records to the staged ones. Published and staged records are
+ * never changed; a new identifier for someone already there is held back for the owner.
+ */
+export function stageRecords(published: MartyrRecord[], staged: MartyrRecord[], approved: MartyrRecord[]) {
+  const next = [...staged]
+  const added: string[] = []
+  const present: string[] = []
+  const duplicates: { id: string; matches: string }[] = []
+  for (const record of approved) {
+    const known = [...published, ...next]
+    if (known.some((item) => item.id === record.id)) { present.push(record.id); continue }
+    const match = known.find((item) => samePerson(item, record))
+    if (match) { duplicates.push({ id: record.id, matches: match.id }); continue }
+    next.push(record)
+    added.push(record.id)
+  }
+  return { staged: next, added, present, duplicates }
+}

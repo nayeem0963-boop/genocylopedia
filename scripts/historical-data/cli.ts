@@ -1,6 +1,7 @@
+import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { appendFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
-import { basename, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import type { MartyrRecord } from '../../src/types/archive.ts'
@@ -12,7 +13,7 @@ import type { HistoricalRecord, Mapping, SourceEntry } from './lib/types.ts'
 import { mapTable } from './normalizers/map.ts'
 import { parseDocument } from './parsers/index.ts'
 import { validateRecords, validateRegistry } from './validators/index.ts'
-import { addToPublished, blockers, publicRecords, type Presentation } from '../../src/lib/publication.ts'
+import { addToPublished, blockers, publicRecords, stageRecords, type Presentation } from '../../src/lib/publication.ts'
 import type { PilotDataset } from '../../src/types/pilot.ts'
 import { emptyReview, parseReview } from '../../src/lib/ownerReview.ts'
 import { applyOwnerReview, buildRegistry, counts, markPublished, sourceItems, toDataset, unregisteredMatches, type RegistryDecision } from './registry/index.ts'
@@ -24,7 +25,8 @@ const USAGE = `Usage: npm run historical -- <command>
   build [--limit 100]                validate, de-duplicate, export and report
   import-records <mockData.ts>       take named records from a copy of the app's data file
   registry [--limit 100]             consolidate all datasets into the master registry
-  publish [--out <file>]             write the records you verified and approved to the public archive
+  stage [--decisions <file>]         add verified and approved records to the private staged dataset
+  publish --confirm "<phrase>"       production gate: write staged records to the public archive file
   import-plan --importer <uuid>      write import SQL (dry run); add --write for a real import`
 
 const { values, positionals } = parseArgs({
@@ -35,6 +37,8 @@ const { values, positionals } = parseArgs({
     importer: { type: 'string' },
     write: { type: 'boolean', default: false },
     out: { type: 'string' },
+    decisions: { type: 'string' },
+    confirm: { type: 'string' },
   },
 })
 
@@ -139,24 +143,47 @@ async function build() {
   console.log(`${staged.length} staged, ${records.length} in pilot, ${valid.length} valid, ${pairs.length} candidate duplicate pairs.`)
 }
 
-const presentationFiles = ['first-five.json', 'batch-2.json']
+const PUBLISH_PHRASE = 'PUBLISH STAGED RECORDS TO PRODUCTION'
 const publishedFile = () => join(root, 'src/data/published.json')
+/** Git-ignored: the repository is public, so committing staged records would expose them. */
+const stagedFile = () => join(root, 'data/historical/approved/staged-records.json')
 
-/** Adds newly approved individuals to what the public site shows. Published records are never changed. */
-async function publish() {
+/** What production holds: main's copy when there is one, whatever branch is checked out. */
+async function productionRecords(): Promise<MartyrRecord[]> {
+  try {
+    return JSON.parse(execFileSync('git', ['show', 'origin/main:src/data/published.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))
+  } catch {
+    return readJson<MartyrRecord[]>(publishedFile(), [])
+  }
+}
+
+/** Adds the newly verified and approved individuals to the private staged dataset. */
+async function stage() {
+  const names = (await readdir(review)).filter((name) => name === 'first-five.json' || /^batch-.*\.json$/.test(name)).sort()
+  const presentations = (await Promise.all(names.map((name) => readJson<Presentation[]>(join(review, name), [])))).flat()
   const dataset = await readJson<PilotDataset>(join(review, 'master-dataset.json'))
-  const presentations = (await Promise.all(presentationFiles.map((name) => readJson<Presentation[]>(join(review, name), [])))).flat()
-  const owner = parseReview(await readFile(join(review, 'owner-review.json'), 'utf8'))
-  const published = await readJson<MartyrRecord[]>(publishedFile(), [])
-  const records = addToPublished(published, publicRecords(dataset, owner, presentations))
+  const decisions = values.decisions ? resolve(root, values.decisions) : join(review, 'owner-review.json')
+  const owner = parseReview(await readFile(decisions, 'utf8'))
+  const published = await productionRecords()
+  const before = await readJson<MartyrRecord[]>(stagedFile(), [])
+  const result = stageRecords(published, before, publicRecords(dataset, owner, presentations))
+  await mkdir(dirname(stagedFile()), { recursive: true })
+  await writeFile(stagedFile(), `${JSON.stringify(result.staged, null, 2)}\n`)
+  const done = new Set([...published, ...result.staged].map((record) => record.id))
+  const pending = presentations.filter((item) => !done.has(item.identityId))
+  for (const item of pending) console.log(`Held back ${item.identityId}: ${blockers(dataset, owner, item.identityId, item).join('; ') || 'possible duplicate'}`)
+  for (const item of result.duplicates) console.log(`Possible duplicate ${item.id} of ${item.matches}: not staged`)
+  console.log(`Published ${published.length}; newly staged ${result.added.length}; staged in total ${result.staged.length}; proposed and pending ${pending.length}; duplicates held ${result.duplicates.length}.`)
+}
+
+/** The production gate: writes published plus staged records, only with the owner's exact instruction. */
+async function publish() {
+  if (values.confirm !== PUBLISH_PHRASE) throw new Error(`Publishing needs the owner's instruction: --confirm "${PUBLISH_PHRASE}"`)
+  const published = await productionRecords()
+  const records = addToPublished(published, await readJson<MartyrRecord[]>(stagedFile(), []))
   const out = resolve(root, values.out ?? 'src/data/published.json')
   await writeFile(out, `${JSON.stringify(records, null, 2)}\n`)
-  const live = new Set(published.map((record) => record.id))
-  for (const item of presentations.filter((item) => !live.has(item.identityId))) {
-    const missing = blockers(dataset, owner, item.identityId, item)
-    if (missing.length) console.log(`Excluded ${item.identityId}: ${missing.join('; ')}`)
-  }
-  console.log(`${published.length} already published (unchanged), ${records.length - published.length} added. Written to ${out}. Committing that file is what publishes them.`)
+  console.log(`${published.length} already published (unchanged), ${records.length - published.length} added. Written to ${out}.`)
 }
 
 async function registryBuild() {
@@ -212,6 +239,7 @@ try {
   else if (command === 'build') await build()
   else if (command === 'import-records' && argument) await importRecords(argument)
   else if (command === 'registry') await registryBuild()
+  else if (command === 'stage') await stage()
   else if (command === 'publish') await publish()
   else if (command === 'import-plan') await importPlan()
   else { console.error(USAGE); process.exitCode = 1 }

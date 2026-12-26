@@ -28,9 +28,9 @@ export async function loadPilotDataset(): Promise<PilotDataset> {
 /** Proposed public presentations of individuals. Real data, so only ever in the private modes. */
 export async function loadPresentations(): Promise<Presentation[]> {
   if ((import.meta.env.DEV && import.meta.env.MODE === 'historical') || import.meta.env.MODE === 'owner-review') {
-    const files = import.meta.glob<Presentation[]>('../../data/historical/review/batch-2.json', { import: 'default' })
-    const load = Object.values(files)[0]
-    if (load) return load()
+    const files = import.meta.glob<Presentation[]>('../../data/historical/review/batch-*.json', { import: 'default' })
+    const latest = Object.keys(files).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1)
+    if (latest) return files[latest]()
   }
   return []
 }

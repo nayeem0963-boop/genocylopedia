@@ -4,7 +4,7 @@ import { applyOwnerReview, type RegistryDecision } from '../../scripts/historica
 import { syntheticDataset } from '../../scripts/historical-data/synthetic.ts'
 import { approvalCovers, emptyReview, parseReview, verdictPending } from '../../src/lib/ownerReview.ts'
 import { reconcile } from '../../src/lib/reconcile.ts'
-import { addToPublished, toPublicRecord, blockers, fingerprint, publicRecords, type Presentation } from '../../src/lib/publication.ts'
+import { addToPublished, stageRecords, toPublicRecord, blockers, fingerprint, publicRecords, type Presentation } from '../../src/lib/publication.ts'
 
 const decision: RegistryDecision = { a: 'gazette:1', b: 'gazette:2', class: 'confirmed', confidence: 'high', evidence: 'e', reasoning: 'r' }
 
@@ -98,4 +98,14 @@ test('publishing only adds: published records are never dropped, replaced or dow
   const next = addToPublished(published, [record('A', 'changed'), record('B', 'new')])
   assert.deepEqual(next.map((item) => item.id), ['A', 'B'])
   assert.deepEqual(next[0], published[0])
+})
+
+test('staging accumulates across review cycles and holds duplicates back', () => {
+  const record = (id: string, nameBn: string) => toPublicRecord({ identityId: id, sourceKeys: [], checkKeys: [], nameBn, nameEn: id, occupation: '', district: 'D', account: '', citations: [], differences: [], duplicateAssessment: '' }, { verifiedAt: '2026-01-01', approvedAt: '2026-01-02' })
+  const first = stageRecords([record('A', 'ক')], [], [record('B', 'খ')])
+  const second = stageRecords([record('A', 'ক')], first.staged, [record('A', 'ক'), record('B', 'changed'), record('C', 'গ'), record('X', 'ক')])
+  assert.deepEqual(second.staged.map((item) => item.id), ['B', 'C'])
+  assert.deepEqual(second.staged[0], first.staged[0])
+  assert.deepEqual(second.duplicates, [{ id: 'X', matches: 'A' }])
+  assert.deepEqual(second.present, ['A', 'B'])
 })
