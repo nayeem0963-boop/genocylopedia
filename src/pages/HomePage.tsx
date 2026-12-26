@@ -48,7 +48,7 @@ function HomePage() {
               <div className="hero-river" />
               <div className="hero-visual-label"><span>01 / 1971</span><span>Bangladesh</span></div>
             </div>
-            <div className="hero-visual-caption"><span className="caption-dot" /> Records are reviewed by people, not reduced to numbers.</div>
+            <div className="hero-visual-caption"><span className="caption-dot" /> {isHistoricalPreview ? 'No record here has been reviewed by a person yet.' : 'Records are reviewed by people, not reduced to numbers.'}</div>
           </div>
         </div>
       </section>
@@ -58,6 +58,7 @@ function HomePage() {
           <span className="eyebrow">The work so far</span>
           <h2>Careful records.<br />Transparent process.</h2>
           <p>Each submission is checked against documented evidence and reviewed in stages. Counts reflect the current archive, not a claim about total lives lost.</p>
+          {isHistoricalPreview && <p><strong>Unverified review records, not published. {records.filter((record) => record.verificationStatus === 'DISPUTED').length} of them are disputed and are not in the cards shown. None of these are casualty totals.</strong></p>}
           <Link className="text-link" to="/methodology">Read our methodology <ArrowRight size={14} /></Link>
         </div>
         <div className="count-grid">
@@ -80,7 +81,7 @@ function HomePage() {
               <div className="featured-kicker"><span className="live-dot" /> ACTIVE EVENT <span>·</span> SOUTH ASIA</div>
               <h3>{featured.name}</h3>
               <p>{featured.summary}</p>
-              <div className="featured-meta"><span><BookOpen size={15} /> Individual records with cited sources</span><span><ShieldCheck size={15} /> Community review in progress</span></div>
+              <div className="featured-meta"><span><BookOpen size={15} /> Individual records with cited sources</span><span><ShieldCheck size={15} /> {isHistoricalPreview ? 'Not yet reviewed' : 'Community review in progress'}</span></div>
               <Link className="btn btn-primary" to="/events/bangladesh-1971">Explore Bangladesh 1971 <ArrowRight size={15} /></Link>
             </div>
             <div className="featured-event-number"><strong>{loading ? '—' : records.length.toLocaleString()}</strong><span>{isHistoricalPreview ? 'unreviewed preview' : isMockMode ? 'illustrative demo' : 'public archive'}<br />records shown</span></div>

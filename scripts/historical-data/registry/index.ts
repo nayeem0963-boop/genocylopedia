@@ -7,6 +7,7 @@ import type { PilotDataset, PilotEntry, RegistryCandidate, RegistryIdentity } fr
 import { toAppRecords } from '../exporters/index.ts'
 import type { HistoricalRecord } from '../lib/types.ts'
 import { matchKey } from '../normalizers/bengali.ts'
+import type { OwnerReview } from '../../../src/lib/ownerReview.ts'
 import { toBengaliDistrict } from './districts.ts'
 
 export type CandidateClass = 'confirmed' | 'owner_provisional' | 'probable' | 'possible' | 'distinct' | 'insufficient'
@@ -111,7 +112,28 @@ export interface Registry {
   candidates: RegistryCandidate[]
 }
 
+/** Lays the owner's review over the recorded decisions and the source entries. */
+export function applyOwnerReview(review: OwnerReview, items: { key: string }[], decisions: RegistryDecision[]) {
+  const known = new Set(items.map((item) => item.key))
+  const verdicts = Object.values(review.pairs).filter(({ a, b }) => known.has(a) && known.has(b))
+  const replaced = new Set(verdicts.map(({ a, b }) => pairKey(a, b)))
+  const own = verdicts.map(({ a, b, verdict }): RegistryDecision => {
+    const earlier = decisions.find((decision) => pairKey(decision.a, decision.b) === pairKey(a, b))
+    return {
+      // The earlier order decides which entry's fields the individual keeps.
+      a: earlier?.a ?? a, b: earlier?.b ?? b,
+      class: verdict === 'same' ? 'owner_provisional' : verdict === 'distinct' ? 'distinct' : 'possible',
+      confidence: verdict === 'unsure' ? 'low' : 'medium',
+      evidence: earlier?.evidence ?? 'Compared by the archive owner.',
+      reasoning: `The archive owner’s verdict: ${verdict}. No independent source is implied.`,
+    }
+  })
+  const checked = new Set(Object.entries(review.checks).filter(([, check]) => check.status === 'matches').map(([key]) => key))
+  return { decisions: [...decisions.filter((decision) => !replaced.has(pairKey(decision.a, decision.b))), ...own], checked }
+}
+
 export function buildRegistry(input: {
+  checked?: Set<string>
   gazette: HistoricalRecord[]
   app: MartyrRecord[]
   decisions: RegistryDecision[]
@@ -196,7 +218,7 @@ export function buildRegistry(input: {
       createdAt: input.generatedAt,
     })
 
-    for (const item of members) entries.push(toEntry(item, id))
+    for (const item of members) entries.push({ ...toEntry(item, id), ...input.checked?.has(item.key) && { humanChecked: true } })
   }
   return { identities, records, entries, candidates }
 }
@@ -243,7 +265,7 @@ export function counts(registry: Registry) {
 }
 
 export function toDataset(registry: Registry, documents: PilotDataset['documents'], generatedAt: string, synthetic = false): PilotDataset {
-  return { synthetic, generatedAt, documents, records: registry.records, entries: registry.entries, candidates: registry.candidates, counts: counts(registry), limitations: LIMITATIONS }
+  return { synthetic, reusePermitted: false, generatedAt, documents, records: registry.records, entries: registry.entries, candidates: registry.candidates, counts: counts(registry), limitations: LIMITATIONS }
 }
 
 const LIMITATIONS = [

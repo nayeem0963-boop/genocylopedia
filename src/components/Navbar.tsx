@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom'
 import { Archive, Languages } from 'lucide-react'
-import { isHistoricalPreview } from '../lib/historicalPreview'
+import { reviewEnabled } from '../lib/historicalPreview'
 
 const links = [
-  ...(isHistoricalPreview ? [{ to: '/historical', label: 'Historical Review' }] : []),
+  ...(reviewEnabled ? [{ to: '/historical', label: 'Historical Review' }] : []),
   { to: '/events/bangladesh-1971', label: 'Event Hub' },
   { to: '/review', label: 'Verify Queue' },
   { to: '/submit', label: 'Submit Record' },

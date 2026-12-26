@@ -24,6 +24,8 @@ export interface PilotEntry {
 
 export interface PilotDataset {
   synthetic: boolean
+  /** True only when every source in the dataset allows republication. */
+  reusePermitted: boolean
   generatedAt: string
   documents: { title: string; date: string; publisher: string; url: string | null; gazetteReference: string | null }[]
   entries: PilotEntry[]

@@ -5,22 +5,25 @@
 import type { MartyrRecord, VictimCategory } from '../types/archive'
 import type { PilotDataset } from '../types/pilot'
 
-export const isRealPilot = import.meta.env.DEV && import.meta.env.MODE === 'historical'
+/** Real records. The whole app shows them. Never true in a hosted build. */
+export const isRealPilot = (import.meta.env.DEV && import.meta.env.MODE === 'historical') || import.meta.env.MODE === 'owner-review'
 export const isSyntheticPilot = import.meta.env.MODE === 'synthetic'
-export const isHistoricalPreview = isRealPilot || isSyntheticPilot
+/** The public pages read the collected records instead of the demo or Supabase archive. */
+export const isHistoricalPreview = isRealPilot
+/** The /historical review pages exist. In synthetic mode they are the only thing that differs. */
+export const reviewEnabled = isRealPilot || isSyntheticPilot
 
 export async function loadPilotDataset(): Promise<PilotDataset> {
   if (import.meta.env.MODE === 'synthetic') {
     return (await import('../data/syntheticPilot.json')).default as unknown as PilotDataset
   }
-  if (import.meta.env.DEV && import.meta.env.MODE === 'historical') {
+  if ((import.meta.env.DEV && import.meta.env.MODE === 'historical') || import.meta.env.MODE === 'owner-review') {
     const files = import.meta.glob<PilotDataset>('../../data/historical/review/master-dataset.json', { import: 'default' })
     const load = Object.values(files)[0]
     if (load) return load()
   }
-  throw new Error('No pilot dataset is available. Run "npm run historical -- registry".')
+  throw new Error('No review dataset is available. Run "npm run historical -- registry".')
 }
-
 export async function loadPreviewRecords(): Promise<MartyrRecord[]> {
   return (await loadPilotDataset()).records
 }

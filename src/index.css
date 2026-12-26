@@ -138,6 +138,8 @@ button { cursor: pointer; }
 .martyr-card { display: flex; min-height: 244px; flex-direction: column; padding: 18px 19px 15px; transition: transform .16s, box-shadow .16s; }
 .martyr-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #29382e0d; }
 .martyr-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.category-badge { display: inline-flex; width: fit-content; flex-wrap: wrap; align-items: baseline; gap: 5px; margin-top: 9px; border: 1px solid #d5dfd5; border-radius: 5px; background: #f0f4ee; padding: 4px 8px; color: #47634f; font-size: .67rem; font-weight: 650; }
+.category-badge [lang="bn"] { color: #68796b; font-size: .72rem; font-weight: 500; }
 .status-badge { display: inline-flex; width: fit-content; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 20px; padding: 4px 9px; font-size: .67rem; font-weight: 750; letter-spacing: .01em; white-space: nowrap; }
 .status-verified { border-color: #cddbcf; background: #edf4ed; color: #376348; }
 .status-in_review { border-color: #e1d7bc; background: #f6f1e4; color: #82662f; }
@@ -453,3 +455,12 @@ button { cursor: pointer; }
 .pilot-section h2 { margin: 0 0 8px; }
 .detail-section h3 { margin: 18px 0 8px; }
 .pilot-section h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; }
+.page-loading { margin-top: 40px; }
+.pair-review { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.pair-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+.pair-columns > div { min-width: 0; overflow-wrap: anywhere; }
+.pair-columns dl { margin: 0; }
+.pair-columns dt { color: var(--muted); font-size: .75rem; }
+.pair-columns dd { margin: 0 0 6px; white-space: pre-line; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.review-actions button[aria-pressed="true"] { background: var(--green); color: #fff; }

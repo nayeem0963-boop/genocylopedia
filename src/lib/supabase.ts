@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 // Review modes must never read or write a live project, whatever the environment variables say.
-const reviewMode = import.meta.env.MODE === 'historical' || import.meta.env.MODE === 'synthetic'
+const reviewMode = ['historical', 'synthetic', 'owner-review'].includes(import.meta.env.MODE)
 const supabaseUrl = reviewMode ? undefined : import.meta.env.VITE_SUPABASE_URL?.trim()
 const supabaseAnonKey = reviewMode ? undefined : import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 

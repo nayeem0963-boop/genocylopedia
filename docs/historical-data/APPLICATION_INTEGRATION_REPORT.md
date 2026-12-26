@@ -1,5 +1,7 @@
 # Application integration report
 
+> Later corrections: see [the regression audit](../DEPLOYMENT_REGRESSION_AUDIT.md) and [data modes](../DATA_MODE_ARCHITECTURE.md). The app now opens on the home page and the review pages live under `/historical`.
+
 ## What changed
 The local historical review mode now shows the master registry instead of the 100-entry pilot. Nothing is hosted, published or written to Supabase. Production and demo builds behave as before.
 

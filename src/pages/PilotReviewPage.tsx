@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import PairReview from '../components/PairReview'
+import ReviewFile from '../components/ReviewFile'
 import StatusBadge from '../components/StatusBadge'
 import { isSyntheticPilot } from '../lib/historicalPreview'
+import { approvalCovers } from '../lib/ownerReview'
 import { matchesName } from '../lib/search'
+import { useOwnerReview } from '../lib/useOwnerReview'
 import { usePilotDataset } from '../lib/usePilotDataset'
 import type { RegistryCandidate } from '../types/pilot'
 
@@ -15,7 +19,7 @@ const CLASSES: [RegistryCandidate['class'], string, string][] = [
   ['probable', 'Probable duplicates', 'Kept separate until a person decides.'],
   ['possible', 'Possible duplicates', 'Kept separate until a person decides.'],
   ['insufficient', 'Insufficient evidence', 'Kept separate. There is not enough to compare.'],
-  ['confirmed', 'Confirmed duplicates', 'Merged by an evidence rule. Not verified by a person.'],
+  ['confirmed', 'Merged by rule', 'An AI session judged these under an evidence rule. No person has confirmed them.'],
   ['distinct', 'Judged distinct', 'Similar names, different people.'],
 ]
 
@@ -25,6 +29,7 @@ function PilotReviewPage() {
   const [district, setDistrict] = useState('')
   const [upazila, setUpazila] = useState('')
   const [shown, setShown] = useState(PAGE)
+  const { review } = useOwnerReview()
 
   if (!dataset) return <div className="container missing-record"><p className="lead" role="status">{error || 'Loading the registry…'}</p></div>
 
@@ -37,6 +42,7 @@ function PilotReviewPage() {
     && (!district || record.district === district)
     && (!upazila || record.upazila === upazila))
   const reset = () => setShown(PAGE)
+  const checkedIndividuals = records.filter((record) => entriesOf.get(record.id)!.every((entry) => entry.humanChecked || review.checks[entry.key]?.status === 'matches')).length
 
   return (
     <div className="container event-page">
@@ -48,15 +54,18 @@ function PilotReviewPage() {
         {([
           ['Original source entries', counts.sourceEntries],
           ['Provisional unique individuals', counts.identities],
-          ['Confirmed duplicate entries', counts.confirmedDuplicateEntries],
+          ['Entries merged by rule (not human-confirmed)', counts.confirmedDuplicateEntries],
           ['Owner’s provisional merges', counts.ownerProvisionalMerges],
           ['Probable duplicate candidates', counts.probableCandidates],
           ['All unresolved candidate pairs', counts.unresolvedCandidates],
-          ['Human-verified records', counts.humanVerified],
-          ['Awaiting human verification', counts.awaitingVerification],
+          ['Individuals fully checked against sources by you', checkedIndividuals],
+          ['Historically verified', counts.humanVerified],
+          ['Approved for publication by you', records.filter((record) => approvalCovers(review.approvals[record.id], entriesOf.get(record.id)!.map((entry) => entry.key))).length],
+          ['Publicly published', 0],
         ] as const).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>
-      <p>These count entries in this archive. They are not the number of people killed in 1971.</p>
+      <p>These count entries in this review dataset only, not the public archive and not the number of people killed in 1971. {counts.sourceEntries} source entries = {entries.filter((entry) => entry.dataset === 'gazette').length} gazette entries + {entries.filter((entry) => entry.dataset === 'app').length} draft records.</p>
+      <ReviewFile />
 
       <section className="pilot-section" aria-labelledby="registry-individuals">
         <h2 id="registry-individuals">Individuals</h2>
@@ -71,7 +80,7 @@ function PilotReviewPage() {
           <table className="pilot-table">
             <thead><tr><th>Name</th><th>District</th><th>Upazila</th><th>Source entries</th><th>Status</th></tr></thead>
             <tbody>{rows.slice(0, shown).map((record) => <tr key={record.id}>
-              <td lang="bn"><Link className="text-link" to={`/records/${record.id}`}>{record.nameBn || UNAVAILABLE}</Link>{record.nameEn && <div lang="en">{record.nameEn}</div>}</td>
+              <td lang="bn"><Link className="text-link" to={`/historical/records/${record.id}`}>{record.nameBn || UNAVAILABLE}</Link>{record.nameEn && <div lang="en">{record.nameEn}</div>}</td>
               <td lang="bn">{record.district || UNAVAILABLE}</td>
               <td lang="bn">{record.upazila || UNAVAILABLE}</td>
               <td>{entriesOf.get(record.id)!.map((entry) => entry.label).join(', ')}</td>
@@ -88,10 +97,7 @@ function PilotReviewPage() {
           const pairs = candidates.filter((pair) => pair.class === type)
           return <details key={type}>
             <summary><strong>{title}</strong> ({pairs.length}). {note}</summary>
-            {pairs.map((pair) => <p key={`${pair.a}|${pair.b}`}>
-              {[pair.a, pair.b].map((key, index) => <span key={key}>{index > 0 && ' and '}<Link className="text-link" to={`/records/${entryOf.get(key)!.identityId}`}>{entryOf.get(key)!.label} <span lang="bn">{entryOf.get(key)!.nameBn}</span></Link></span>)}
-              <br />{pair.evidence} {pair.reasoning} Confidence: {pair.confidence}.
-            </p>)}
+            {pairs.map((pair) => <PairReview key={`${pair.a}|${pair.b}`} pair={pair} a={entryOf.get(pair.a)!} b={entryOf.get(pair.b)!} />)}
           </details>
         })}
       </section>

@@ -12,7 +12,8 @@ import type { HistoricalRecord, Mapping, SourceEntry } from './lib/types.ts'
 import { mapTable } from './normalizers/map.ts'
 import { parseDocument } from './parsers/index.ts'
 import { validateRecords, validateRegistry } from './validators/index.ts'
-import { buildRegistry, counts, toDataset, type RegistryDecision } from './registry/index.ts'
+import { emptyReview, parseReview } from '../../src/lib/ownerReview.ts'
+import { applyOwnerReview, buildRegistry, counts, sourceItems, toDataset, type RegistryDecision } from './registry/index.ts'
 import { writeRegistry } from './registry/write.ts'
 
 const USAGE = `Usage: npm run historical -- <command>
@@ -139,9 +140,11 @@ async function registryBuild() {
   const limit = Number(values.limit)
   const gazette = staged.slice(0, limit)
   const app = await readJson<MartyrRecord[]>(join(review, 'imported-records.json'), [])
-  const ruled = await readJson<RegistryDecision[]>(join(review, 'registry-decisions.json'), [])
+  const recorded = await readJson<RegistryDecision[]>(join(review, 'registry-decisions.json'), [])
   const generatedAt = new Date().toISOString()
-  const built = buildRegistry({ gazette, app, decisions: ruled, generatedAt })
+  const ownerFile = await readFile(join(review, 'owner-review.json'), 'utf8').catch((error: NodeJS.ErrnoException) => { if (error.code === 'ENOENT') return null; throw error })
+  const owner = applyOwnerReview(ownerFile ? parseReview(ownerFile) : emptyReview(), sourceItems(gazette, app), recorded)
+  const built = buildRegistry({ gazette, app, decisions: owner.decisions, checked: owner.checked, generatedAt })
   const dataset = toDataset(built, await documentsFor(gazette, sources), generatedAt)
   await writeRegistry({ built, dataset, review, docs })
   const total = counts(built)
