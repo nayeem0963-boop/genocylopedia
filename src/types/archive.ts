@@ -82,6 +82,8 @@ export interface MartyrRecord {
   categories?: VictimCategory[]
   incidentDescription: string
   gazetteRef?: GazetteReference
+  /** Who checked the record, in words, when the status badge alone would overstate it. */
+  verificationNote?: string
   verificationStatus: VerificationStatus
   evidenceSources: EvidenceSource[]
   auditLogs: AuditLog[]

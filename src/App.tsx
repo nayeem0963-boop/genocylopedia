@@ -1,15 +1,18 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import { isMockMode } from './lib/supabase'
-import { isHistoricalPreview, isSyntheticPilot, PILOT_NOTICE, reviewEnabled } from './lib/historicalPreview'
+import { isHistoricalPreview, isRealPilot, isSyntheticPilot, PILOT_NOTICE, reviewEnabled } from './lib/historicalPreview'
+import { publishedRecords } from './lib/publishedRecords'
+import { useShowProposed } from './lib/stagingView'
 const EventHubPage = lazy(() => import('./pages/EventHubPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
 const MartyrDetailPage = lazy(() => import('./pages/MartyrDetailPage'))
 const MethodologyPage = lazy(() => import('./pages/MethodologyPage'))
 const PilotReviewPage = lazy(() => import('./pages/PilotReviewPage'))
 const ReviewQueuePage = lazy(() => import('./pages/ReviewQueuePage'))
+const FirstFivePage = lazy(() => import('./pages/FirstFivePage'))
 const SubmitRecordPage = lazy(() => import('./pages/SubmitRecordPage'))
 
 // The offline review file is opened from disk, where only hash addresses work.
@@ -17,10 +20,16 @@ const Router = import.meta.env.MODE === 'owner-review' ? HashRouter : BrowserRou
 
 function ReviewNotice() {
   const { pathname } = useLocation()
-  if (!isHistoricalPreview && !(reviewEnabled && pathname.startsWith('/historical'))) {
-    return isMockMode ? <div className="container data-error" role="status">Demonstration: the records and figures on these pages are invented, not historical data.</div> : null
+  const showProposed = useShowProposed()
+  const inReview = reviewEnabled && pathname.startsWith('/historical')
+  const notice = (children: ReactNode) => <div className="container data-error" role="status">{children}</div>
+  if (isSyntheticPilot && inReview) return notice(<><strong>SYNTHETIC DATA: every record here is invented.</strong> Genuine records are only in the private owner review file, never on this site. {PILOT_NOTICE}</>)
+  if (isHistoricalPreview) {
+    return notice(inReview
+      ? <><strong>GENUINE, UNPUBLISHED RECORDS. Keep this file private.</strong> {PILOT_NOTICE}</>
+      : <><strong>Private staging copy of the public archive. Nothing here is published.</strong> {showProposed ? 'Showing proposed records, including ones you have not approved.' : 'Showing only records you have approved.'}</>)
   }
-  return <div className="container data-error" role="status">{isSyntheticPilot && <strong>SYNTHETIC DATA: every record here is invented. </strong>}{PILOT_NOTICE}</div>
+  return isMockMode && publishedRecords.length === 0 ? notice('Demonstration: the records and figures on these pages are invented, not historical data.') : null
 }
 
 function App() {
@@ -33,6 +42,7 @@ function App() {
           <Suspense fallback={<div className="container empty-state page-loading">Loading page…</div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            {isRealPilot && <Route path="/historical/first-five" element={<FirstFivePage />} />}
             {reviewEnabled && <Route path="/historical" element={<PilotReviewPage />} />}
             {reviewEnabled && <Route path="/historical/records/:id" element={<MartyrDetailPage />} />}
             <Route path="/events" element={<EventHubPage />} />

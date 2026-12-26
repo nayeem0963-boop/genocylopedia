@@ -32,3 +32,9 @@ Draft fields: Bengali name, district and upazila 183; named place 180; father an
 
 ## Completed corrections
 Checkpoint of all branches and private data taken before changes. Nothing reset, force-pushed or merged.
+
+## Data availability check (2026-12-26)
+The 183 drafts are identical to those in `5fe6217`; 191 extracted gazette records are present (100 in the registry);
+the stored gazette PDF matches its recorded checksum and the official URL still served the same file. The master
+registry is built (283 entries, 267 provisional individuals). Private files are in `data/historical/`, outside Git.
+Nothing was lost in the corrective integration.

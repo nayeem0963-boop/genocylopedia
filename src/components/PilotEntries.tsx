@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { usePilotDataset } from '../lib/usePilotDataset'
 import EntryCheck from './EntryCheck'
-import PublicationStatus from './PublicationStatus'
+import VerificationPanel from './VerificationPanel'
+import { usePresentations } from '../lib/usePresentations'
 
 /** The source rows behind one provisional identity: source text beside the stored values. */
 function PilotEntries({ identityId }: { identityId: string }) {
   const { dataset, error } = usePilotDataset()
+  const presentations = usePresentations()
   if (!dataset) return error ? <p className="inline-error" role="alert">{error}</p> : null
   const entries = dataset.entries.filter((entry) => entry.identityId === identityId)
   const keys = new Set(entries.map((entry) => entry.key))
@@ -32,7 +34,7 @@ function PilotEntries({ identityId }: { identityId: string }) {
         <p lang="bn">Normalized: {[['নাম', entry.nameBn], ['পিতা', entry.fatherName], ['মাতা', entry.motherName], ['গ্রাম', entry.village], ['উপজেলা', entry.upazila], ['জেলা', entry.district]].map(([label, value]) => `${label}: ${value ?? 'Unavailable'}`).join(' · ')}</p>
       </div>)}
     </section>
-    <PublicationStatus dataset={dataset} identityId={identityId} />
+    <VerificationPanel dataset={dataset} identityId={identityId} presentation={presentations.find((item) => item.identityId === identityId)} />
     </>
   )
 }

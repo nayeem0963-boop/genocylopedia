@@ -4,7 +4,7 @@ import { applyOwnerReview, type RegistryDecision } from '../../scripts/historica
 import { syntheticDataset } from '../../scripts/historical-data/synthetic.ts'
 import { approvalCovers, emptyReview, parseReview, verdictPending } from '../../src/lib/ownerReview.ts'
 import { reconcile } from '../../src/lib/reconcile.ts'
-import { publicationBlockers, type PublicationFacts } from '../../src/lib/publication.ts'
+import { blockers, fingerprint, publicRecords, type Presentation } from '../../src/lib/publication.ts'
 
 const decision: RegistryDecision = { a: 'gazette:1', b: 'gazette:2', class: 'confirmed', confidence: 'high', evidence: 'e', reasoning: 'r' }
 
@@ -22,13 +22,33 @@ test('a file that is not a review file is refused', () => {
   for (const text of ['[]', '{}', '{"checks":{},"pairs":[],"approvals":{}}'].concat('{"checks":{},"pairs":{"x":null},"approvals":{}}', '{"checks":{},"pairs":{},"approvals":{"x":{"at":"now"}}}')) assert.throws(() => parseReview(text))
 })
 
-test('nothing is publishable while any requirement is missing', () => {
-  const ready: PublicationFacts = { entries: 2, entriesChecked: 2, openDuplicates: 0, disputed: false, reusePermitted: true, approved: true }
-  assert.deepEqual(publicationBlockers(ready), [])
-  for (const change of [{ entriesChecked: 1 }, { openDuplicates: 1 }, { disputed: true }, { reusePermitted: false }, { approved: false }]) {
-    assert.equal(publicationBlockers({ ...ready, ...change }).length, 1)
+const presentation = (identityId: string, keys: string[]): Presentation => ({
+  identityId, sourceKeys: keys, checkKeys: keys.filter((key) => key.startsWith('gazette:')), nameBn: 'ক', nameEn: 'K', occupation: 'o',
+  district: 'd', account: 'a', citations: [{ title: 't', organization: 'o', type: 'OTHER', url: 'https://example.org', text: 'x', accessedOn: '2026-01-01' }],
+  differences: [], duplicateAssessment: 'none',
+})
+
+test('a record reaches the public archive only after every step, and any change withdraws it', () => {
+  const dataset = syntheticDataset()
+  const entry = dataset.entries.find((item) => item.key === 'gazette:3')!
+  const item = presentation(entry.identityId, ['gazette:3'])
+  const review = emptyReview()
+  const at = '2026-01-02T00:00:00.000Z'
+  const steps = [
+    () => { review.checks['gazette:3'] = { status: 'matches', at } },
+    () => { review.verifications[item.identityId] = { ticked: [], fingerprint: fingerprint(item), verifiedAt: at } },
+    () => { review.reuse = { at } },
+    () => { review.approvals[item.identityId] = { at, sourceKeys: ['gazette:3'], fingerprint: fingerprint(item) } },
+  ]
+  for (const step of steps) {
+    assert.deepEqual(publicRecords(dataset, review, [item]), [])
+    step()
   }
-  assert.equal(syntheticDataset().reusePermitted, false)
+  assert.deepEqual(publicRecords(dataset, review, [item]).map((record) => [record.id, record.verificationStatus]), [[item.identityId, 'VERIFIED']])
+  assert.deepEqual(publicRecords(dataset, review, [{ ...item, account: 'changed' }]), [])
+  assert.deepEqual(publicRecords(dataset, review, [{ ...item, sourceKeys: ['gazette:3', 'gazette:4'] }]), [])
+  assert.equal(parseReview(JSON.stringify(review)).reuse?.at, at)
+  assert.ok(blockers(dataset, review, entry.identityId).length)
 })
 
 // Regression: fixture names that differed only by a number produced 2,265 "possible duplicates".

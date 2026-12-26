@@ -1,5 +1,7 @@
 # Owner review checkpoint
 
+**Current: open the private `owner-review.html` and start at First Five** (see [the workflow](PUBLICATION_WORKFLOW.md)). The Netlify preview never contains real records.
+
 1. Download `owner-review.html` and the private backup zip sent in the session. Keep both off public storage.
 2. Open the HTML file in Chrome. Check the home page design against Preview #2.
 3. Open **Historical Review**: search a name in Bengali and English, filter by district and upazila.

@@ -6,7 +6,8 @@ import ReviewFile from '../components/ReviewFile'
 import SourceEntries from '../components/SourceEntries'
 import StatusBadge from '../components/StatusBadge'
 import { isSyntheticPilot } from '../lib/historicalPreview'
-import { approvalCovers } from '../lib/ownerReview'
+import { publicRecords } from '../lib/publication'
+import { usePresentations } from '../lib/usePresentations'
 import { matchesName } from '../lib/search'
 import { useOwnerReview } from '../lib/useOwnerReview'
 import { usePilotDataset } from '../lib/usePilotDataset'
@@ -32,6 +33,7 @@ function PilotReviewPage() {
   const [upazila, setUpazila] = useState('')
   const [shown, setShown] = useState(PAGE)
   const { review } = useOwnerReview()
+  const presentations = usePresentations()
 
   if (!dataset) return <div className="container missing-record"><p className="lead" role="status">{error || 'Loading the registry…'}</p></div>
 
@@ -62,7 +64,7 @@ function PilotReviewPage() {
           ['All unresolved candidate pairs', counts.unresolvedCandidates],
           ['Individuals fully checked against sources by you', checkedIndividuals],
           ['Historically verified', counts.humanVerified],
-          ['Approved for publication by you', records.filter((record) => approvalCovers(review.approvals[record.id], entriesOf.get(record.id)!.map((entry) => entry.key))).length],
+          ['Verified and approved, ready to publish', publicRecords(dataset, review, presentations).length],
           ['Publicly published', 0],
         ] as const).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>

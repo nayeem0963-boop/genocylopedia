@@ -12,6 +12,8 @@ import type { HistoricalRecord, Mapping, SourceEntry } from './lib/types.ts'
 import { mapTable } from './normalizers/map.ts'
 import { parseDocument } from './parsers/index.ts'
 import { validateRecords, validateRegistry } from './validators/index.ts'
+import { blockers, publicRecords, type Presentation } from '../../src/lib/publication.ts'
+import type { PilotDataset } from '../../src/types/pilot.ts'
 import { emptyReview, parseReview } from '../../src/lib/ownerReview.ts'
 import { applyOwnerReview, buildRegistry, counts, sourceItems, toDataset, unregisteredMatches, type RegistryDecision } from './registry/index.ts'
 import { writeRegistry } from './registry/write.ts'
@@ -22,6 +24,7 @@ const USAGE = `Usage: npm run historical -- <command>
   build [--limit 100]                validate, de-duplicate, export and report
   import-records <mockData.ts>       take named records from a copy of the app's data file
   registry [--limit 100]             consolidate all datasets into the master registry
+  publish [--out <file>]             write the records you verified and approved to the public archive
   import-plan --importer <uuid>      write import SQL (dry run); add --write for a real import`
 
 const { values, positionals } = parseArgs({
@@ -31,6 +34,7 @@ const { values, positionals } = parseArgs({
     limit: { type: 'string', default: '100' },
     importer: { type: 'string' },
     write: { type: 'boolean', default: false },
+    out: { type: 'string' },
   },
 })
 
@@ -135,6 +139,21 @@ async function build() {
   console.log(`${staged.length} staged, ${records.length} in pilot, ${valid.length} valid, ${pairs.length} candidate duplicate pairs.`)
 }
 
+/** Writes what the public site shows. Only individuals with nothing outstanding are included. */
+async function publish() {
+  const dataset = await readJson<PilotDataset>(join(review, 'master-dataset.json'))
+  const presentations = await readJson<Presentation[]>(join(review, 'first-five.json'), [])
+  const owner = parseReview(await readFile(join(review, 'owner-review.json'), 'utf8'))
+  const records = publicRecords(dataset, owner, presentations)
+  const out = resolve(root, values.out ?? 'src/data/published.json')
+  await writeFile(out, `${JSON.stringify(records, null, 2)}\n`)
+  for (const item of presentations) {
+    const missing = blockers(dataset, owner, item.identityId, item)
+    if (missing.length) console.log(`Excluded ${item.identityId}: ${missing.join('; ')}`)
+  }
+  console.log(`${records.length} approved record(s) written to ${out}. Committing that file is what publishes them.`)
+}
+
 async function registryBuild() {
   const { sources, staged } = await load()
   const limit = Number(values.limit)
@@ -187,6 +206,7 @@ try {
   else if (command === 'build') await build()
   else if (command === 'import-records' && argument) await importRecords(argument)
   else if (command === 'registry') await registryBuild()
+  else if (command === 'publish') await publish()
   else if (command === 'import-plan') await importPlan()
   else { console.error(USAGE); process.exitCode = 1 }
 } catch (error) {

@@ -22,3 +22,9 @@ accepted; long URLs overflowing the comparison; public demo figures without a no
 
 ## Added later
 All 183 drafts are reachable by paging the source-entry view; its search and source filter work; no requests or errors.
+
+## Publication workflow
+Browser test with throwaway decisions on four of five records: nothing public before approval; four after; the
+fifth unavailable; decisions survived reload; the publish command excluded the fifth and a production build of its
+output showed four records with English and Bengali name search, district and upazila filters and citations, and
+held none of the other registry names. The test decisions and output were deleted.

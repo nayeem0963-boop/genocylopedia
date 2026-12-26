@@ -22,11 +22,12 @@ async function privateValues(): Promise<string[]> {
   const file = await readFile('data/historical/review/master-dataset.json', 'utf8').catch(() => null)
   if (!file) return []
   const { entries } = JSON.parse(file) as { entries: { nameBn: string | null; fatherName: string | null; cells: { heading: string; text: string }[] }[] }
+  const presented = await readFile('data/historical/review/first-five.json', 'utf8').then((text) => JSON.parse(text) as { nameEn: string; account: string }[], () => [])
   return entries.flatMap((entry) => [
     entry.nameBn, entry.fatherName,
     ...entry.cells.filter((cell) => cell.heading === 'English name').map((cell) => cell.text),
     ...entry.cells.flatMap((cell) => cell.heading.startsWith('Citation ') ? cell.text.match(/https?:\/\/\S+/g) ?? [] : []),
-  ]).filter((value): value is string => (value?.length ?? 0) >= 8)
+  ]).concat(presented.flatMap((item) => [item.nameEn, item.account])).filter((value): value is string => (value?.length ?? 0) >= 8)
 }
 
 test('hosted builds carry no private value and no data file; production carries no synthetic data', async (t) => {
