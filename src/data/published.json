@@ -345,7 +345,7 @@
     "district": "নরসিংদী",
     "placeKind": "address",
     "birthDate": "11 August 1933",
-    "birthPlace": "Belabo, Narsingdi",
+    "birthPlace": "Sources differ (see note)",
     "occupation": "শিক্ষক; সিনিয়র প্রভাষক, ইতিহাস বিভাগ; হাউজ টিউটর, মহসিন হল, ঢাকা বিশ্ববিদ্যালয়",
     "incidentDate": "1971-12-14",
     "incidentDateLabel": "Date taken away",
@@ -396,7 +396,8 @@
         "createdAt": "2026-12-26T09:29:27.104Z"
       }
     ],
-    "createdAt": "2026-12-26T09:29:27.104Z"
+    "createdAt": "2026-12-26T09:29:27.104Z",
+    "sourceNote": "Sources differ on birthplace. The government gazette of 27 May 2021 (serial 67) gives Barrackpore, West Bengal, India. Banglapedia gives Belavo, Narsingdi. The archive has not determined which is correct."
   },
   {
     "id": "GNC-e5fc071ab3",
@@ -530,7 +531,8 @@
         "createdAt": "2026-12-26T09:30:27.576Z"
       }
     ],
-    "createdAt": "2026-12-26T09:30:27.576Z"
+    "createdAt": "2026-12-26T09:30:27.576Z",
+    "sourceNote": "Sources write the father's name differently. The government gazette of 27 May 2021 gives Chand Mia Khan (চাঁদ মিয়া খান). Banglapedia gives Chowdhury Chand Khan. This page shows the gazette's form."
   },
   {
     "id": "GNC-2e4f14d69c",
