@@ -1,3 +1,5 @@
+import { isDay } from './v2/policy.ts'
+import { isTimestamp } from './v2/validate.ts'
 // The owner's review decisions. Kept in this browser and exported as a file that
 // `npm run historical -- registry` reads; nothing is sent anywhere.
 export interface OwnerReview {
@@ -54,10 +56,15 @@ export function parseBatchDecision(text: string): import('./v2/types.ts').BatchD
   const fail = () => new Error('This is not a valid batch decision file.')
   if (!isObject(value) || !onlyKeys(value, DECISION_KEYS) || value.schema !== 'genocyclopedia.v2-decision' || value.version !== 1) throw fail()
   if (typeof value.manifestDigest !== 'string' || !/^[0-9a-f]{64}$/.test(value.manifestDigest) || !strings(value.seeds) || !strings(value.sampleIds)) throw fail()
+  const distinct = (items: unknown[]) => new Set(items).size === items.length
+  if (!(value.seeds as string[]).every((item) => item.trim()) || !distinct(value.sampleIds as string[])) throw fail()
   if (!Array.isArray(value.audit) || !value.audit.every((item) => isObject(item) && onlyKeys(item, ['id', 'result', 'at'])
-    && typeof item.id === 'string' && typeof item.at === 'string' && item.at !== '' && ['pass', 'minor', 'critical'].includes(item.result as string))) throw fail()
+    && typeof item.id === 'string' && item.id !== '' && isTimestamp(item.at) && ['pass', 'minor', 'critical'].includes(item.result as string))
+    || !distinct(value.audit.map((item) => (item as { id: string }).id))) throw fail()
   const approval = value.approval
   if (approval !== null && !(isObject(approval) && onlyKeys(approval, ['at', 'expiresAt', 'by', 'authority']) && approval.authority === 'owner'
-    && [approval.at, approval.expiresAt, approval.by].every((item) => typeof item === 'string' && item !== ''))) throw fail()
+    && isTimestamp(approval.at) && typeof approval.expiresAt === 'string' && isDay(approval.expiresAt) && typeof approval.by === 'string' && approval.by.trim() !== ''
+    // Nothing can be approved before the rows were checked.
+    && (value.audit as { at: string }[]).every((item) => Date.parse(item.at) <= Date.parse(approval.at as string)))) throw fail()
   return value as unknown as import('./v2/types.ts').BatchDecision
 }

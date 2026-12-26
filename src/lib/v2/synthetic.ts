@@ -1,5 +1,8 @@
 // Invented data only: it demonstrates the batch pathway and is never a source for anything.
-import { POLICY_VERSION } from './policy.ts'
+import type { SourceEntry } from '../../../scripts/historical-data/lib/types.ts'
+import { claimsDigest, POLICY_VERSION } from './policy.ts'
+import { REQUIRED_CHECKS } from './types.ts'
+import type { BatchInput } from './validate.ts'
 import type { Calibration, Candidate, PublicField, SourceQualification } from './types.ts'
 
 const hex = (digit: string) => digit.repeat(64)
@@ -18,9 +21,9 @@ export function syntheticSources(): SourceQualification[] {
   return [base, { ...base, sourceId: 'SYN-BLOCKED', documentSha256: hex('b'), permission: { status: 'unknown', basis: '', evidenceRef: '' }, originGroups: ['syn-b'] }]
 }
 
-export function syntheticCandidates(count = 180): Candidate[] {
+export async function syntheticCandidates(count = 180): Promise<Candidate[]> {
   const [good, blocked] = syntheticSources()
-  return Array.from({ length: count }, (_, index) => {
+  return Promise.all(Array.from({ length: count }, async (_, index) => {
     const number = String(index + 1).padStart(4, '0')
     const source = index % 45 === 7 ? blocked : good
     const claim = (field: PublicField, value: string, role: 'identity' | 'inclusion' | 'optional') => ({
@@ -29,13 +32,30 @@ export function syntheticCandidates(count = 180): Candidate[] {
     })
     // Letters rather than digits keep invented names far enough apart not to look like one person.
     const tag = [...number].map((digit) => 'কখগঘচছজঝটঠ'[Number(digit)].repeat(2)).join('')
+    const claims = [claim('nameBn', `কৃত্রিম ${tag}`, 'identity'), claim('nameEn', `Synthetic Person ${[...number].map((digit) => 'abcdefghij'[Number(digit)].repeat(2)).join('')}`, 'identity'), claim('category', 'MARTYRED_INTELLECTUAL', 'inclusion'), claim('district', 'কৃত্রিম জেলা', 'optional')]
+    const failed = index % 60 === 11 ? ['serial gap or repeat'] : []
     return {
-      id: `syn-${number}`, cohort: 'synthetic-demo', synthetic: true,
-      claims: [claim('nameBn', `কৃত্রিম ${tag}`, 'identity'), claim('nameEn', `Synthetic Person ${[...number].map((digit) => 'abcdefghij'[Number(digit)].repeat(2)).join('')}`, 'identity'), claim('category', 'MARTYRED_INTELLECTUAL', 'inclusion'), claim('district', 'কৃত্রিম জেলা', 'optional')],
+      id: `syn-${number}`, cohort: 'synthetic-demo', synthetic: true, claims,
+      checks: { ran: [...REQUIRED_CHECKS], failed, documentSha256: source.documentSha256, claimsDigest: await claimsDigest(claims) },
       aliases: [], layout: 'synthetic-table', parserVersion: good.extractionVersion, extractionQA: index % 60 === 11 ? 'failed' as const : 'passed' as const,
       riskClass: index % 50 === 13 ? 'elevated' as const : 'low' as const, flags: [], edgeCase: index % 40 === 0,
     }
-  })
+  }))
 }
 
-export const syntheticCalibrations = (): Calibration[] => [{ layout: 'synthetic-table', parserVersion: `synthetic-${POLICY_VERSION}`, rows: 100, criticalErrors: 0, uncorrectedErrors: 0, approvedBy: 'synthetic owner', approvedAt: '2030-01-02' }]
+export const syntheticCalibrations = (): Calibration[] => syntheticSources().map((source) => ({
+  sourceId: source.sourceId, documentSha256: source.documentSha256, layout: 'synthetic-table', parserVersion: source.extractionVersion,
+  rows: 100, criticalErrors: 0, uncorrectedErrors: 0, approvedBy: 'synthetic owner', approvedAt: '2030-01-02',
+}))
+
+export const syntheticBatch = async (): Promise<BatchInput> => ({
+  cohort: 'synthetic-demo', today: SYNTHETIC_TODAY, createdAt: `${SYNTHETIC_TODAY}T00:00:00Z`, candidates: await syntheticCandidates(),
+  sources: syntheticSources(), calibrations: syntheticCalibrations(), duplicates: [],
+})
+
+export const syntheticRegistry = (): SourceEntry[] => syntheticSources().map((source) => ({
+  id: source.sourceId, publisher: source.issuer, title: source.title, url: source.url, publicationDate: source.documentDate, accessDate: null,
+  accessStatus: 'not_online', geographicCoverage: 'Invented', victimCategories: source.categories, format: 'invented', reportedRecordCount: null,
+  reportedCountBasis: null, actualRecordCount: null, reliability: 'Invented.', reuse: { status: source.permission.status === 'permitted' ? 'permitted' : 'unverified', conditions: 'Invented.' },
+  extractionFeasibility: 'Invented.', evidenceType: source.sourceType, allowedHosts: [],
+}))

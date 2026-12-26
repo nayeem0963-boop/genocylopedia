@@ -1,15 +1,15 @@
 // Builds the real bundles and looks inside them: the hosted outputs must never carry review data.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
 /** Every file a host would serve, by name and content. */
-async function bundle(mode: string) {
+async function bundle(mode: string, root = process.cwd(), env = process.env) {
   const folder = await mkdtemp(join(tmpdir(), 'geno-build-'))
-  execFileSync(process.execPath, ['node_modules/vite/bin/vite.js', 'build', '--mode', mode, '--outDir', folder], { stdio: 'pipe' })
+  execFileSync(process.execPath, [join(process.cwd(), 'node_modules/vite/bin/vite.js'), 'build', '--mode', mode, '--outDir', folder], { cwd: root, env, stdio: 'pipe' })
   const files = (await readdir(folder, { recursive: true, withFileTypes: true })).filter((item) => item.isFile())
   const json = files.filter((item) => item.name.endsWith('.json')).map((item) => item.name)
   const text = (await Promise.all(files.map((item) => readFile(join(item.parentPath, item.name), 'utf8')))).join('\n')
@@ -34,23 +34,42 @@ async function privateValues(): Promise<string[]> {
   ]).concat(presented.flatMap((item) => [item.nameEn, item.account])).filter((value): value is string => (value?.length ?? 0) >= 8 && !published.some((text) => text.includes(value!)))
 }
 
-/** Invented secrets in every sensitive field of a private batch file, so the check runs on any machine. */
-async function plantCanaries() {
-  const file = 'data/historical/v2/batch.json'
-  if (await readFile(file, 'utf8').then(() => true, () => false)) return { values: [] as string[], remove: async () => {} }
-  const values = ['name', 'original', 'alias', 'reviewer', 'permission', 'locator', 'note', 'address'].map((field) => `CANARY-${field}-7f3a91`)
-  const [name, original, alias, reviewer, permission, locator, note, address] = values
-  await mkdir('data/historical/v2', { recursive: true })
-  await writeFile(file, JSON.stringify({ candidates: [{ claims: [{ value: name, original, evidence: [{ locator }] }], aliases: [alias], privateNotes: note, address }], sources: [{ reviewedBy: reviewer, permission: { basis: permission } }] }))
-  return { values, remove: () => rm(file) }
+/**
+ * A copy of the app with invented secrets in every private file the app knows how to read. The
+ * owner's own files are not copied, moved or written, and the canaries are planted on every machine.
+ */
+async function canaryFixture() {
+  const root = await mkdtemp(join(tmpdir(), 'geno-canary-'))
+  await symlink(join(process.cwd(), 'node_modules'), join(root, 'node_modules'))
+  for (const item of ['src', 'scripts', 'index.html', 'vite.config.ts', 'public', 'postcss.config.js', 'tailwind.config.js']) await cp(item, join(root, item), { recursive: true }).catch((error: NodeJS.ErrnoException) => { if (error.code !== 'ENOENT') throw error })
+  const values = ['name', 'original', 'alias', 'reviewer', 'permission', 'locator', 'note', 'address', 'staged', 'registry', 'history', 'presentation'].map((field) => `CANARY-${field}-7f3a91`)
+  const [name, original, alias, reviewer, permission, locator, note, address, staged, registry, history, presentation] = values
+  const files: Record<string, unknown> = {
+    'v2/batch.json': { candidates: [{ claims: [{ value: name, original, evidence: [{ locator }] }], aliases: [alias], privateNotes: note, address }], sources: [{ reviewedBy: reviewer, permission: { basis: permission } }] },
+    'v2/audit-history.jsonl': { seed: history }, 'approved/staged-records.json': [{ nameBn: staged }],
+    'review/master-dataset.json': { records: [{ nameBn: registry }] }, 'review/batch-2.json': [{ note: presentation }],
+  }
+  for (const [path, value] of Object.entries(files)) {
+    await mkdir(join(root, 'data/historical', path, '..'), { recursive: true })
+    await writeFile(join(root, 'data/historical', path), JSON.stringify(value))
+  }
+  return { root, values }
 }
 
 test('hosted builds carry no private value and no data file; production carries no synthetic data', async (t) => {
   const owned = await privateValues()
-  if (!owned.length) t.diagnostic('No owner data on this machine: only the planted canaries were checked.')
-  const canaries = await plantCanaries()
-  const values = [...owned, ...canaries.values]
-  const [production, synthetic] = await (async () => [await bundle('production'), await bundle('synthetic')])().finally(canaries.remove)
+  if (!owned.length) t.diagnostic('No owner data on this machine: the planted canaries are still checked.')
+  const fixture = await canaryFixture()
+  // Control: the private offline build of the same fixture does contain the batch, so the canaries are wired up.
+  const local = { ...process.env, CI: '', NETLIFY: '' }
+  const [production, synthetic, canaried, control] = await (async () => [
+    await bundle('production'), await bundle('synthetic'),
+    [await bundle('production', fixture.root), await bundle('synthetic', fixture.root)],
+    await bundle('owner-review', fixture.root, local),
+  ] as const)().finally(() => rm(fixture.root, { recursive: true, force: true }))
+  assert.ok(control.text.includes(fixture.values[0]), 'the control build does not contain the planted batch')
+  const values = owned
+  for (const built of canaried) assert.equal(fixture.values.filter((value) => built.text.includes(value) || built.json.includes(value)).length, 0, 'a planted private value was built into a hosted bundle')
   assert.ok(!production.maps && !synthetic.maps, 'source maps would be served')
   assert.ok(!production.text.includes('SYN-OFFICIAL') && !production.text.includes('Synthetic Person'), 'batch fixtures in the production bundle')
   assert.ok(!production.text.includes('কৃত্রিম'), 'synthetic fixture in the production bundle')

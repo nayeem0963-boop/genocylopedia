@@ -66,6 +66,10 @@ export interface Mapping {
   /** Why the source supports those categories. Required when categories are given. */
   categoryBasis?: string
   gazetteReference?: string
+  /** What the table must look like. Without it the structure check does not run. */
+  checks?: import('../validators/v2.ts').RowExpectation
+  /** Private file holding a second reading made another way: { "method": "...", "rows": [[...]] }. */
+  reference?: string
   /** Title and date of the document itself, shown to reviewers. */
   documentTitle?: string
   documentDate?: string

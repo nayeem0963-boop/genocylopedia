@@ -1,4 +1,4 @@
-# Verification V2: policy (version 2.0.0, proposed)
+# Verification V2: policy (version 2.1.0, proposed)
 
 Not legal advice, and not yet approved by the owner. Code: `src/lib/v2/policy.ts`.
 
@@ -44,8 +44,8 @@ Changing anything makes the earlier decision void.
 ## Sampling (proposed thresholds)
 
 Smallest `n` with `C(N-D,n)/C(N,n) <= alpha`, where `D = ceil(rate*N)`, computed on the exact population.
-Defaults: rate 2%, alpha 0.05 (about 149 rows for a very large list; 1% needs about 299). Strata are layout
-and parser version, sharing alpha. A passed sample lowers the chance of many errors. It does not show that
+Defaults: rate 2%, alpha 0.05 (about 149 rows for a very large list; 1% needs about 299). Strata are document,
+layout and parser version, sharing alpha. A passed sample lowers the chance of many errors. It does not show that
 unsampled records are right.
 
 ## Public fields

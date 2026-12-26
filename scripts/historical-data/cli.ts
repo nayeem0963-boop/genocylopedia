@@ -18,6 +18,10 @@ import type { PilotDataset } from '../../src/types/pilot.ts'
 import { emptyReview, parseReview } from '../../src/lib/ownerReview.ts'
 import { applyOwnerReview, buildRegistry, counts, markPublished, sourceItems, toDataset, unregisteredMatches, type RegistryDecision } from './registry/index.ts'
 import { writeRegistry } from './registry/write.ts'
+import { REQUIRED_CHECKS } from '../../src/lib/v2/types.ts'
+import { safeOutput, writePrivate } from './lib/privateFiles.ts'
+import { extractionReport } from './validators/qa.ts'
+import type { Extraction } from './validators/v2.ts'
 import { runV2 } from './v2.ts'
 
 const USAGE = `Usage: npm run historical -- <command>
@@ -29,6 +33,7 @@ const USAGE = `Usage: npm run historical -- <command>
   stage [--decisions <file>]         add verified and approved records to the private staged dataset
   publish --confirm "<phrase>"       production gate: write staged records to the public archive file
   v2-template <source-id>            blank source qualification (every answer unknown)
+  v2-prepare <mapping.json>          private starting file for a batch, with nothing cleared
   v2-demo | v2-qualify | v2-sample | v2-audit | v2-plan
                                      batch pathway, dry runs only; see docs/VERIFICATION_V2_OWNER_GUIDE.md
   import-plan --importer <uuid>      write import SQL (dry run); add --write for a real import`
@@ -46,6 +51,7 @@ const { values, positionals } = parseArgs({
     input: { type: 'string' },
     seed: { type: 'string' },
     decision: { type: 'string' },
+    history: { type: 'string' },
   },
 })
 
@@ -90,7 +96,14 @@ async function extract(mappingPath: string) {
   }
   const bytes = await readFile(path)
   const table = await parseDocument(bytes, mapping, path)
-  const records = mapTable(table, mapping, source, { sha256: sha256(bytes), accessedOn, url: mapping.url ?? source.url })
+  const meta = { sha256: sha256(bytes), accessedOn, url: mapping.url ?? source.url }
+  const records = mapTable(table, mapping, source, meta)
+  // The checks run here, on this table. Without a second reading the extraction stays pending.
+  const reference = mapping.reference ? await readJson<Extraction>(resolve(root, mapping.reference)) : null
+  const report = await extractionReport(table, mapping, source, meta, reference)
+  await writePrivate(await safeOutput(root, 'data/historical/v2/extraction'), basename(mappingPath), `${JSON.stringify(report, null, 2)}\n`)
+  const passed = Object.values(report.records).filter((item) => REQUIRED_CHECKS.every((name) => item.ran.includes(name)) && !item.failed.length).length
+  console.log(`Extraction checks: ${passed} of ${records.length} rows passed; the rest are pending or failed.`)
   await mkdir(staging, { recursive: true })
   await writeFile(join(staging, basename(mappingPath)), JSON.stringify(records, null, 2))
   for (const warning of table.warnings) console.warn(`Warning: ${warning}`)
@@ -248,12 +261,15 @@ try {
   else if (command === 'registry') await registryBuild()
   else if (command === 'stage') await stage()
   else if (command === 'publish') await publish()
-  else if (command?.startsWith('v2-')) await runV2(command, argument, { root, input: values.input, seed: values.seed, decision: values.decision, out: values.out })
+  else if (command?.startsWith('v2-')) await runV2(command, argument, { root, input: values.input, seed: values.seed, decision: values.decision, out: values.out, history: values.history })
   else if (command === 'import-plan') await importPlan()
   else { console.error(USAGE); process.exitCode = 1 }
 } catch (error) {
   console.error(error instanceof Error ? error.message : error)
-  await mkdir(staging, { recursive: true })
-  await appendFile(join(staging, 'errors.log'), `${new Date().toISOString()} ${positionals.join(' ')}: ${error instanceof Error ? error.message : String(error)}\n`)
+  // The batch commands only report on screen, so running them never writes into the collection folders.
+  if (!positionals[0]?.startsWith('v2-')) {
+    await mkdir(staging, { recursive: true })
+    await appendFile(join(staging, 'errors.log'), `${new Date().toISOString()} ${positionals.join(' ')}: ${error instanceof Error ? error.message : String(error)}\n`)
+  }
   process.exitCode = 1
 }

@@ -13,6 +13,7 @@ import { safeOutput } from '../../scripts/historical-data/v2.ts'
 import { compareIndependent, validateRows, type RowExpectation } from '../../scripts/historical-data/validators/v2.ts'
 import { parseBatchDecision } from '../../src/lib/ownerReview.ts'
 import { canonical, digest } from '../../src/lib/v2/digest.ts'
+import { prepareBatch } from '../../src/lib/v2/population.ts'
 import { affectedByRevocation, batchStatus, buildManifest, candidateCodes, clean, correctionPlan, independent, projectPublic, qualificationProblems, releasePlan, requiredReview } from '../../src/lib/v2/policy.ts'
 import { defectCount, drawSample, missProbability, sampleSize } from '../../src/lib/v2/sampling.ts'
 import { syntheticCalibrations, syntheticCandidates, syntheticSources, SYNTHETIC_TODAY as today } from '../../src/lib/v2/synthetic.ts'
@@ -21,11 +22,13 @@ import type { MartyrRecord } from '../../src/types/archive.ts'
 
 const context = (sources = syntheticSources()) => ({ sources, today, duplicates: new Set<string>() })
 const clone = <T>(value: T): T => structuredClone(value)
-const good = () => syntheticCandidates(1)[0]
+const fixtures = await syntheticCandidates()
+const cands = (count = 180): Candidate[] => structuredClone(fixtures.slice(0, count))
+const good = () => cands(1)[0]
 const published = () => readFile('src/data/published.json', 'utf8')
 
 async function cohort(size = 60) {
-  const candidates = syntheticCandidates(size)
+  const candidates = cands(size)
   const input = { cohort: 'synthetic-demo', candidates, context: context(), calibrations: syntheticCalibrations(), createdAt: `${today}T00:00:00Z` }
   return { input, manifest: await buildManifest(input) }
 }
@@ -112,7 +115,7 @@ test('automation and a passed sample never release anything without the owner', 
   assert.equal((await state(manifest, await decide(manifest, { approval: null }))).state, 'eligible_for_batch_approval')
   const decision = await decide(manifest)
   assert.equal((await state(manifest, decision)).state, 'approved_pending_release')
-  const plan = { manifest, candidates: input.candidates, context: input.context, calibrations: input.calibrations, decision, published: [] as MartyrRecord[] }
+  const plan = { history: [], manifest, candidates: input.candidates, context: input.context, calibrations: input.calibrations, decision, published: [] as MartyrRecord[] }
   await assert.rejects(releasePlan({ ...plan, authorization: null }), /RELEASE_NOT_AUTHORIZED/)
   const authorization = { schema: 'genocyclopedia.v2-release' as const, version: 1 as const, manifestDigest: await digest(manifest), decisionDigest: await digest(decision), authorizedAt: `${today}T03:00:00Z`, by: 'synthetic owner', authority: 'owner' as const }
   await assert.rejects(releasePlan({ ...plan, authorization: { ...authorization, decisionDigest: '0'.repeat(64) } }), /RELEASE_NOT_AUTHORIZED/)
@@ -127,11 +130,12 @@ test('automation and a passed sample never release anything without the owner', 
 
 test('a genuine cohort cannot be released while release is disabled', async () => {
   const { input } = await cohort()
-  const genuine = { ...input, candidates: input.candidates.map((item) => ({ ...item, synthetic: false })) }
+  const population = (['published', 'staged', 'registry'] as const).map((cohort) => ({ cohort, status: 'included' as const, count: 0, digest: '' }))
+  const genuine = { ...input, population, candidates: input.candidates.map((item) => ({ ...item, synthetic: false })) }
   const manifest = await buildManifest(genuine)
   const decision = await decide(manifest)
   const authorization = { schema: 'genocyclopedia.v2-release' as const, version: 1 as const, manifestDigest: await digest(manifest), decisionDigest: await digest(decision), authorizedAt: today, by: 'x', authority: 'owner' as const }
-  await assert.rejects(releasePlan({ manifest, candidates: genuine.candidates, context: genuine.context, calibrations: genuine.calibrations, decision, authorization, published: [] }), /disabled/)
+  await assert.rejects(releasePlan({ history: [], manifest, candidates: genuine.candidates, context: genuine.context, calibrations: genuine.calibrations, decision, authorization, published: [] }), /disabled/)
   await assert.rejects(buildManifest({ ...input, candidates: [input.candidates[0], { ...input.candidates[1], synthetic: false }] }), /cannot share/)
 })
 
@@ -151,7 +155,7 @@ test('failed, redrawn, substituted, incomplete, expired or stale batches hold', 
 
   const altered = clone(input.candidates); altered[0].claims[0].value += ' x'
   const sources = input.context.sources.map((source) => ({ ...source, limitations: ['changed'] }))
-  for (const changed of [{ ...input, candidates: altered }, { ...input, context: context(sources) }, { ...input, targetRate: 0.01 }]) {
+  for (const changed of [{ ...input, candidates: altered }, { ...input, context: context(sources) }, { ...input, sampling: { version: 'other', targetRate: 0.01, alpha: 0.05 } }]) {
     assert.ok((await state(manifest, decision, await buildManifest(changed))).blockers.includes('MANIFEST_STALE'))
   }
   const uncalibrated = await buildManifest({ ...input, calibrations: [{ ...input.calibrations[0], criticalErrors: 1 }] })
@@ -176,7 +180,7 @@ test('the public projection carries only allowed fields', async () => {
   const item = good()
   const canary = 'CANARY-PRIVATE'
   Object.assign(item, { privateNotes: canary, reviewer: canary, rawCells: [canary], living: canary, address: canary })
-  item.claims[0].original = canary
+  item.claims[0].original += canary
   item.aliases = [canary]
   const sources = syntheticSources()
   Object.assign(sources[0], { reviewedBy: canary, limitations: [canary], permission: { status: 'permitted', basis: canary, evidenceRef: canary } })
@@ -243,8 +247,8 @@ test('the command line writes only to temporary or private folders and prints no
   const again = run('v2-demo', '--out', join(folder, 'b'))
   assert.equal(JSON.parse(first).manifestDigest, JSON.parse(again).manifestDigest, 'a dry run is repeatable')
   assert.ok(!/Synthetic Person|কৃত্রিম/.test(first))
-  const input = { cohort: 'synthetic-demo', today, createdAt: `${today}T00:00:00Z`, candidates: syntheticCandidates(), sources: syntheticSources(), calibrations: syntheticCalibrations(), duplicates: [] }
-  const manifest = await buildManifest({ ...input, context: context() })
+  const input = { cohort: 'synthetic-demo', today, createdAt: `${today}T00:00:00Z`, candidates: cands(), sources: syntheticSources(), calibrations: syntheticCalibrations(), duplicates: [] }
+  const { manifest } = await prepareBatch(input, { published: JSON.parse(await published()) as MartyrRecord[] }, today)
   await writeFile(join(folder, 'input.json'), JSON.stringify(input))
   await writeFile(join(folder, 'decision.json'), JSON.stringify(await decide(manifest)))
   const planned = JSON.parse(run('v2-plan', '--input', join(folder, 'input.json'), '--decision', join(folder, 'decision.json'), '--out', join(folder, 'c')))
@@ -264,20 +268,21 @@ test('the legacy records are untouched', async () => {
 })
 
 test('a candidate matching someone already public is held', async () => {
-  const candidates = syntheticCandidates(3)
+  const candidates = cands(3)
   const name = candidates[0].claims[0].value!
   const manifest = await buildManifest({ cohort: 'synthetic-demo', candidates, calibrations: [], createdAt: today, context: { ...context(), known: [{ id: 'p', cohort: 'published', names: [name] }] } })
   assert.deepEqual(manifest.exceptions, [{ id: 'syn-0001', codes: ['DUPLICATE_CANDIDATE'] }])
 })
 
-test('extracted rows become claims that stay held until a person clears them', () => {
+test('extracted rows become claims that stay held until a person clears them', async () => {
   const extracted = {
     sourceRecordId: 'SYN-1', nameBn: 'কৃত্রিম ক', nameEn: null, fatherName: 'কৃত্রিম পিতা', motherName: null, district: null, upazila: null, village: 'কৃত্রিম গ্রাম',
     birthDate: null, deathDate: null, incidentDate: null, circumstances: 'invented narrative', categories: ['MARTYRED_INTELLECTUAL'], categoryBasis: null,
     original: { নাম: 'কৃত্রিম ক' }, evidence: [{ sourceId: 'SYN-OFFICIAL', documentSha256: 'a'.repeat(64), locator: 'serial 1' }],
   } as unknown as HistoricalRecord
-  const [candidate] = toCandidates([extracted], { cohort: 'c', layout: 'l', parserVersion: 'v', synthetic: true })
+  const [candidate] = await toCandidates([extracted], { cohort: 'c', report: null, synthetic: true })
   assert.deepEqual(candidate.claims.map((claim) => claim.field), ['nameBn'], 'no category without a stated basis; no village, parent or narrative')
+  assert.equal(candidate.extractionQA, 'pending')
   const codes = candidateCodes(candidate, context())
   for (const code of ['CORE_CLAIM_MISSING', 'EXTRACTION_MISMATCH', 'PRIVACY_RISK']) assert.ok(codes.includes(code as never), code)
 })

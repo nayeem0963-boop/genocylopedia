@@ -76,9 +76,29 @@ export interface Candidate {
   flags: ReasonCode[]
   /** Worth a targeted look even though nothing is wrong enough to hold it. */
   edgeCase: boolean
+  /** What the extraction checks actually ran on this row. Without it, extraction is not passed. */
+  checks?: ExtractionChecks
+  /** The registry entry this row already is, such as "gazette:15", so it is not compared with itself. */
+  registryKey?: string
 }
 
-export interface Calibration { layout: string; parserVersion: string; rows: number; criticalErrors: number; uncorrectedErrors: number; approvedBy: string; approvedAt: string }
+/** Both must have run and passed before a row's extraction can count as passed. */
+export const REQUIRED_CHECKS = ['structure', 'independent_reading'] as const
+
+export interface ExtractionChecks {
+  ran: string[]
+  /** Names of failed checks, never content. */
+  failed: string[]
+  documentSha256: string
+  /** Digest of the claims as they were when checked, so a later edit voids the result. */
+  claimsDigest: string
+}
+
+export interface SamplingPolicy { version: string; targetRate: number; alpha: number }
+
+export interface PopulationCohort { cohort: 'published' | 'staged' | 'registry'; status: 'included' | 'missing' | 'not_applicable'; count: number; digest: string }
+
+export interface Calibration { sourceId: string; documentSha256: string; layout: string; parserVersion: string; rows: number; criticalErrors: number; uncorrectedErrors: number; approvedBy: string; approvedAt: string }
 
 export interface Stratum { key: string; population: number; defectTarget: number; alpha: number; size: number }
 
@@ -90,10 +110,13 @@ export interface Manifest {
   synthetic: boolean
   createdAt: string
   sources: { sourceId: string; documentSha256: string; digest: string }[]
-  candidates: { id: string; layout: string; digest: string; projectionDigest: string; edgeCase: boolean }[]
+  /** `content` covers only what the row claims and where it says so; relabelling does not change it. */
+  candidates: { id: string; layout: string; documentSha256: string; parserVersion: string; content: string; digest: string; projectionDigest: string; edgeCase: boolean }[]
+  /** Who the candidates were compared with. */
+  population: PopulationCohort[]
   exceptions: { id: string; codes: ReasonCode[] }[]
   calibrations: Calibration[]
-  sampling: { algorithm: 'sha256-rank-v1'; targetRate: number; alpha: number; strata: Stratum[] }
+  sampling: { algorithm: 'sha256-rank-v1'; policyVersion: string; ownerApproved: false; targetRate: number; alpha: number; strata: Stratum[] }
 }
 
 export interface AuditResult { id: string; result: 'pass' | 'minor' | 'critical'; at: string }
@@ -118,4 +141,18 @@ export interface ReleaseAuthorization {
   authorizedAt: string
   by: string
   authority: 'owner'
+}
+
+/** One line of the append-only audit history. Each line carries the digest of the one before it. */
+export interface HistoryEvent {
+  type: 'drawn' | 'failed'
+  at: string
+  manifestDigest: string
+  /** Digest of the sorted row contents: the same rows give the same value whatever the batch is called. */
+  substance: string
+  seed: string
+  documents: { documentSha256: string; parserVersion: string }[]
+  failedRows: string[]
+  previous: string
+  hash: string
 }

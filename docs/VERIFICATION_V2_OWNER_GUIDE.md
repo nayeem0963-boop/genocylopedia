@@ -1,5 +1,8 @@
 # Verification V2: owner guide
 
+> Updated by V2.1: see [source qualification](SOURCE_QUALIFICATION_OWNER_GUIDE.md) and
+> [private calibration](PRIVATE_CALIBRATION_GUIDE.md), which replace the batch-preparation steps below.
+
 Everything here runs on your own computer. Nothing uploads, publishes or changes the public site.
 
 ## See it with invented data

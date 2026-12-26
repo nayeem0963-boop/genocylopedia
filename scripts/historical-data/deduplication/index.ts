@@ -117,7 +117,9 @@ export function probableUniqueCount(records: HistoricalRecord[], pairs: Duplicat
 }
 
 /** One identity to compare in the batch pathway: proposed, published, staged or historical. */
-export interface Identity { id: string; cohort: string; names: string[]; fatherName?: string | null; district?: string | null; locator?: string | null; content?: string }
+export interface Identity { id: string; cohort: string; names: string[]; fatherName?: string | null; district?: string | null; locator?: string | null; content?: string
+  /** The one registry entry an identity consists of, or the entry a proposed row already is. */
+  selfKey?: string }
 export interface IdentityDecision { a: string; b: string; decision: 'same' | 'distinct'; by: 'owner' | 'automated' }
 
 const squash = (name: string) => matchKey(name).replace(/\./g, '').replace(/ /g, '')
@@ -138,12 +140,14 @@ export function holdDuplicates(proposed: Identity[], others: Identity[], decisio
   const names = (item: Identity) => item.names.map(squash).filter(Boolean)
   proposed.forEach((item, index) => {
     for (const other of [...proposed.slice(index + 1), ...others]) {
+      const match = names(item).some((a) => names(other).some((b) => a === b || (Math.min(a.length, b.length) >= 6 && editDistanceAtMost(a, b, 1))))
+      // A registry identity made of exactly this row is the row itself, not another person.
+      if (match && item.selfKey && other.cohort === 'registry' && other.selfKey === item.selfKey) continue
       // The same row of the same source, imported again with the same content, is one import.
       if (item.locator && item.locator === other.locator) {
         if (item.content === other.content && other.cohort === item.cohort) { repeated.add(other.id); continue }
         held.set(item.id, 'same source row'); held.set(other.id, 'same source row'); continue
       }
-      const match = names(item).some((a) => names(other).some((b) => a === b || (Math.min(a.length, b.length) >= 6 && editDistanceAtMost(a, b, 1))))
       const decided = same.some(({ a, b }) => pairKey(a, b) === pairKey(item.id, other.id))
       if (decided || (match && !distinct.has(pairKey(item.id, other.id)))) { held.set(item.id, decided ? 'decided same' : 'possible same person'); held.set(other.id, 'possible same person') }
     }

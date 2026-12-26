@@ -1,114 +1,125 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import ExceptionQueue from '../components/batch/ExceptionQueue'
+import RowCard, { type Finding } from '../components/batch/RowCard'
 import StatusBadge from '../components/StatusBadge'
+import { addHistory, useBatchDecision, useBatchHistory } from '../lib/useOwnerReview'
+import { download } from '../lib/v2/download'
+import { EXPLAIN } from '../lib/v2/explain'
+import { historyBlockers } from '../lib/v2/history'
+import { batchStatus, projectPublic, qualificationProblems, requiredReview, type BatchState } from '../lib/v2/policy'
+import { useLoadedBatch, type Frozen } from '../lib/v2/useLoadedBatch'
 import type { MartyrRecord } from '../types/archive'
-import { useBatchDecision } from '../lib/useOwnerReview'
-import { publishedRecords } from '../lib/publishedRecords'
-import { digest } from '../lib/v2/digest'
-import { loadBatch, type BatchInput } from '../lib/v2/load'
-import { batchStatus, buildManifest, claimOf, identitiesOf, projectPublic, qualificationProblems, requiredReview, type BatchState } from '../lib/v2/policy'
-import type { AuditResult, Manifest } from '../lib/v2/types'
 
 const STATE_WORDS: Record<BatchState, string> = {
   held: 'Held', sample_pending: 'Sample pending', sample_failed: 'Sample failed: the whole batch is blocked',
   eligible_for_batch_approval: 'Sample passed: waiting for your batch approval', approved_pending_release: 'Approved. Not released: that needs a separate instruction',
 }
+const SHOW = [['all', 'All to check'], ['todo', 'Not yet checked'], ['random', 'Random sample'], ['edge', 'Targeted edge cases']] as const
 
 /** Local only. It records what the person at the keyboard does; it approves nothing by itself. */
-function BatchReviewPage() {
-  const [input, setInput] = useState<BatchInput | null | undefined>(undefined)
-  const [frozen, setFrozen] = useState<{ manifest: Manifest; digest: string } | null>(null)
-  const [examples, setExamples] = useState<MartyrRecord[]>([])
+function BatchReview({ batch }: { batch: Frozen }) {
+  const { manifest, input, history: fileHistory } = batch
+  const { decision, save } = useBatchDecision(batch.digest)
+  const browserHistory = useBatchHistory()
   const [seed, setSeed] = useState('')
   const [name, setName] = useState('')
-  const [drawn, setRequired] = useState<{ random: string[]; targeted: string[] } | null>(null)
+  const [show, setShow] = useState<typeof SHOW[number][0]>('all')
+  const [notice, setNotice] = useState('')
+  const [drawn, setDrawn] = useState<{ random: string[]; targeted: string[] } | null>(null)
   const [status, setStatus] = useState<{ state: BatchState; blockers: string[] } | null>(null)
-  const { decision, save } = useBatchDecision(frozen?.digest ?? '')
+  const [examples, setExamples] = useState<MartyrRecord[]>([])
 
   useEffect(() => {
     let active = true
-    loadBatch().then(async (batch) => {
-      if (!active) return
-      setInput(batch)
-      if (!batch) return
-      const manifest = await buildManifest({ cohort: batch.cohort, candidates: batch.candidates, context: { sources: batch.sources, today: batch.today, duplicates: new Set(batch.duplicates), decisions: batch.decisions, known: identitiesOf(publishedRecords, 'published') }, calibrations: batch.calibrations, createdAt: batch.createdAt })
-      const id = await digest(manifest)
-      // Two examples, so the public wording can be seen before anything is released.
-      const context = { sources: batch.sources, today: batch.today, duplicates: new Set<string>() }
-      const shown = await Promise.all(manifest.candidates.slice(0, 2).map((entry, index) => projectPublic(batch.candidates.find((item) => item.id === entry.id)!, context, index ? 'unsampled_batch_member' : 'human_batch_sample')))
-      if (active) { setExamples(shown); setFrozen({ manifest, digest: id }) }
-    }).catch((error: unknown) => { console.error('Unable to prepare the batch.', error); if (active) setInput(null) })
+    batchStatus(manifest, manifest, decision, input.today, [fileHistory, browserHistory]).then((next) => { if (active) setStatus(next) })
+    if (decision) requiredReview(manifest, decision.seeds[0]).then((next) => { if (active) setDrawn(next) })
     return () => { active = false }
-  }, [])
+  }, [manifest, input, decision, fileHistory, browserHistory])
 
+  // Two examples, so the public wording can be seen before anything is released.
   useEffect(() => {
     let active = true
-    if (!frozen || !input) return
-    batchStatus(frozen.manifest, frozen.manifest, decision, input.today).then((next) => { if (active) setStatus(next) })
-    if (decision) requiredReview(frozen.manifest, decision.seeds[0]).then((next) => { if (active) setRequired(next) })
+    Promise.all(manifest.candidates.slice(0, 2).map((entry, index) => projectPublic(input.candidates.find((item) => item.id === entry.id)!, batch.context, index ? 'unsampled_batch_member' : 'human_batch_sample')))
+      .then((next) => { if (active) setExamples(next) })
     return () => { active = false }
-  }, [frozen, decision, input])
+  }, [batch, manifest, input])
 
-  if (input === null) return <div className="container missing-record"><p className="lead">No batch is prepared on this computer.</p></div>
-  if (!input || !frozen || !status) return <div className="container missing-record"><p className="lead" role="status">Preparing the batch…</p></div>
+  if (!status) return <div className="container missing-record"><p className="lead" role="status">Preparing the batch…</p></div>
 
-  const { manifest } = frozen
   const required = decision ? drawn : null
-  const blocked = input.sources.filter((source) => qualificationProblems(source, input.today).length)
-  const reviewIds = required ? [...new Set([...required.targeted, ...required.random])] : []
+  const ids = required ? [...new Set([...required.targeted, ...required.random])] : []
   const results = new Map(decision?.audit.map((item) => [item.id, item.result]))
-  const codes = new Map<string, number>()
-  for (const item of manifest.exceptions) for (const code of item.codes) codes.set(code, (codes.get(code) ?? 0) + 1)
-  const draw = () => { if (seed.trim() && !decision) save({ schema: 'genocyclopedia.v2-decision', version: 1, manifestDigest: frozen.digest, seeds: [seed.trim()], sampleIds: [], audit: [], approval: null }) }
-  const record = (id: string, result: AuditResult['result']) => {
-    // A recorded failure cannot be turned into a pass; fix the data and audit the new manifest.
-    if (!decision || !required || (results.has(id) && results.get(id) !== 'pass')) return
-    save({ ...decision, sampleIds: required.random, approval: null, audit: [...decision.audit.filter((item) => item.id !== id), { id, result, at: new Date().toISOString() }] })
+  const shown = ids.filter((id) => show === 'all' || (show === 'todo' && !results.has(id)) || (show === 'random' && required!.random.includes(id)) || (show === 'edge' && required!.targeted.includes(id)))
+  const done = ids.filter((id) => results.has(id)).length
+  const failures = [...fileHistory, ...browserHistory].filter((event) => event.type === 'failed')
+  const blocked = input.sources.filter((source) => qualificationProblems(source, input.today).length)
+
+  const draw = async () => {
+    const chosen = seed.trim()
+    if (!chosen || decision) return
+    const blockers = await historyBlockers(manifest, [fileHistory, browserHistory].flatMap((chain) => chain.length ? [chain] : []), chosen)
+    if (blockers.length) { setNotice(blockers.map((code) => EXPLAIN[code]).join(' ')); return }
+    const sample = await requiredReview(manifest, chosen)
+    await addHistory(manifest, 'drawn', chosen, [])
+    setDrawn(sample)
+    save({ schema: 'genocyclopedia.v2-decision', version: 1, manifestDigest: batch.digest, seeds: [chosen], sampleIds: sample.random, audit: [], approval: null })
+  }
+  const record = (id: string, result: Finding) => {
+    // A recorded failure cannot be turned into a pass; reprocess the data and audit the new batch.
+    if (!decision || (results.has(id) && results.get(id) !== 'pass')) return
+    // One wrong key would otherwise retire this extraction for good.
+    if (result !== 'pass' && !window.confirm(`Record a ${result} error on ${id}? It cannot be undone and blocks this extraction until it is reprocessed.`)) return
+    if (result !== 'pass') void addHistory(manifest, 'failed', decision.seeds[0], [id])
+    save({ ...decision, approval: null, audit: [...decision.audit.filter((item) => item.id !== id), { id, result, at: new Date().toISOString() }] })
   }
   const approve = () => {
     if (!decision || status.state !== 'eligible_for_batch_approval' || !name.trim()) return
-    const now = new Date()
-    save({ ...decision, approval: { at: now.toISOString(), expiresAt: new Date(Date.parse(`${input!.today}T00:00:00Z`) + 30 * 86_400_000).toISOString().slice(0, 10), by: name.trim(), authority: 'owner' } })
-  }
-  const download = () => {
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(decision, null, 2)], { type: 'application/json' }))
-    link.download = 'v2-decision.json'
-    link.click()
-    URL.revokeObjectURL(link.href)
+    const expiresAt = new Date(Date.parse(`${input.today}T00:00:00Z`) + 30 * 86_400_000).toISOString().slice(0, 10)
+    save({ ...decision, approval: { at: new Date().toISOString(), expiresAt, by: name.trim(), authority: 'owner' } })
   }
   const tiles: [string, number | string][] = [
     ['Sources qualified', input.sources.length - blocked.length], ['Sources blocked', blocked.length], ['Candidates', input.candidates.length],
-    ['Held as possible duplicates', manifest.exceptions.filter((item) => item.codes.includes('DUPLICATE_CANDIDATE')).length], ['Eligible', manifest.candidates.length], ['Held as exceptions', manifest.exceptions.length],
-    ['Rows to check by hand', reviewIds.length || '—'], ['Checked', results.size], ['Already public', publishedRecords.length],
-    ['Approved, awaiting release', status.state === 'approved_pending_release' ? manifest.candidates.length : 0],
+    ['Eligible', manifest.candidates.length], ['Held as exceptions', manifest.exceptions.length], ['Rows to check by hand', ids.length || '—'],
+    ['Already public', batch.datasets.published.length], ['Approved, awaiting release', status.state === 'approved_pending_release' ? manifest.candidates.length : 0],
   ]
 
   return (
     <div className="container event-page batch-page">
       <span className="eyebrow">Batch review · local only</span>
       <h1 className="page-title">{manifest.synthetic ? 'Synthetic batch (invented data)' : 'Batch awaiting your decision'}</h1>
-      <p className="lead">{STATE_WORDS[status.state]}</p>
-      {status.blockers.length > 0 && <p>Blockers: {status.blockers.join(', ')}</p>}
+      <p className="lead" role="status">{STATE_WORDS[status.state]}</p>
+      {status.blockers.length > 0 && <ul className="blockers">{status.blockers.map((code) => <li key={code}><strong>{code}</strong>: {EXPLAIN[code]}</li>)}</ul>}
+      <p><Link to="/historical/sources">Source qualification and calibration →</Link></p>
       <p>These counts describe rows in this batch. They are not numbers of people killed.</p>
       <div className="pilot-table-wrap"><table className="pilot-table"><tbody>{tiles.map(([label, value]) => <tr key={label}><th>{label}</th><td>{value}</td></tr>)}</tbody></table></div>
-      <h2>Exceptions by reason</h2>
-      <p>{[...codes].map(([code, total]) => `${code}: ${total}`).join(' · ') || 'None'}</p>
+      <p>Compared with: {manifest.population.map((item) => `${item.cohort} (${item.status === 'included' ? item.count : item.status.replace('_', ' ')})`).join(', ')}.</p>
+      <p className="digest">Frozen batch <code>{batch.digest}</code></p>
+
       <h2>Sample</h2>
-      <p>Target: detect a {manifest.sampling.targetRate * 100}% error rate with {(1 - manifest.sampling.alpha) * 100}% probability (a proposed threshold awaiting your approval). Random rows per layout: {manifest.sampling.strata.map((item) => `${item.size} of ${item.population}`).join(', ')}.</p>
-      {!decision && <p><label>Choose a seed (any words you like). The list above is already frozen. <input value={seed} onChange={(event) => setSeed(event.target.value)} /></label> <button type="button" className="btn btn-primary btn-small" onClick={draw}>Draw the sample</button></p>}
-      {required && <div className="pilot-table-wrap"><table className="pilot-table">
-        <thead><tr><th>Row</th><th>Why</th><th>Proposed fields</th><th>Source locator</th><th>Your finding, against the original page</th></tr></thead>
-        <tbody>{reviewIds.map((id) => {
-          const candidate = input.candidates.find((item) => item.id === id)!
-          return <tr key={id}>
-            <th>{id}</th><td>{required.targeted.includes(id) ? 'Edge case' : 'Random'}</td>
-            <td lang="bn">{candidate.claims.map((claim) => `${claim.field}: ${claim.value ?? '—'}`).join(' · ')}</td>
-            <td>{claimOf(candidate, 'category')?.evidence[0].locator}</td>
-            <td>{results.get(id) && <strong>{results.get(id)} </strong>}{(['pass', 'minor', 'critical'] as const).map((result) => <button type="button" className="btn btn-secondary btn-small" key={result} onClick={() => record(id, result)}>{result}</button>)}</td>
-          </tr>
-        })}</tbody>
-      </table></div>}
+      <p>Policy <code>{manifest.sampling.policyVersion}</code>, <strong>awaiting owner approval</strong>: detect a {manifest.sampling.targetRate * 100}% error rate with {(1 - manifest.sampling.alpha) * 100}% probability. Random rows per document and layout: {manifest.sampling.strata.map((item) => `${item.size} of ${item.population}`).join(', ')}.</p>
+      {!decision && <p><label>Choose a seed (any words you like). The list above is already frozen. <input value={seed} onChange={(event) => setSeed(event.target.value)} /></label> <button type="button" className="btn btn-primary btn-small" onClick={() => void draw()}>Draw the sample</button></p>}
+      {notice && <p role="alert">{notice}</p>}
+      {required && <>
+        <div className="sample-progress">
+          <label>Checked {done} of {ids.length} <progress value={done} max={ids.length || 1} /></label>
+          <span>Random: {required.random.filter((id) => results.has(id)).length} of {required.random.length} · Edge cases: {required.targeted.filter((id) => results.has(id)).length} of {required.targeted.length}</span>
+        </div>
+        <p className="batch-filters">{SHOW.map(([value, label]) => <button type="button" key={value} className={`btn btn-small ${show === value ? 'btn-primary' : 'btn-secondary'}`} aria-pressed={show === value} onClick={() => setShow(value)}>{label}</button>)}</p>
+        <p>Compare each row with the original page. Keys on a focused row: P pass, M minor error, C critical error, J next, K previous. Any error blocks the batch.</p>
+        {shown.map((id) => <RowCard key={id} candidate={input.candidates.find((item) => item.id === id)!} sources={input.sources} finding={results.get(id)} record={(result) => record(id, result)}
+          tags={[...required.random.includes(id) ? ['Random sample'] : [], ...required.targeted.includes(id) ? ['Targeted edge case'] : []]} />)}
+      </>}
       {status.state === 'eligible_for_batch_approval' && <p><label>Your name, for the decision file only <input value={name} onChange={(event) => setName(event.target.value)} /></label> <button type="button" className="btn btn-primary btn-small" onClick={approve}>Approve this exact batch</button></p>}
+      {decision && <p><button type="button" className="btn btn-secondary btn-small" onClick={() => download('v2-decision.json', JSON.stringify(decision, null, 2))}>Download decision file</button></p>}
+
+      <h2>Failed audits on record</h2>
+      {failures.length ? <ul>{failures.map((event) => <li key={event.hash}>{event.at.slice(0, 16).replace('T', ' ')} · {event.failedRows.length} row(s) · seed “{event.seed}” · extraction {[...new Set(event.documents.map((item) => item.parserVersion))].join(', ')}</li>)}</ul> : <p>None.</p>}
+      <p>A failure recorded in this browser stays until the browser’s storage is cleared. Download the decision file and run <code>v2-audit</code> to add it to the private history file.</p>
+      {browserHistory.length > 0 && <p><button type="button" className="btn btn-secondary btn-small" onClick={() => download('v2-browser-history.json', JSON.stringify(browserHistory, null, 2))}>Download audit history</button></p>}
+
+      <ExceptionQueue manifest={manifest} candidates={input.candidates} />
+
       <h2>How a released record would read (the two wordings)</h2>
       {examples.map((record) => <article className="martyr-card panel" key={record.id}>
         <StatusBadge status={record.verificationStatus} basis={record.evidenceBasis} />
@@ -116,9 +127,14 @@ function BatchReviewPage() {
         <p>{record.incidentDescription}</p>
         <p><strong>{record.verificationNote}</strong></p>
       </article>)}
-      {decision && <p><button type="button" className="btn btn-secondary btn-small" onClick={download}>Download decision file</button></p>}
     </div>
   )
+}
+
+function BatchReviewPage() {
+  const batch = useLoadedBatch()
+  if (typeof batch !== 'object') return <div className="container missing-record"><p className="lead" role="status">{batch ?? 'Preparing the batch…'}</p></div>
+  return <BatchReview batch={batch} />
 }
 
 export default BatchReviewPage

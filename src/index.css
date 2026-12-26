@@ -482,3 +482,25 @@ fieldset.checklist { border: 1px solid var(--line); border-radius: 8px; padding:
 .status-documented { background: #eef1f6; color: #34495e; }
 .batch-page h2 { margin: 30px 0 10px; font-size: 1.25rem; }
 .batch-page .martyr-card { margin-bottom: 12px; padding: 18px; }
+.batch-page .blockers { margin: 8px 0; padding-left: 20px; color: #8b3a3a; }
+.batch-page .digest code { overflow-wrap: anywhere; font-size: .75rem; }
+.batch-page input, .batch-page select { border: 1px solid #cfd5d0; border-radius: 6px; padding: 6px 8px; background: #fff; }
+.batch-page .batch-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.batch-page .sample-progress { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 12px 0; }
+.batch-page progress { width: 260px; max-width: 100%; vertical-align: middle; accent-color: #355b49; }
+.review-row { margin-bottom: 14px; padding: 14px; border-left: 4px solid #cfd5d0; }
+.review-row:focus { outline: 3px solid #355b49; outline-offset: 2px; }
+.review-row.finding-pass { border-left-color: #376348; }
+.review-row.finding-minor, .review-row.finding-critical { border-left-color: #8b3a3a; }
+.review-row header, .review-row footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.review-row footer { justify-content: space-between; }
+.review-row .finding { margin-left: auto; font-weight: 700; }
+.batch-page .finding-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.batch-page .tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 12px; background: #eef1f6; font-size: .72rem; font-weight: 700; }
+.batch-page .exception, .batch-page .document { margin-bottom: 10px; padding: 12px 16px; }
+.batch-page .document dl div { display: grid; grid-template-columns: minmax(130px, 220px) 1fr; gap: 10px; border-top: 1px solid #e6e8e4; padding: 4px 0; }
+.batch-page .document dt { font-weight: 700; }
+.batch-page .document dd { margin: 0; overflow-wrap: anywhere; }
+.qualification-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 16px; }
+.qualification-form label { display: grid; gap: 4px; font-size: .85rem; }
+.qualification-form label.check { display: flex; gap: 6px; align-items: center; }
